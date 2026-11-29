@@ -1,0 +1,15 @@
+{
+  "_note": "Phase 6 sanity questions. Written 2026-11-28 from general MBBS knowledge, with the expected book and chapter(s) fixed from the chapter list BEFORE any search ran. Not from the golden set. Pass = a chunk from the expected book and one of the expected chapters is in the top 5.",
+  "questions": [
+    {"id": "s01", "question": "What is the incubation period of measles?", "book_id": "park_psm", "chapters": [5]},
+    {"id": "s02", "question": "How are the sensitivity and specificity of a screening test defined?", "book_id": "park_psm", "chapters": [4]},
+    {"id": "s03", "question": "How is a drinking water well disinfected with bleaching powder?", "book_id": "park_psm", "chapters": [15]},
+    {"id": "s04", "question": "What are the clinical features of acute congestive angle-closure glaucoma?", "book_id": "khurana_ophthal", "chapters": [10]},
+    {"id": "s05", "question": "Why is a cherry-red spot seen at the macula in central retinal artery occlusion?", "book_id": "khurana_ophthal", "chapters": [12]},
+    {"id": "s06", "question": "What are the stages of maturation of senile cortical cataract?", "book_id": "khurana_ophthal", "chapters": [9]},
+    {"id": "s07", "question": "How is the Rinne test performed and interpreted?", "book_id": "dhingra_ent", "chapters": [4]},
+    {"id": "s08", "question": "What is Little's area and why is it a common site of nosebleed?", "book_id": "dhingra_ent", "chapters": [33, 23]},
+    {"id": "s09", "question": "What are the postmortem findings in a case of drowning?", "book_id": "bardale_fmt", "chapters": [15]},
+    {"id": "s10", "question": "What is the antidote for organophosphate poisoning?", "book_id": "bardale_fmt", "chapters": [40]}
+  ]
+}

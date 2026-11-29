@@ -1,0 +1,363 @@
+{
+  "phase": 6,
+  "golden_set": "golden_mbbs_tune_v1.jsonl",
+  "split": "tune",
+  "n_questions": 60,
+  "n_scored": 53,
+  "collection": "medical_mbbs_v1",
+  "index_text": "embed_text",
+  "contexts_scored": "text",
+  "models": {
+    "dense": "BAAI/bge-small-en-v1.5",
+    "bm25": "Qdrant/bm25",
+    "splade": "prithivida/Splade_PP_en_v1"
+  },
+  "list_depth": 50,
+  "rrf_k": 60,
+  "hybrid": "RRF(dense, bm25, splade)",
+  "scorer": "eval_harness.metrics.retrieval_scores",
+  "mrr_cutoff": 20,
+  "run_at": "2026-11-28T08:19:15+00:00",
+  "summary": {
+    "dense": {
+      "all": {
+        "recall@5": 0.8868,
+        "recall@20": 0.9623,
+        "mrr": 0.7716,
+        "doc_hit@5": 1.0,
+        "n": 53
+      },
+      "by_category": {
+        "simple": {
+          "recall@5": 0.8667,
+          "recall@20": 1.0,
+          "mrr": 0.6756,
+          "doc_hit@5": 1.0,
+          "n": 15
+        },
+        "exact term": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "table": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8889,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "figure": {
+          "recall@5": 0.8,
+          "recall@20": 0.8,
+          "mrr": 0.4667,
+          "doc_hit@5": 1.0,
+          "n": 5
+        },
+        "multi-part": {
+          "recall@5": 0.9444,
+          "recall@20": 1.0,
+          "mrr": 0.9259,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "cross-book": {
+          "recall@5": 0.5833,
+          "recall@20": 0.8333,
+          "mrr": 0.5154,
+          "doc_hit@5": 1.0,
+          "n": 6
+        }
+      },
+      "by_book_excl_xb": {
+        "park_psm": {
+          "recall@5": 0.9412,
+          "recall@20": 0.9412,
+          "mrr": 0.799,
+          "doc_hit@5": 1.0,
+          "n": 17
+        },
+        "khurana_ophthal": {
+          "recall@5": 0.7727,
+          "recall@20": 1.0,
+          "mrr": 0.6864,
+          "doc_hit@5": 1.0,
+          "n": 11
+        },
+        "dhingra_ent": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8333,
+          "doc_hit@5": 1.0,
+          "n": 10
+        },
+        "bardale_fmt": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9259,
+          "doc_hit@5": 1.0,
+          "n": 9
+        }
+      },
+      "xb_both_books@20": 0.8333,
+      "median_ms": 15.0
+    },
+    "bm25": {
+      "all": {
+        "recall@5": 0.9434,
+        "recall@20": 0.9906,
+        "mrr": 0.8899,
+        "doc_hit@5": 1.0,
+        "n": 53
+      },
+      "by_category": {
+        "simple": {
+          "recall@5": 0.9333,
+          "recall@20": 1.0,
+          "mrr": 0.8667,
+          "doc_hit@5": 1.0,
+          "n": 15
+        },
+        "exact term": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "table": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.7778,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "figure": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8,
+          "doc_hit@5": 1.0,
+          "n": 5
+        },
+        "multi-part": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "cross-book": {
+          "recall@5": 0.6667,
+          "recall@20": 0.9167,
+          "mrr": 0.8611,
+          "doc_hit@5": 1.0,
+          "n": 6
+        }
+      },
+      "by_book_excl_xb": {
+        "park_psm": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9412,
+          "doc_hit@5": 1.0,
+          "n": 17
+        },
+        "khurana_ophthal": {
+          "recall@5": 0.9091,
+          "recall@20": 1.0,
+          "mrr": 0.7273,
+          "doc_hit@5": 1.0,
+          "n": 11
+        },
+        "dhingra_ent": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.95,
+          "doc_hit@5": 1.0,
+          "n": 10
+        },
+        "bardale_fmt": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9444,
+          "doc_hit@5": 1.0,
+          "n": 9
+        }
+      },
+      "xb_both_books@20": 1.0,
+      "median_ms": 5.0
+    },
+    "splade": {
+      "all": {
+        "recall@5": 0.9434,
+        "recall@20": 0.9811,
+        "mrr": 0.8616,
+        "doc_hit@5": 1.0,
+        "n": 53
+      },
+      "by_category": {
+        "simple": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8889,
+          "doc_hit@5": 1.0,
+          "n": 15
+        },
+        "exact term": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9259,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "table": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.7778,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "figure": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.7,
+          "doc_hit@5": 1.0,
+          "n": 5
+        },
+        "multi-part": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "cross-book": {
+          "recall@5": 0.5,
+          "recall@20": 0.8333,
+          "mrr": 0.75,
+          "doc_hit@5": 1.0,
+          "n": 6
+        }
+      },
+      "by_book_excl_xb": {
+        "park_psm": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8725,
+          "doc_hit@5": 1.0,
+          "n": 17
+        },
+        "khurana_ophthal": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.803,
+          "doc_hit@5": 1.0,
+          "n": 11
+        },
+        "dhingra_ent": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.95,
+          "doc_hit@5": 1.0,
+          "n": 10
+        },
+        "bardale_fmt": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8889,
+          "doc_hit@5": 1.0,
+          "n": 9
+        }
+      },
+      "xb_both_books@20": 1.0,
+      "median_ms": 34.7
+    },
+    "hybrid": {
+      "all": {
+        "recall@5": 0.934,
+        "recall@20": 0.9906,
+        "mrr": 0.8761,
+        "doc_hit@5": 1.0,
+        "n": 53
+      },
+      "by_category": {
+        "simple": {
+          "recall@5": 0.9333,
+          "recall@20": 1.0,
+          "mrr": 0.8778,
+          "doc_hit@5": 1.0,
+          "n": 15
+        },
+        "exact term": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "table": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.8333,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "figure": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.74,
+          "doc_hit@5": 1.0,
+          "n": 5
+        },
+        "multi-part": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 1.0,
+          "doc_hit@5": 1.0,
+          "n": 9
+        },
+        "cross-book": {
+          "recall@5": 0.5833,
+          "recall@20": 0.9167,
+          "mrr": 0.6778,
+          "doc_hit@5": 1.0,
+          "n": 6
+        }
+      },
+      "by_book_excl_xb": {
+        "park_psm": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9235,
+          "doc_hit@5": 1.0,
+          "n": 17
+        },
+        "khurana_ophthal": {
+          "recall@5": 0.9091,
+          "recall@20": 1.0,
+          "mrr": 0.7879,
+          "doc_hit@5": 1.0,
+          "n": 11
+        },
+        "dhingra_ent": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.95,
+          "doc_hit@5": 1.0,
+          "n": 10
+        },
+        "bardale_fmt": {
+          "recall@5": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9444,
+          "doc_hit@5": 1.0,
+          "n": 9
+        }
+      },
+      "xb_both_books@20": 1.0,
+      "median_ms": 53.5
+    }
+  }
+}
