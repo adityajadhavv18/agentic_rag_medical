@@ -10,6 +10,7 @@ dependencies = [
     "pyobjc-framework-quartz>=13.1",
     "pyobjc-framework-vision>=13.1",
     "qdrant-client>=1.20.0",
+    "ragas==0.3.1",
     "tokenizers>=0.23.3",
 ]
 
