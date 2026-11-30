@@ -1,0 +1,373 @@
+{
+  "phase": 8,
+  "pilot_v3": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_triples": 10,
+    "quote_words": 40,
+    "max_tokens": 2048,
+    "workers": 64,
+    "repair_ratio": 0.9,
+    "entity_types": [
+      "Disease",
+      "Drug",
+      "Organism",
+      "Anatomy",
+      "Sign/Symptom",
+      "Test",
+      "Procedure",
+      "Vaccine",
+      "Poison",
+      "Programme/Act/Organisation",
+      "Nutrient"
+    ],
+    "relations": [
+      "CAUSES",
+      "TREATS",
+      "PREVENTS",
+      "DIAGNOSED_BY",
+      "SYMPTOM_OF",
+      "COMPLICATION_OF",
+      "TRANSMITTED_BY",
+      "AFFECTS",
+      "ANTIDOTE_FOR",
+      "PART_OF",
+      "RISK_FACTOR_FOR"
+    ],
+    "skipped_types": [
+      "index",
+      "extra"
+    ],
+    "cold_start_s": 85,
+    "quality": {
+      "chunks": 30,
+      "json_valid": "30/30",
+      "triples_raw": 186,
+      "triples_kept": 183,
+      "kept_per_chunk": 6.1,
+      "quote_verbatim": 0.978,
+      "quote_repaired": 0.005,
+      "quote_rejected": 0.016,
+      "quote_valid_after_repair": 0.984,
+      "rejected_with_ellipsis": 0,
+      "chunks_with_0_kept": 7,
+      "chunks_at_cap": 11,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 751,
+      "tokens_out_per_chunk": 455,
+      "out_tok_per_s": 411,
+      "wall_s": 33.2,
+      "s_per_chunk": 1.108,
+      "projected_gpu_h": 3.87,
+      "projected_usd": 7.36
+    },
+    "throughput": {
+      "chunks": 122,
+      "json_valid": "122/122",
+      "triples_raw": 666,
+      "triples_kept": 651,
+      "kept_per_chunk": 5.34,
+      "quote_verbatim": 0.965,
+      "quote_repaired": 0.012,
+      "quote_rejected": 0.023,
+      "quote_valid_after_repair": 0.977,
+      "rejected_with_ellipsis": 11,
+      "chunks_with_0_kept": 35,
+      "chunks_at_cap": 38,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 748,
+      "tokens_out_per_chunk": 400,
+      "out_tok_per_s": 911,
+      "wall_s": 53.6,
+      "s_per_chunk": 0.439,
+      "projected_gpu_h": 1.54,
+      "projected_usd": 2.91
+    },
+    "containers": [
+      {
+        "model": "qwen14",
+        "task": "ta-01M8N5M2SX6MRASM4CTX8MF6PR",
+        "gpu": "L40S",
+        "boot_s": 83,
+        "alive_s": 174,
+        "running": true,
+        "gpu_usd": 0.0941,
+        "start": 1796006876.6592543
+      }
+    ]
+  },
+  "run_20261130-092319": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_triples": 10,
+    "quote_words": 40,
+    "max_tokens": 2048,
+    "workers": 64,
+    "repair_ratio": 0.9,
+    "entity_types": [
+      "Disease",
+      "Drug",
+      "Organism",
+      "Anatomy",
+      "Sign/Symptom",
+      "Test",
+      "Procedure",
+      "Vaccine",
+      "Poison",
+      "Programme/Act/Organisation",
+      "Nutrient"
+    ],
+    "relations": [
+      "CAUSES",
+      "TREATS",
+      "PREVENTS",
+      "DIAGNOSED_BY",
+      "SYMPTOM_OF",
+      "COMPLICATION_OF",
+      "TRANSMITTED_BY",
+      "AFFECTS",
+      "ANTIDOTE_FOR",
+      "PART_OF",
+      "RISK_FACTOR_FOR"
+    ],
+    "skipped_types": [
+      "index",
+      "extra"
+    ],
+    "chunks_done": 12270,
+    "errors": 1,
+    "wall_s": 3725,
+    "cold_start_s": 1,
+    "stopped": null,
+    "chunks_per_s": 3.294
+  },
+  "run_20261130-092337": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_triples": 10,
+    "quote_words": 40,
+    "max_tokens": 2048,
+    "workers": 64,
+    "repair_ratio": 0.9,
+    "entity_types": [
+      "Disease",
+      "Drug",
+      "Organism",
+      "Anatomy",
+      "Sign/Symptom",
+      "Test",
+      "Procedure",
+      "Vaccine",
+      "Poison",
+      "Programme/Act/Organisation",
+      "Nutrient"
+    ],
+    "relations": [
+      "CAUSES",
+      "TREATS",
+      "PREVENTS",
+      "DIAGNOSED_BY",
+      "SYMPTOM_OF",
+      "COMPLICATION_OF",
+      "TRANSMITTED_BY",
+      "AFFECTS",
+      "ANTIDOTE_FOR",
+      "PART_OF",
+      "RISK_FACTOR_FOR"
+    ],
+    "skipped_types": [
+      "index",
+      "extra"
+    ],
+    "chunks_done": 1,
+    "errors": 0,
+    "wall_s": 1,
+    "cold_start_s": 1,
+    "stopped": null,
+    "chunks_per_s": 0.927
+  },
+  "full": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_triples": 10,
+    "quote_words": 40,
+    "max_tokens": 2048,
+    "workers": 64,
+    "repair_ratio": 0.9,
+    "entity_types": [
+      "Disease",
+      "Drug",
+      "Organism",
+      "Anatomy",
+      "Sign/Symptom",
+      "Test",
+      "Procedure",
+      "Vaccine",
+      "Poison",
+      "Programme/Act/Organisation",
+      "Nutrient"
+    ],
+    "relations": [
+      "CAUSES",
+      "TREATS",
+      "PREVENTS",
+      "DIAGNOSED_BY",
+      "SYMPTOM_OF",
+      "COMPLICATION_OF",
+      "TRANSMITTED_BY",
+      "AFFECTS",
+      "ANTIDOTE_FOR",
+      "PART_OF",
+      "RISK_FACTOR_FOR"
+    ],
+    "skipped_types": [
+      "index",
+      "extra"
+    ],
+    "chunks": 12271,
+    "json_valid": "12267/12271",
+    "triples_raw": 68069,
+    "triples_kept": 64545,
+    "kept_per_chunk": 5.26,
+    "quote_verbatim": 0.932,
+    "quote_repaired": 0.016,
+    "quote_rejected": 0.052,
+    "quote_valid_after_repair": 0.948,
+    "rejected_with_ellipsis": 1943,
+    "chunks_with_0_kept": 3228,
+    "chunks_at_cap": 4137,
+    "finish_length": 4,
+    "tokens_in_per_chunk": 734,
+    "tokens_out_per_chunk": 415
+  },
+  "graph": {
+    "counts": {
+      "triples": 64545,
+      "entities": 39639,
+      "repaired_share": 0.017,
+      "chunks_with_triples": 9043,
+      "by_relation": {
+        "AFFECTS": 17548,
+        "TREATS": 8979,
+        "PART_OF": 8737,
+        "CAUSES": 7927,
+        "SYMPTOM_OF": 6240,
+        "RISK_FACTOR_FOR": 4479,
+        "DIAGNOSED_BY": 3993,
+        "PREVENTS": 2878,
+        "COMPLICATION_OF": 2687,
+        "TRANSMITTED_BY": 930,
+        "ANTIDOTE_FOR": 147
+      },
+      "by_book": {
+        "park_psm": 29954,
+        "khurana_ophthal": 15099,
+        "dhingra_ent": 12065,
+        "bardale_fmt": 7427
+      },
+      "entities_by_type": {
+        "Sign/Symptom": 8372,
+        "Disease": 7413,
+        "Anatomy": 7123,
+        "Procedure": 6599,
+        "Programme/Act/Organisation": 3519,
+        "Test": 2100,
+        "Drug": 1823,
+        "Organism": 1291,
+        "Poison": 657,
+        "Nutrient": 394,
+        "Vaccine": 348
+      },
+      "entities_in_2plus_books": 2403
+    },
+    "golden": {
+      "tune_evidence_parts": 69,
+      "parts_with_triple": 56,
+      "share": 0.812,
+      "by_category": {
+        "ex": "7/9",
+        "fig": "4/5",
+        "mp": "15/19",
+        "sim": "12/15",
+        "tab": "7/9",
+        "xb": "11/12"
+      },
+      "xb_linked": "2/6",
+      "xb": {
+        "xb-03": {
+          "linked": false,
+          "n_shared": 0
+        },
+        "xb-04": {
+          "linked": true,
+          "n_shared": 1
+        },
+        "xb-05": {
+          "linked": true,
+          "n_shared": 1
+        },
+        "xb-06": {
+          "linked": false,
+          "n_shared": 0
+        },
+        "xb-09": {
+          "linked": false,
+          "n_shared": 0
+        },
+        "xb-10": {
+          "linked": false,
+          "n_shared": 0
+        }
+      }
+    },
+    "merges_approved": 797
+  }
+}
