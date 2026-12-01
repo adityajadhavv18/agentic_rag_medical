@@ -8,9 +8,12 @@ Structure layer (free, from the chunk payload, all 12,591 chunks):
   index / front-matter chunks have no chapter: (:MbbsBook)-[:CONTAINS]->(:MbbsChunk)
   (:MbbsChunk)-[:NEXT]->(:MbbsChunk) between neighbouring chunks of one book, in reading order
   Chunk nodes carry ids, type, stamp and pages, not the text (the pipeline reads text from Qdrant by chunk_id).
-LLM layer (data/kg/entities.json + triples.jsonl from kg/merge.py apply):
+LLM layer (data/kg/entities.json + triples_verified.jsonl from kg/verify.py apply; falls back to triples.jsonl):
   (:MbbsEntity {key, name, type, types, mentions})
-  (:MbbsEntity)-[:<RELATION> {quote, chunk_id, book_id, dose, repaired}]->(:MbbsEntity)   one edge per triple
+  (:MbbsEntity)-[:<RELATION> {quote, chunk_id, book_id, dose, repaired, verdict, orig_relation, orig_head}]->(:MbbsEntity)
+      one edge per kept or fixed triple (verdict kept | fixed), in its corrected direction and relation
+  (:MbbsEntity)-[:REJECTED_FACT {orig_relation, reason, quote, chunk_id, book_id}]->(:MbbsEntity)
+      rejected triples, original direction; a different type, so fact-relation queries never see them
   (:MbbsEntity)-[:MENTIONED_IN]->(:MbbsChunk)
 
     docker start kg-neo4j
@@ -42,7 +45,9 @@ def main():
     t0 = time.perf_counter()
     chunks = P.load_chunks()
     ents = json.loads((OUT / "entities.json").read_text())
-    triples = [json.loads(l) for l in (OUT / "triples.jsonl").open()]
+    src = OUT / "triples_verified.jsonl" if (OUT / "triples_verified.jsonl").exists() else OUT / "triples.jsonl"
+    print(f"0. facts from {src.name}", flush=True)
+    triples = [json.loads(l) for l in src.open()]
     drv = GraphDatabase.driver(URI, auth=AUTH)
     with drv.session() as s:
         while True:  # delete only our own nodes, in batches
@@ -99,18 +104,37 @@ def main():
         for part in batches(mrows, 5000):
             s.run("UNWIND $rows AS r MATCH (e:MbbsEntity {key: r.key}), (k:MbbsChunk {chunk_id: r.chunk_id}) "
                   "MERGE (e)-[:MENTIONED_IN]->(k)", rows=part)
+        verified = "verdict" in triples[0]
+        used = [t for t in triples if t.get("verdict", "kept") != "rejected"]
         for rel in RELATIONS:  # relationship types can't be parameters: one query per relation
-            rrows = [t for t in triples if t["relation"] == rel]
+            rrows = [t for t in used if t["relation"] == rel]
             for part in batches(rrows):
                 s.run(f"UNWIND $rows AS r MATCH (h:MbbsEntity {{key: r.head}}), (t:MbbsEntity {{key: r.tail}}) "
                       f"CREATE (h)-[:{rel} {{quote: r.quote, chunk_id: r.chunk_id, book_id: r.book_id, "
-                      f"dose: r.dose, repaired: r.repaired}}]->(t)", rows=part)
+                      f"dose: r.dose, repaired: r.repaired, verdict: coalesce(r.verdict, 'unchecked'), "
+                      f"orig_relation: r.orig_relation, orig_head: r.orig_head}}]->(t)", rows=part)
+        if verified:  # rejected facts get their own type, so a TREATS/CAUSES/... query can never return them
+            rej = [t for t in triples if t["verdict"] == "rejected"]
+            for part in batches(rej):
+                s.run("UNWIND $rows AS r MATCH (h:MbbsEntity {key: r.orig_head}), (t:MbbsEntity {key: r.orig_tail}) "
+                      "CREATE (h)-[:REJECTED_FACT {orig_relation: r.orig_relation, reason: r.reason, quote: r.quote, "
+                      "chunk_id: r.chunk_id, book_id: r.book_id}]->(t)", rows=part)
+        n_fact = s.run(f"MATCH (:MbbsEntity)-[r]->(:MbbsEntity) WHERE type(r) IN {RELATIONS!r} "
+                       "RETURN count(r) AS n").single()["n"]
+        n_rej = s.run("MATCH (:MbbsEntity)-[r:REJECTED_FACT]->(:MbbsEntity) RETURN count(r) AS n").single()["n"]
+        n_bad = s.run(f"MATCH (:MbbsEntity)-[r]->(:MbbsEntity) WHERE type(r) IN {RELATIONS!r} "
+                      "AND NOT r.verdict IN ['kept', 'fixed', 'unchecked'] RETURN count(r) AS n").single()["n"]
+        check = {"fact_edges": n_fact, "expected_kept_plus_fixed": len(used), "rejected_edges": n_rej,
+                 "expected_rejected": len(triples) - len(used), "fact_edges_with_other_verdict": n_bad,
+                 "ok": n_fact == len(used) and n_rej == len(triples) - len(used) and n_bad == 0}
+        print(f"   check: {check}", flush=True)
         counts = s.run("MATCH (n) WHERE any(l IN labels(n) WHERE l STARTS WITH 'Mbbs') "
                        "RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label").data()
         rels = s.run("MATCH (a)-[r]->(b) WHERE any(l IN labels(a) WHERE l STARTS WITH 'Mbbs') "
                      "RETURN type(r) AS rel, count(*) AS n ORDER BY n DESC").data()
     drv.close()
-    report = {"nodes": {c["label"]: c["n"] for c in counts}, "relationships": {r["rel"]: r["n"] for r in rels},
+    report = {"facts_file": src.name, "check": check,
+              "nodes": {c["label"]: c["n"] for c in counts}, "relationships": {r["rel"]: r["n"] for r in rels},
               "load_s": round(time.perf_counter() - t0)}
     (OUT / "neo4j_report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=1))

@@ -369,5 +369,856 @@
       }
     },
     "merges_approved": 797
+  },
+  "verify_pilot": {
+    "checker": "Qwen/Qwen3-32B-FP8",
+    "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "structured_output": "json_schema (rel enum + NONE, swap bool)",
+    "workers": 64,
+    "max_tokens": 800,
+    "seed": 20261201,
+    "cold_start_s": 99,
+    "quality": {
+      "chunks": 39,
+      "triples": 301,
+      "self_loops": 2,
+      "kept": 127,
+      "fixed": 35,
+      "rejected": 139,
+      "error": 0,
+      "share_kept_or_fixed": 0.538,
+      "fixed_swap_only": 16,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 1251,
+      "tokens_out_per_chunk": 204,
+      "wall_s": 41.3,
+      "s_per_chunk": 1.058
+    },
+    "speed": {
+      "chunks": 120,
+      "triples": 821,
+      "self_loops": 3,
+      "kept": 463,
+      "fixed": 53,
+      "rejected": 305,
+      "error": 0,
+      "share_kept_or_fixed": 0.629,
+      "fixed_swap_only": 38,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 1192,
+      "tokens_out_per_chunk": 183,
+      "wall_s": 95.0,
+      "s_per_chunk": 0.792
+    },
+    "projection": {
+      "chunks_to_check": 9040,
+      "projected_gpu_h": 1.99,
+      "projected_usd_run": 3.88,
+      "projected_usd_with_boot_and_idle": 4.09
+    },
+    "old_30_vs_blind_eye_labels": "20/30",
+    "old_30_rows": [
+      {
+        "item": 1,
+        "label": "loose",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 2,
+        "label": "ok",
+        "action": "kept",
+        "rel": "TRANSMITTED_BY",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 3,
+        "label": "loose",
+        "action": "kept",
+        "rel": "COMPLICATION_OF",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 4,
+        "label": "drop",
+        "action": "fixed",
+        "rel": "SYMPTOM_OF",
+        "swap": true,
+        "right": false
+      },
+      {
+        "item": 5,
+        "label": "fix:SYMPTOM_OF+swap",
+        "action": "fixed",
+        "rel": "SYMPTOM_OF",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 6,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 7,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 8,
+        "label": "loose",
+        "action": "fixed",
+        "rel": "PART_OF",
+        "swap": true,
+        "right": false
+      },
+      {
+        "item": 9,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 10,
+        "label": "swap",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 11,
+        "label": "swap",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 12,
+        "label": "loose",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 13,
+        "label": "ok",
+        "action": "kept",
+        "rel": "PART_OF",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 14,
+        "label": "ok",
+        "action": "kept",
+        "rel": "CAUSES",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 15,
+        "label": "swap",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 16,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 17,
+        "label": "drop",
+        "action": "kept",
+        "rel": "COMPLICATION_OF",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 18,
+        "label": "ok",
+        "action": "kept",
+        "rel": "TREATS",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 19,
+        "label": "swap",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 20,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 21,
+        "label": "ok",
+        "action": "kept",
+        "rel": "PART_OF",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 22,
+        "label": "drop",
+        "action": "fixed",
+        "rel": "AFFECTS",
+        "swap": true,
+        "right": false
+      },
+      {
+        "item": 23,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 24,
+        "label": "ok",
+        "action": "kept",
+        "rel": "AFFECTS",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 25,
+        "label": "loose",
+        "action": "kept",
+        "rel": "TRANSMITTED_BY",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 26,
+        "label": "ok",
+        "action": "kept",
+        "rel": "TREATS",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 27,
+        "label": "drop",
+        "action": "kept",
+        "rel": "AFFECTS",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 28,
+        "label": "fix:SYMPTOM_OF+swap",
+        "action": "fixed",
+        "rel": "SYMPTOM_OF",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 29,
+        "label": "swap",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 30,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      }
+    ],
+    "new_50_eye": {
+      "reader": "one reader (same as phase 8 eye check), 2026-12-01",
+      "kept_or_fixed": 33,
+      "usable_among_kept_or_fixed": 23,
+      "precision": 0.697,
+      "wrong_items": [
+        7,
+        25,
+        27,
+        34,
+        39,
+        41,
+        42,
+        43,
+        49,
+        50
+      ],
+      "wrong_from_bad_swap": [
+        25,
+        39,
+        42,
+        50
+      ],
+      "rejected": 17,
+      "good_facts_lost_among_rejected": [
+        13,
+        14,
+        17,
+        32,
+        45
+      ]
+    },
+    "containers": [
+      {
+        "model": "qwen",
+        "task": "ta-01M8QSC3D64TYXGHVEWAG4ZYWR",
+        "gpu": "L40S",
+        "boot_s": 91,
+        "alive_s": 230,
+        "running": true,
+        "gpu_usd": 0.1248,
+        "start": 1796094695.3299725
+      }
+    ],
+    "old_30_precision": {
+      "kept_or_fixed": 16,
+      "usable": 11,
+      "precision": 0.688,
+      "wrong_from_bad_swap": [
+        4,
+        8,
+        22
+      ],
+      "reversed_facts_rejected_not_swapped": [
+        10,
+        11,
+        15,
+        19,
+        29
+      ]
+    },
+    "pilot_gpu_usd_own_log": 0.162
+  },
+  "verify_pilot_v2": {
+    "checker": "Qwen/Qwen3-32B-FP8",
+    "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "version": "v2",
+    "structured_output": "json_schema (one enum string per fact: 'A REL B' | 'B REL A' | 'NONE')",
+    "workers": 64,
+    "max_tokens": 800,
+    "seed": 20261201,
+    "cold_start_s": 104,
+    "quality": {
+      "chunks": 39,
+      "triples": 301,
+      "self_loops": 2,
+      "kept": 130,
+      "fixed": 84,
+      "rejected": 87,
+      "error": 0,
+      "share_kept_or_fixed": 0.711,
+      "fixed_swap_only": 71,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 1486,
+      "tokens_out_per_chunk": 56,
+      "wall_s": 24.4,
+      "s_per_chunk": 0.626
+    },
+    "speed": {
+      "chunks": 120,
+      "triples": 821,
+      "self_loops": 3,
+      "kept": 473,
+      "fixed": 118,
+      "rejected": 230,
+      "error": 0,
+      "share_kept_or_fixed": 0.72,
+      "fixed_swap_only": 103,
+      "finish_length": 0,
+      "tokens_in_per_chunk": 1419,
+      "tokens_out_per_chunk": 52,
+      "wall_s": 61.5,
+      "s_per_chunk": 0.512
+    },
+    "projection": {
+      "chunks_to_check": 9040,
+      "projected_gpu_h": 1.29,
+      "projected_usd_run": 2.51,
+      "projected_usd_with_boot": 2.6
+    },
+    "old_30_vs_blind_eye_labels": "23/30",
+    "old_30_rows": [
+      {
+        "item": 1,
+        "label": "loose",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 2,
+        "label": "ok",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 3,
+        "label": "loose",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 4,
+        "label": "drop",
+        "action": "kept",
+        "rel": "SYMPTOM_OF",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 5,
+        "label": "fix:SYMPTOM_OF+swap",
+        "action": "fixed",
+        "rel": "SYMPTOM_OF",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 6,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 7,
+        "label": "drop",
+        "action": "kept",
+        "rel": "AFFECTS",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 8,
+        "label": "loose",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 9,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 10,
+        "label": "swap",
+        "action": "fixed",
+        "rel": "DIAGNOSED_BY",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 11,
+        "label": "swap",
+        "action": "fixed",
+        "rel": "PART_OF",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 12,
+        "label": "loose",
+        "action": "kept",
+        "rel": "CAUSES",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 13,
+        "label": "ok",
+        "action": "kept",
+        "rel": "PART_OF",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 14,
+        "label": "ok",
+        "action": "kept",
+        "rel": "CAUSES",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 15,
+        "label": "swap",
+        "action": "fixed",
+        "rel": "CAUSES",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 16,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 17,
+        "label": "drop",
+        "action": "fixed",
+        "rel": "COMPLICATION_OF",
+        "swap": true,
+        "right": false
+      },
+      {
+        "item": 18,
+        "label": "ok",
+        "action": "kept",
+        "rel": "TREATS",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 19,
+        "label": "swap",
+        "action": "fixed",
+        "rel": "CAUSES",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 20,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 21,
+        "label": "ok",
+        "action": "kept",
+        "rel": "PART_OF",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 22,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 23,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 24,
+        "label": "ok",
+        "action": "kept",
+        "rel": "AFFECTS",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 25,
+        "label": "loose",
+        "action": "kept",
+        "rel": "TRANSMITTED_BY",
+        "swap": false,
+        "right": true
+      },
+      {
+        "item": 26,
+        "label": "ok",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 27,
+        "label": "drop",
+        "action": "fixed",
+        "rel": "AFFECTS",
+        "swap": true,
+        "right": false
+      },
+      {
+        "item": 28,
+        "label": "fix:SYMPTOM_OF+swap",
+        "action": "kept",
+        "rel": "CAUSES",
+        "swap": false,
+        "right": false
+      },
+      {
+        "item": 29,
+        "label": "swap",
+        "action": "fixed",
+        "rel": "DIAGNOSED_BY",
+        "swap": true,
+        "right": true
+      },
+      {
+        "item": 30,
+        "label": "drop",
+        "action": "rejected",
+        "rel": "NONE",
+        "swap": false,
+        "right": true
+      }
+    ],
+    "new_50_eye": {
+      "reader": "one reader, same standard as v1, 2026-12-01",
+      "kept_or_fixed": 43,
+      "usable": 25,
+      "precision": 0.581,
+      "wrong_items": [
+        3,
+        7,
+        8,
+        12,
+        16,
+        18,
+        22,
+        27,
+        28,
+        31,
+        34,
+        35,
+        37,
+        41,
+        43,
+        44,
+        48,
+        49
+      ]
+    },
+    "containers": [
+      {
+        "model": "qwen",
+        "task": "ta-01M8QT0R5TMN0HY69MBC9EZEDR",
+        "gpu": "L40S",
+        "boot_s": 103,
+        "alive_s": 203,
+        "running": false,
+        "gpu_usd": 0.1099,
+        "start": 1796095371.4052448
+      }
+    ],
+    "pilot_gpu_usd_own_log": 0.11,
+    "old_30_precision": {
+      "kept_or_fixed": 18,
+      "usable": 13,
+      "precision": 0.722,
+      "wrong_items": [
+        4,
+        7,
+        17,
+        27,
+        28
+      ]
+    },
+    "plus_type_rules_offline": {
+      "rule": "final fact must fit the relation's head/tail entity types (from the prompt's definitions); if only the swapped fact fits, swap; else reject. Free, code only.",
+      "pilot_counts": {
+        "ok": 710,
+        "type_swap": 24,
+        "type_reject": 71,
+        "rejected_by_model": 312
+      },
+      "new_50": {
+        "kept_or_fixed": 35,
+        "usable": 26,
+        "precision": 0.743
+      },
+      "old_30": {
+        "kept_or_fixed": 17,
+        "usable": 12,
+        "precision": 0.706
+      },
+      "combined_precision": 0.731
+    },
+    "v1_and_v2_agree_offline": {
+      "new_50": "19/24",
+      "old_30": "7/7",
+      "combined_precision": 0.839,
+      "note": "needs both full runs (~$6.5)"
+    }
+  },
+  "verify_run_20261201-103219": {
+    "version": "v2",
+    "checker": "Qwen/Qwen3-32B-FP8",
+    "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+    "chunks_done": 9040,
+    "errors": 0,
+    "wall_s": 4843,
+    "cold_start_s": 106,
+    "stopped": null,
+    "chunks_per_s": 1.867
+  },
+  "verify_full": {
+    "triples": 64545,
+    "chunks_checked": 9040,
+    "kept": 25691,
+    "fixed": 11073,
+    "rejected": 27781,
+    "share_used": 0.57,
+    "reasons": {
+      "model": 54570,
+      "type-rule": 7755,
+      "model+type-rule": 1671,
+      "model-error": 390,
+      "self-loop": 159
+    },
+    "fixed_how": {
+      "swap only": 9675,
+      "relabel+swap": 743,
+      "relabel": 655
+    },
+    "used_by_relation": {
+      "AFFECTS": 6440,
+      "CAUSES": 6295,
+      "PART_OF": 5203,
+      "TREATS": 5175,
+      "SYMPTOM_OF": 5012,
+      "RISK_FACTOR_FOR": 2712,
+      "PREVENTS": 2155,
+      "COMPLICATION_OF": 1565,
+      "DIAGNOSED_BY": 1532,
+      "TRANSMITTED_BY": 644,
+      "ANTIDOTE_FOR": 31
+    },
+    "used_by_book": {
+      "park_psm": 15473,
+      "khurana_ophthal": 9670,
+      "dhingra_ent": 7562,
+      "bardale_fmt": 4059
+    },
+    "finish_length": 43,
+    "tokens_in_per_chunk": 1450,
+    "tokens_out_per_chunk": 56,
+    "eye_50_used": {
+      "reader": "one reader, same standard as pilots, 2026-12-01",
+      "seed": 20261203,
+      "excludes_pilot_chunks": true,
+      "usable": 41,
+      "of": 50,
+      "precision": 0.82,
+      "wrong_items": [
+        5,
+        6,
+        15,
+        18,
+        21,
+        22,
+        27,
+        29,
+        31
+      ],
+      "wrong_kinds": {
+        "broken or vague entity name": [
+          5,
+          6,
+          18
+        ],
+        "wrong relation/direction": [
+          15,
+          22,
+          27,
+          29,
+          31
+        ],
+        "not checkable from quote": [
+          21
+        ]
+      }
+    },
+    "eye_20_rejected": {
+      "seed": 20261204,
+      "good_facts_lost": [
+        2,
+        7,
+        9,
+        11
+      ],
+      "lost_by": "type-rule (entity typed wrongly at extraction)",
+      "rightly_rejected": 16
+    },
+    "gpu_usd_own_log": 2.69,
+    "neo4j_check": {
+      "fact_edges": 36764,
+      "expected_kept_plus_fixed": 36764,
+      "rejected_edges": 27781,
+      "expected_rejected": 27781,
+      "fact_edges_with_other_verdict": 0,
+      "ok": true
+    }
   }
 }

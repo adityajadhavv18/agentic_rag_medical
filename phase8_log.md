@@ -118,11 +118,58 @@ On the whole corpus, valid quotes are 94.8%, below the re-pilot's ~98%. The pilo
 
 ## What this means
 
+*(Written before verification, section 5; after it, used facts are ~82% correct by eye, up from ~40%.)*
+
 - **Quote faithfulness ≠ triple correctness.** The quotes are real text from the right chunk, but the 14B model often gets the relation or its direction wrong (~60% of the sample). The relation labels are noisy.
 - **The reliable part is entity → chunk.** Every entity really occurs in its quoted chunk, so `MENTIONED_IN` is a sound index from a medical term to citable chunks, and 2,403 entities bridge two or more books.
 - **Advice for the pipeline phase:** use the graph to find chunks (entity → MENTIONED_IN → chunk, neighbours via shared entities), and treat relation type and direction as hints, not facts. The answer is always grounded in the chunk text, never in a triple.
 - **Cross-book:** only 2/6 tune xb pairs share an entity in their evidence chunks, so the graph alone won't close Phase 6's cross-book gap. Query decomposition / multi-query stays needed.
 - Whether the 32B gets relations right more often was not measured (its Phase 7 sample also had weak triples). It projected ~$19 for KG alone, so re-extracting with it is outside the $6 limit anyway.
+
+## 5. Fact verification with the 32B (Phase 8b, 2026-12-01)
+
+**Why:** 12/30 usable relations was too low. His choice: a second, bigger model checks every fact; budget raised from a $6 to a **$10 hard stop** for KG + notes. Script: `kg/verify.py`.
+
+**Checker:** `Qwen/Qwen3-32B-FP8` @ `aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df` (the fixed judge), 1× L40S, non-thinking, temperature 0, JSON schema, 64 requests at once. One request per chunk: the passage + its numbered facts.
+
+**Two pilots on the same facts** (39 chunks / 301 facts with the 30 old eye-check facts, + 120 section-ordered chunks / 821 facts for speed):
+
+| Version | Answer per fact | Agrees with blind labels (old 30) | Used facts correct (80 read by eye) | Projected full run |
+|---|---|---|---:|---:|
+| v1 | `{n, rel, swap}` | 20/30 | 69% (34/49) | $4.09 |
+| v2 | one string from a fixed list: "A REL B", "B REL A" or "NONE" | 23/30 | 62% (38/61) | $2.60 |
+| v2 + type rules (offline) | | | **73% (38/52)** | $2.60 |
+
+- The blind labels for the old 30 were written to `data/kg/eye_labels_v1.json` before any model ran.
+- v1's `swap` flag confused the model: it swapped facts that were already right and dropped reversed ones.
+- v2 fixed the reversed facts (5/5 of the old ones) but made new wrong swaps and kept junk entities.
+- Three junk-word examples copied from the eye sample were removed from the v2 prompt before it ran, so the test isn't flattered.
+
+**Type rules (free, code):** each relation must connect the right kinds of things. The allowed head/tail types come from the prompt's own definitions; for example AFFECTS must end on Anatomy and DIAGNOSED_BY on a Test, Sign or Procedure. If only the swapped fact fits, it is swapped; otherwise it is rejected.
+
+**Full run (v2 + type rules):**
+- 9,040 chunks in 80.7 min, 0 request errors;
+- 43 chunks hit the 800-token cap, so their 390 facts are flagged `model-error` and not used;
+- cost guard at 1,000 chunks projected $2.70.
+
+| Verdict | Facts | |
+|---|---:|---|
+| kept (correct as written) | 25,691 | 39.8% |
+| fixed | 11,073 | 17.2% (9,675 swap only, 655 relabel, 743 both) |
+| rejected (flagged, not deleted) | 27,781 | 43.0% (by the model 19,477; type rule 7,755; model error 390; self-loop 159) |
+| **used = kept + fixed** | **36,764** | **57%** |
+
+**Accuracy on a fresh sample:** 50 random used facts, none from the pilot chunks, seed 20261203.
+- **41/50 = 82%** correct or usable (one reader; with n = 50 the true value could be roughly 70–90%). Before verification it was 12/30 = 40%.
+- The 9 wrong: 3 broken or vague entity names ("severe o", "pirin", "Disease"), 5 wrong relation or direction (synonym or boundary written as PART_OF, a complication of the treatment written as one of the disease), 1 not checkable from its quote.
+- 20 random rejected facts: 16 rightly rejected; 4 good facts lost, all to the type rule because the extractor had given an entity the wrong type.
+
+**Neo4j reload:**
+- kept and fixed facts are typed relation edges in their corrected direction, with `verdict`, `orig_relation` and `orig_head` on the edge;
+- rejected facts are `REJECTED_FACT` edges (original direction, `orig_relation`, `reason`), so a TREATS/CAUSES/… query never returns them;
+- load check: fact edges 36,764 = kept + fixed; REJECTED_FACT 27,781 = rejected; 0 fact edges with any other verdict.
+
+**Cost:** pilots $0.16 + $0.11; full run $2.69 (own log). Phase 8b total **$2.96**.
 
 ## Problems and fixes
 
@@ -146,9 +193,11 @@ On the whole corpus, valid quotes are 94.8%, below the re-pilot's ~98%. The pilo
 | Item | $ |
 |---|---:|
 | Qwen3-14B L40S container (alive 4,289 s: re-pilot + full run + 1-chunk redo) | 2.32 (own log) / 2.37 (Modal billing, incl. CPU/RAM) |
-| **Phase 8 total** | **2.37** |
+| **Phase 8 extraction** | **2.37** |
+| Phase 8b verification: 2 pilots + full run (32B, own log) | 2.96 |
+| **Phase 8 total** | **5.33** |
 
-**$6 hard stop:** KG used $2.37, so **$3.63 is left for Phase 9 notes** (projected $1.56 + overheads). The month is at $7.55 metered, all covered by credits; about $22.4 left.
+**Hard stop:** first $6 for KG + notes, raised by him to **$10** for the verification. KG used $5.33, so **about $4.67 is left for Phase 9 notes** (projected ~$1.6 + overheads).
 
 ## Outputs
 
