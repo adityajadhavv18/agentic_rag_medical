@@ -15,6 +15,8 @@ No-answer items have no evidence and are skipped, as in the harness.
 
     uv run ingest/baseline_retrieval.py sanity     # 10 hand-written questions: right book + chapter in the top 5?
     uv run ingest/baseline_retrieval.py tune       # TUNE split only. The test split is never run here.
+    uv run ingest/baseline_retrieval.py tune --collection medical_mbbs_notes_v1   # Phase 9: same, on the notes
+                                                   # collection -> results/phase9_notes_tune.json
 
 Outputs: data/qdrant/{sanity,baseline_tune}_detail.json (questions, top-20 chunk ids and books; git-ignored),
 results/phase6_baseline_tune.json (aggregate metrics only, no book text; committable).
@@ -36,6 +38,10 @@ from fastembed import SparseTextEmbedding, TextEmbedding
 from qdrant_client import QdrantClient, models
 
 from qdrant_ingest import (BM25, BM25_MODEL, COLLECTION, DENSE, DENSE_MODEL, QDRANT_URL, SPLADE, SPLADE_MODEL)
+
+if "--collection" in sys.argv:  # Phase 9: score another collection with the identical code
+    COLLECTION = sys.argv[sys.argv.index("--collection") + 1]
+TAG = "baseline" if COLLECTION == "medical_mbbs_v1" else "notes"
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "data" / "golden"
@@ -179,9 +185,9 @@ def tune():
         }
 
     report = {
-        "phase": 6, "golden_set": "golden_mbbs_tune_v1.jsonl", "split": "tune",
+        "phase": 6 if TAG == "baseline" else 9, "golden_set": "golden_mbbs_tune_v1.jsonl", "split": "tune",
         "n_questions": len(items), "n_scored": len({r["id"] for r in per_q}),
-        "collection": COLLECTION, "index_text": "embed_text", "contexts_scored": "text",
+        "collection": COLLECTION, "index_text": "embed_text" if TAG == "baseline" else "stamp + note + plain body", "contexts_scored": "text",
         "models": {DENSE: DENSE_MODEL, BM25: BM25_MODEL, SPLADE: SPLADE_MODEL},
         "list_depth": DEPTH, "rrf_k": RRF_K, "hybrid": "RRF(dense, bm25, splade)",
         "scorer": "eval_harness.metrics.retrieval_scores", "mrr_cutoff": 20,
@@ -189,8 +195,9 @@ def tune():
         "summary": summary,
     }
     RESULTS.mkdir(exist_ok=True)
-    (RESULTS / "phase6_baseline_tune.json").write_text(json.dumps(report, indent=2))
-    (OUT / "baseline_tune_detail.json").write_text(json.dumps({"per_question": per_q, "top20": detail}, indent=2))
+    (RESULTS / ("phase6_baseline_tune.json" if TAG == "baseline" else "phase9_notes_tune.json")).write_text(
+        json.dumps(report, indent=2))
+    (OUT / f"{TAG}_tune_detail.json").write_text(json.dumps({"per_question": per_q, "top20": detail}, indent=2))
 
     print(f"TUNE: {report['n_scored']} answerable of {len(items)}\n")
     print(f"{'':8}" + "".join(f"{m:>11}" for m in metrics) + f"{'xb both@20':>12}{'ms':>8}")

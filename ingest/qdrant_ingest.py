@@ -13,6 +13,12 @@ every 500 texts, so a crash mid-SPLADE keeps what is done and a re-run embeds no
 Run (Qdrant up: docker start qdrant):
     caffeinate -i uv run ingest/qdrant_ingest.py            # embed (cached) + build collection + checks + snapshot
     uv run ingest/qdrant_ingest.py --no-snapshot
+    caffeinate -i uv run ingest/qdrant_ingest.py --notes    # Phase 9: collection `medical_mbbs_notes_v1`
+
+Phase 9 (--notes): same models and settings; the index text is stamp + note + plain body (the note from
+data/notes/notes_v1.jsonl goes right after the stamp line of `embed_text`, so it survives bge's 512-token cut).
+Chunks without a note (index pages, notes dropped by the number check) keep `embed_text` as is. The payload adds
+`note`. `medical_mbbs_v1` is not touched.
 """
 
 import gc
@@ -37,6 +43,8 @@ CACHE = OUT / "cache"
 
 QDRANT_URL = "http://localhost:6333"
 COLLECTION = "medical_mbbs_v1"
+COLLECTION_NOTES = "medical_mbbs_notes_v1"
+NOTES = ROOT / "data" / "notes" / "notes_v1.jsonl"
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
 BM25_MODEL = "Qdrant/bm25"
 SPLADE_MODEL = "prithivida/Splade_PP_en_v1"
@@ -47,6 +55,29 @@ FLUSH_EVERY = 500
 
 def load_chunks() -> list[dict]:
     return [json.loads(line) for line in CHUNKS.open()]
+
+
+def notes_texts(chunks: list[dict]) -> tuple[list[str], dict]:
+    notes = {}
+    for line in NOTES.open():
+        r = json.loads(line)
+        if r["note"]:
+            notes[r["chunk_id"]] = " ".join(r["note"].split())
+    texts = []
+    for c in chunks:
+        n = notes.get(c["chunk_id"])
+        stamp, body = c["embed_text"].split("\n", 1)
+        texts.append(f"{stamp}\n{n}\n{body}" if n else c["embed_text"])
+    return texts, notes
+
+
+def token_lengths(texts: list[str]) -> dict:
+    """bge token counts without truncation: how many index texts are longer than bge's 512 (tail gets cut)."""
+    tok = TextEmbedding(DENSE_MODEL).model.tokenizer
+    tok.no_truncation()
+    tok.no_padding()
+    lens = [len(e.ids) for e in tok.encode_batch(texts)]
+    return {"max": max(lens), "median": statistics.median(lens), "over_512": sum(l > 512 for l in lens)}
 
 
 def point_id(chunk_id: str) -> str:
@@ -181,10 +212,18 @@ def snapshot(client: QdrantClient) -> dict:
 
 
 def main():
+    global COLLECTION
     t_start = time.perf_counter()
     chunks = load_chunks()
-    texts = [c["embed_text"] for c in chunks]
-    print(f"1. {len(chunks)} chunks -> '{COLLECTION}'", flush=True)
+    notes = {}
+    if "--notes" in sys.argv:
+        COLLECTION = COLLECTION_NOTES
+        texts, notes = notes_texts(chunks)
+        chunks = [{**c, "note": notes.get(c["chunk_id"])} for c in chunks]
+    else:
+        texts = [c["embed_text"] for c in chunks]
+    lengths = token_lengths(texts)
+    print(f"1. {len(chunks)} chunks -> '{COLLECTION}' ({len(notes)} with a note); bge tokens {lengths}", flush=True)
     vec = build_vectors(texts)
 
     client = QdrantClient(url=QDRANT_URL, timeout=300)
@@ -205,13 +244,15 @@ def main():
     report = {"collection": COLLECTION, "chunks_file": str(CHUNKS.relative_to(ROOT)),
               "chunks_sha256": hashlib.sha256(CHUNKS.read_bytes()).hexdigest(),
               "models": {DENSE: DENSE_MODEL, BM25: BM25_MODEL, SPLADE: SPLADE_MODEL}, "batch_size": BATCH,
-              "index_text": "embed_text", "timing_s": {**vec["_timing"], "upload_s": round(upload_s)},
+              "index_text": "stamp + note + plain body" if notes else "embed_text", "chunks_with_note": len(notes),
+              "notes_file": str(NOTES.relative_to(ROOT)) if notes else None, "bge_tokens": lengths, "timing_s": {**vec["_timing"], "upload_s": round(upload_s)},
               "checks": checks(client, chunks)}
     if "--no-snapshot" not in sys.argv:
         report["snapshot"] = snapshot(client)
     report["timing_s"]["total_s"] = round(time.perf_counter() - t_start)
-    (OUT / "ingest_report.json").write_text(json.dumps(report, indent=2))
-    print(f"done in {report['timing_s']['total_s']}s -> data/qdrant/ingest_report.json", flush=True)
+    name = "ingest_report_notes.json" if notes else "ingest_report.json"
+    (OUT / name).write_text(json.dumps(report, indent=2))
+    print(f"done in {report['timing_s']['total_s']}s -> data/qdrant/{name}", flush=True)
 
 
 if __name__ == "__main__":

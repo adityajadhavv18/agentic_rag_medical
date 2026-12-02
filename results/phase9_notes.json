@@ -1,0 +1,158 @@
+{
+  "phase": 9,
+  "started_at": 1796179215.219889,
+  "pilot": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_tokens": 160,
+    "workers": 64,
+    "section_context": {
+      "section": "fixed",
+      "section_chars": 6000
+    },
+    "retry": "once, if starts_this or a number not in the source",
+    "no_note_if": "a number still not in the source after the retry, or cut at max tokens",
+    "cold_start_s": 86,
+    "quality": {
+      "chunks": 30,
+      "with_note": 28,
+      "no_note_numbers": 1,
+      "no_note_length": 1,
+      "first_try_starts_this": 0.0,
+      "first_try_numbers_ok": 0.933,
+      "retried": 0.067,
+      "final_starts_this": 0.0,
+      "final_numbers_ok": 0.967,
+      "words_median": 53.0,
+      "words_max": 95,
+      "over_60_words": 8,
+      "tokens_in_per_chunk": 1726,
+      "tokens_out_per_chunk": 104,
+      "wall_s": 18.6,
+      "s_per_chunk": 0.619,
+      "projected_usd": 4.11
+    },
+    "throughput": {
+      "chunks": 122,
+      "with_note": 117,
+      "no_note_numbers": 1,
+      "no_note_length": 4,
+      "first_try_starts_this": 0.082,
+      "first_try_numbers_ok": 0.984,
+      "retried": 0.098,
+      "final_starts_this": 0.0,
+      "final_numbers_ok": 0.992,
+      "words_median": 55.0,
+      "words_max": 104,
+      "over_60_words": 41,
+      "tokens_in_per_chunk": 1644,
+      "tokens_out_per_chunk": 104,
+      "wall_s": 30.3,
+      "s_per_chunk": 0.248,
+      "projected_usd": 1.65
+    },
+    "auto_continue_rule": {
+      "starts_this_max": 0.02,
+      "numbers_ok_min": 0.97,
+      "projected_max": 2.5
+    },
+    "checks": {
+      "final_starts_this": 0.0,
+      "final_numbers_ok": 0.987,
+      "projected_total_usd": 1.72
+    },
+    "auto_continue": true
+  },
+  "run_20261202-085314": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_tokens": 160,
+    "workers": 64,
+    "section_context": {
+      "section": "fixed",
+      "section_chars": 6000
+    },
+    "retry": "once, if starts_this or a number not in the source",
+    "no_note_if": "a number still not in the source after the retry, or cut at max tokens",
+    "chunks_done": 12271,
+    "errors": 0,
+    "wall_s": 2354,
+    "cold_start_s": 0,
+    "stopped": null,
+    "chunks_per_s": 5.212
+  },
+  "full": {
+    "model": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "gpu": "L40S",
+    "vllm_args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.92",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\": false}"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "prompt_version": "v3",
+    "max_tokens": 160,
+    "workers": 64,
+    "section_context": {
+      "section": "fixed",
+      "section_chars": 6000
+    },
+    "retry": "once, if starts_this or a number not in the source",
+    "no_note_if": "a number still not in the source after the retry, or cut at max tokens",
+    "chunks": 12271,
+    "with_note": 11886,
+    "no_note_numbers": 79,
+    "no_note_length": 318,
+    "first_try_starts_this": 0.07,
+    "first_try_numbers_ok": 0.982,
+    "retried": 0.087,
+    "final_starts_this": 0.001,
+    "final_numbers_ok": 0.994,
+    "words_median": 52,
+    "words_max": 147,
+    "over_60_words": 3748,
+    "tokens_in_per_chunk": 1543,
+    "tokens_out_per_chunk": 97,
+    "gpu_usd_own_log": 1.363,
+    "eye_20": {
+      "reader": "one reader, 2026-12-02",
+      "seed": 20261202,
+      "faithful_and_useful": 18,
+      "of": 20,
+      "problems": {
+        "2": "adds a precaution (time limit) from the neighbouring chunk of the same section window",
+        "15": "garbles two facts into one ('reducing its volume by 3-4 weeks')"
+      },
+      "outside_facts_invented": 0
+    }
+  }
+}
