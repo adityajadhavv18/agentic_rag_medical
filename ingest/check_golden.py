@@ -2,6 +2,7 @@
 
     uv run ingest/check_golden.py              # tune + test
     uv run ingest/check_golden.py all          # the merged file, before splitting
+    uv run ingest/check_golden.py crag         # tune + test + the Phase 12 CRAG tune questions
 
 Every item loads under the eval harness schema (eval_harness.load_golden). Its evidence is matched exactly the way the
 harness scores it (metrics._evidence_parts: whitespace collapsed, lowercase; parts joined by " ... " or " / " must
@@ -38,7 +39,8 @@ def parts(evidence: str | None) -> list[list[str]]:  # same as eval_harness.metr
 
 
 def main():
-    names = ["all"] if sys.argv[1:] == ["all"] else ["tune", "test"]
+    names = ["all"] if sys.argv[1:] == ["all"] else ["tune", "test", "crag_tune"] if sys.argv[1:] == ["crag"] \
+        else ["tune", "test"]  # crag: Phase 12 adds golden_mbbs_crag_tune_v1 (reworded rw- + near-miss nm-)
     chunks = [json.loads(line) for line in CHUNKS.open()]
     normed = [norm(c["text"]) for c in chunks]
     problems, mapping, rows = [], {}, []

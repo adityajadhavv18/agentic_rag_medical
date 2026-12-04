@@ -1,0 +1,2642 @@
+{
+  "phase": 12,
+  "started_at": 1796309559.23079,
+  "smoke": {
+    "run_at": "2026-12-03T14:59:05+00:00",
+    "n_questions": 5,
+    "settings": {
+      "collection": "medical_mbbs_notes_v1",
+      "grader": "inside the gpt-oss-20b rerank call (grade of its top 5)",
+      "rewrite": "gpt-oss-20b, 1-3 searches with book filter",
+      "per_search": 10,
+      "max_pool": 23,
+      "kept": "first top 5 always kept",
+      "rounds": 1,
+      "still_none": "no-answer line, no generation",
+      "answer_model": "openai/gpt-oss-20b",
+      "judge": "Qwen/Qwen3-32B-FP8",
+      "workers": 32
+    },
+    "overall": {
+      "all": {
+        "n": 5,
+        "correct_base": 0.6,
+        "correct_crag": 0.8,
+        "fired": 4
+      },
+      "tune_60": {
+        "n": 3,
+        "correct_base": 0.3333,
+        "correct_crag": 0.6667,
+        "fired": 2
+      },
+      "crag_tune_15": {
+        "n": 2,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 2
+      },
+      "answerable": {
+        "n": 3,
+        "correct_base": 0.3333,
+        "correct_crag": 0.6667,
+        "fired": 2
+      },
+      "no_answer": {
+        "n": 2,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 2
+      }
+    },
+    "abstention": {
+      "base": 1.0,
+      "crag": 1.0
+    },
+    "false_refusal": {
+      "base": 0.3333,
+      "crag": 0.0
+    },
+    "faithfulness": {
+      "base": 1.0,
+      "crag": 0.9048
+    },
+    "by_category": {
+      "simple": {
+        "n": 1,
+        "correct_base": 0.0,
+        "correct_crag": 1.0,
+        "fired": 1
+      },
+      "cross-book": {
+        "n": 1,
+        "correct_base": 0.0,
+        "correct_crag": 0.0,
+        "fired": 0
+      },
+      "no-answer": {
+        "n": 1,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 1
+      },
+      "reworded": {
+        "n": 1,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 1
+      },
+      "near-miss no-answer": {
+        "n": 1,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 1
+      }
+    },
+    "changed": {
+      "fixed": [
+        "sim-kh-02"
+      ],
+      "broken": []
+    },
+    "grade_quality": {
+      "answerable_evidence_in_top5": {
+        "enough": {
+          "n": 0,
+          "of": 1
+        },
+        "partial": {
+          "n": 1,
+          "of": 2
+        },
+        "none": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "no_answer_grades": {
+        "enough": 0,
+        "partial": 0,
+        "none": 2
+      }
+    },
+    "graded_rerank_retrieval_53": {
+      "recall@5": 0.0,
+      "xb_both@5": 0.0,
+      "phase10_test_b": {
+        "recall@5": 0.981,
+        "xb_both@5": 1.0
+      }
+    },
+    "json_ok": {
+      "rerank_first": 5,
+      "rewrite": 4,
+      "rerank_second": 4
+    },
+    "latency_s": {
+      "base_p50": 22.19,
+      "crag_p50": 25.22,
+      "crag_fired_p50": 33.08,
+      "note": "measured with up to 5 questions in flight"
+    },
+    "walls_s": {
+      "first": 26,
+      "corrective": 16,
+      "answers": 7,
+      "judge": 95
+    },
+    "gpu_usd_phase_so_far": {
+      "gptoss": 0.0837,
+      "qwen": 0.0979,
+      "total": 0.1816
+    },
+    "containers": [
+      {
+        "model": "gptoss",
+        "task": "ta-01M8Y69Z0NPKP5SPK5JC6EGBXR",
+        "gpu": "L4",
+        "boot_s": 128,
+        "alive_s": 397,
+        "running": true,
+        "gpu_usd": 0.0882
+      },
+      {
+        "model": "qwen",
+        "task": "ta-01M8Y6FHYP8WPEC93KA0RG4HHR",
+        "gpu": "L40S",
+        "boot_s": 85,
+        "alive_s": 202,
+        "running": true,
+        "gpu_usd": 0.1093
+      }
+    ],
+    "per_question": [
+      {
+        "id": "sim-kh-02",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 0.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 0.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": 0.7142857142857143,
+        "refused_base": true,
+        "refused_crag": false,
+        "latency_base_s": 30.95,
+        "latency_crag_s": 46.82,
+        "searches": [
+          {
+            "query": "subacute primary angle\u2011closure attack resolution",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "mechanism of spontaneous subsidence angle\u2011closure",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "self\u2011limited acute angle\u2011closure pathophysiology",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "xb-03",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 0.0,
+        "evidence_recall5_crag": 0.0,
+        "xb_both5_first": 0.0,
+        "correct_base": 0.0,
+        "correct_crag": 0.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 22.19,
+        "latency_crag_s": 22.19,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "na-08",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 18.77,
+        "latency_crag_s": 25.22,
+        "searches": [
+          {
+            "query": "netarsudil mechanism IOP reduction Rho kinase inhibitor",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 8
+      },
+      {
+        "id": "rw-dh-02",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 26.9,
+        "latency_crag_s": 40.94,
+        "searches": [
+          {
+            "query": "pus\u2011forming middle ear infection sudden pain relief",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "otitis media purulent pain resolution",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "earache sudden relief purulent middle ear",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 20
+      },
+      {
+        "id": "nm-01",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 18.09,
+        "latency_crag_s": 23.91,
+        "searches": [
+          {
+            "query": "plasma half\u2011life THC smoking",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "THC pharmacokinetics smoking",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 12
+      }
+    ]
+  },
+  "tune": {
+    "run_at": "2026-12-03T15:19:37+00:00",
+    "n_questions": 75,
+    "settings": {
+      "collection": "medical_mbbs_notes_v1",
+      "grader": "inside the gpt-oss-20b rerank call (grade of its top 5)",
+      "rewrite": "gpt-oss-20b, 1-3 searches with book filter",
+      "per_search": 10,
+      "max_pool": 23,
+      "kept": "first top 5 always kept",
+      "rounds": 1,
+      "still_none": "no-answer line, no generation",
+      "answer_model": "openai/gpt-oss-20b",
+      "judge": "Qwen/Qwen3-32B-FP8",
+      "workers": 32
+    },
+    "overall": {
+      "all": {
+        "n": 75,
+        "correct_base": 0.98,
+        "correct_crag": 0.9667,
+        "fired": 41
+      },
+      "tune_60": {
+        "n": 60,
+        "correct_base": 0.975,
+        "correct_crag": 0.9583,
+        "fired": 29
+      },
+      "crag_tune_15": {
+        "n": 15,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 12
+      },
+      "answerable": {
+        "n": 61,
+        "correct_base": 0.9754,
+        "correct_crag": 0.959,
+        "fired": 27
+      },
+      "no_answer": {
+        "n": 14,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 14
+      }
+    },
+    "abstention": {
+      "base": 1.0,
+      "crag": 1.0
+    },
+    "false_refusal": {
+      "base": 0.0164,
+      "crag": 0.0164
+    },
+    "faithfulness": {
+      "base": 0.967,
+      "crag": 0.948
+    },
+    "by_category": {
+      "simple": {
+        "n": 15,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 5
+      },
+      "exact term": {
+        "n": 9,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 4
+      },
+      "table": {
+        "n": 9,
+        "correct_base": 1.0,
+        "correct_crag": 0.8889,
+        "fired": 5
+      },
+      "figure": {
+        "n": 5,
+        "correct_base": 0.9,
+        "correct_crag": 0.9,
+        "fired": 2
+      },
+      "multi-part": {
+        "n": 9,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 5
+      },
+      "cross-book": {
+        "n": 6,
+        "correct_base": 0.8333,
+        "correct_crag": 0.8333,
+        "fired": 1
+      },
+      "no-answer": {
+        "n": 7,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 7
+      },
+      "reworded": {
+        "n": 8,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 5
+      },
+      "near-miss no-answer": {
+        "n": 7,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "fired": 7
+      }
+    },
+    "changed": {
+      "fixed": [],
+      "broken": [
+        "tab-pk-03"
+      ]
+    },
+    "grade_quality": {
+      "answerable_evidence_in_top5": {
+        "enough": {
+          "n": 32,
+          "of": 34
+        },
+        "partial": {
+          "n": 27,
+          "of": 27
+        },
+        "none": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "no_answer_grades": {
+        "enough": 0,
+        "partial": 0,
+        "none": 14
+      }
+    },
+    "graded_rerank_retrieval_53": {
+      "recall@5": 0.9717,
+      "xb_both@5": 1.0,
+      "phase10_test_b": {
+        "recall@5": 0.981,
+        "xb_both@5": 1.0
+      }
+    },
+    "json_ok": {
+      "rerank_first": 75,
+      "rewrite": 41,
+      "rerank_second": 41
+    },
+    "latency_s": {
+      "base_p50": 64.04,
+      "crag_p50": 75.34,
+      "crag_fired_p50": 108.12,
+      "note": "measured with up to 32 questions in flight"
+    },
+    "walls_s": {
+      "first": 154,
+      "corrective": 72,
+      "answers": 42,
+      "judge": 700
+    },
+    "gpu_usd_phase_so_far": {
+      "gptoss": 0.169,
+      "qwen": 0.7258,
+      "total": 0.8948
+    },
+    "containers": [
+      {
+        "model": "gptoss",
+        "task": "ta-01M8Y69Z0NPKP5SPK5JC6EGBXR",
+        "gpu": "L4",
+        "boot_s": 128,
+        "alive_s": 761,
+        "running": false,
+        "gpu_usd": 0.169
+      },
+      {
+        "model": "qwen",
+        "task": "ta-01M8Y6FHYP8WPEC93KA0RG4HHR",
+        "gpu": "L40S",
+        "boot_s": 85,
+        "alive_s": 513,
+        "running": false,
+        "gpu_usd": 0.2781
+      },
+      {
+        "model": "qwen",
+        "task": "ta-01M8Y718FWD7R6MPEESZMWK1BR",
+        "gpu": "L40S",
+        "boot_s": 97,
+        "alive_s": 827,
+        "running": false,
+        "gpu_usd": 0.4477
+      }
+    ],
+    "per_question": [
+      {
+        "id": "sim-bd-02",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 77.59,
+        "latency_crag_s": 77.59,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-bd-03",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 74.46,
+        "latency_crag_s": 74.46,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-bd-05",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 0.6666666666666666,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 88.13,
+        "latency_crag_s": 151.06,
+        "searches": [
+          {
+            "query": "natural separation of bones vs. cut marks",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "skeletal fragmentation patterns decomposition",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "postmortem bone breakage characteristics",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 22
+      },
+      {
+        "id": "sim-dh-02",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 67.7,
+        "latency_crag_s": 67.7,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-dh-03",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 133.79,
+        "latency_crag_s": 133.79,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-dh-05",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 0.6,
+        "faith_crag": 0.6,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 74.71,
+        "latency_crag_s": 120.48,
+        "searches": [
+          {
+            "query": "residual inhibition tinnitus masker",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "tinnitus retraining therapy residual inhibition",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "tinnitus masking residual inhibition mechanism",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 7
+      },
+      {
+        "id": "sim-kh-02",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 0.8571428571428571,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 104.9,
+        "latency_crag_s": 148.71,
+        "searches": [
+          {
+            "query": "subacute primary angle\u2011closure attack resolution",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "mechanism of spontaneous subsidence angle\u2011closure",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "clinical course subacute angle\u2011closure glaucoma",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "sim-kh-03",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 79.09,
+        "latency_crag_s": 120.65,
+        "searches": [
+          {
+            "query": "progressive power add lenses alternative name",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "PALs other name progressive lenses",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "progressive add lenses synonym",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 13
+      },
+      {
+        "id": "sim-kh-04",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 58.63,
+        "latency_crag_s": 58.63,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-kh-06",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 51.95,
+        "latency_crag_s": 51.95,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-pk-01",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 65.64,
+        "latency_crag_s": 108.38,
+        "searches": [
+          {
+            "query": "food balance sheet community nutrition assessment",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 5
+      },
+      {
+        "id": "sim-pk-03",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 71.68,
+        "latency_crag_s": 71.68,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-pk-05",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 81.62,
+        "latency_crag_s": 81.62,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-pk-06",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 120.45,
+        "latency_crag_s": 120.45,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "sim-pk-07",
+        "category": "sim",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 65.6,
+        "latency_crag_s": 65.6,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "ex-bd-01",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 57.33,
+        "latency_crag_s": 108.12,
+        "searches": [
+          {
+            "query": "postmortem bacterial redistribution interval",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "autopsy microbiology postmortem interval",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "endogenous flora redistribution after death",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 21
+      },
+      {
+        "id": "ex-bd-02",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 66.29,
+        "latency_crag_s": 66.29,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "ex-dh-02",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 84.41,
+        "latency_crag_s": 130.54,
+        "searches": [
+          {
+            "query": "third branchial cleft sinus internal opening",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "branchial cleft sinus anatomy",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "branchial cleft tract opening",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "ex-dh-03",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 75.69,
+        "latency_crag_s": 75.69,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "ex-kh-01",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 64.04,
+        "latency_crag_s": 64.04,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "ex-kh-03",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 125.43,
+        "latency_crag_s": 169.21,
+        "searches": [
+          {
+            "query": "lateral orbitotomy S\u2011shaped brow incision",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "classical lateral orbitotomy technique",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "brow incision orbitotomy S\u2011shaped",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "ex-pk-01",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 67.95,
+        "latency_crag_s": 114.37,
+        "searches": [
+          {
+            "query": "duration of dapsone therapy leprosy non\u2011infectious",
+            "book": "park_psm"
+          },
+          {
+            "query": "duration of rifampicin therapy leprosy non\u2011infectious",
+            "book": "park_psm"
+          },
+          {
+            "query": "time to non\u2011infectious leprosy after MDT",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 15
+      },
+      {
+        "id": "ex-pk-04",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 62.79,
+        "latency_crag_s": 62.79,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "ex-pk-06",
+        "category": "ex",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 91.91,
+        "latency_crag_s": 91.91,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "tab-bd-01",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 83.47,
+        "latency_crag_s": 132.32,
+        "searches": [
+          {
+            "query": "uterus weight first week postpartum",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "placental attachment site size postpartum week 1",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 11
+      },
+      {
+        "id": "tab-bd-02",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 90.21,
+        "latency_crag_s": 142.49,
+        "searches": [
+          {
+            "query": "superficial slough burn wound age",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 7
+      },
+      {
+        "id": "tab-dh-02",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 133.12,
+        "latency_crag_s": 173.26,
+        "searches": [
+          {
+            "query": "disadvantages of conventional hearing aids",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "limitations of hearing aid therapy",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "conventional hearing aid drawbacks",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "tab-dh-03",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 76.67,
+        "latency_crag_s": 76.67,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "tab-kh-02",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 68.3,
+        "latency_crag_s": 68.3,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "tab-pk-01",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 138.88,
+        "latency_crag_s": 170.63,
+        "searches": [
+          {
+            "query": "injectable antibiotics for pneumonia in infants <2 months",
+            "book": "park_psm"
+          },
+          {
+            "query": "gentamicin dosing schedule 7 days to 2 months",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "tab-pk-03",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 0.0,
+        "faith_base": 0.7142857142857143,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 133.39,
+        "latency_crag_s": 168.02,
+        "searches": [
+          {
+            "query": "egg allergy contraindicated vaccines",
+            "book": "park_psm"
+          },
+          {
+            "query": "anaphylaxis after egg ingestion vaccine safety",
+            "book": "park_psm"
+          },
+          {
+            "query": "vaccines containing egg proteins",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 21
+      },
+      {
+        "id": "tab-pk-05",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 75.34,
+        "latency_crag_s": 75.34,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "tab-pk-06",
+        "category": "tab",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 93.17,
+        "latency_crag_s": 93.17,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "fig-bd-02",
+        "category": "fig",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 40.65,
+        "latency_crag_s": 40.65,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "fig-dh-02",
+        "category": "fig",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 80.97,
+        "latency_crag_s": 134.64,
+        "searches": [
+          {
+            "query": "laryngectomy incision type",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "laryngectomy incision extensions",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "fig-kh-01",
+        "category": "fig",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 0.5,
+        "correct_crag": 0.5,
+        "faith_base": 0.25,
+        "faith_crag": 0.25,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 47.22,
+        "latency_crag_s": 47.22,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "fig-kh-02",
+        "category": "fig",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 80.11,
+        "latency_crag_s": 128.9,
+        "searches": [
+          {
+            "query": "sclerocorneal tunnel incision faulty configurations",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "complications of cataract surgery tunnel incision errors",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "manual small incision cataract surgery tunnel defects",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "fig-pk-01",
+        "category": "fig",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 0.9,
+        "faith_crag": 0.9,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 54.72,
+        "latency_crag_s": 54.72,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "mp-bd-01",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 46.46,
+        "latency_crag_s": 103.21,
+        "searches": [
+          {
+            "query": "asphyxiant gases classification four groups",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "simple asphyxiants mechanism of action",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "mp-dh-01",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 47.26,
+        "latency_crag_s": 96.54,
+        "searches": [
+          {
+            "query": "origin of allergic nasal polyps ethmoid mucosa",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "rare origin of nasal polyps nasopharynx",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "mp-dh-03",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 50.78,
+        "latency_crag_s": 50.78,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "mp-kh-02",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 75.09,
+        "latency_crag_s": 136.36,
+        "searches": [
+          {
+            "query": "Best vitelliform macular dystrophy inheritance pattern",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "electrophysiology hallmark Best disease",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 11
+      },
+      {
+        "id": "mp-kh-03",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 98.03,
+        "latency_crag_s": 144.03,
+        "searches": [
+          {
+            "query": "electroretinogram a-wave origin photoreceptor response",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "electroretinogram b-wave source bipolar cell activity",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "electroretinogram c-wave mechanism retinal pigment epithelium",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 16
+      },
+      {
+        "id": "mp-pk-03",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 56.33,
+        "latency_crag_s": 56.33,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "mp-pk-04",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 0.8,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 69.61,
+        "latency_crag_s": 116.13,
+        "searches": [
+          {
+            "query": "International Labour Organization establishment date affiliation body first purpose",
+            "book": "park_psm"
+          },
+          {
+            "query": "ILO founding year affiliation UN body purpose",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 9
+      },
+      {
+        "id": "mp-pk-05",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 0.8888888888888888,
+        "faith_crag": 0.8888888888888888,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 65.32,
+        "latency_crag_s": 65.32,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "mp-pk-07",
+        "category": "mp",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 45.94,
+        "latency_crag_s": 45.94,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "xb-03",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 0.0,
+        "evidence_recall5_crag": 0.0,
+        "xb_both5_first": 1.0,
+        "correct_base": 0.0,
+        "correct_crag": 0.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 38.12,
+        "latency_crag_s": 38.12,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "xb-04",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": 1.0,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 38.49,
+        "latency_crag_s": 38.49,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "xb-05",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "partial",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": 1.0,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 74.93,
+        "latency_crag_s": 132.65,
+        "searches": [
+          {
+            "query": "sensorineural deafness incidence mumps",
+            "book": "any"
+          },
+          {
+            "query": "mumps virus inner ear labyrinthitis pathogenesis",
+            "book": "any"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "xb-06",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": 1.0,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 75.7,
+        "latency_crag_s": 75.7,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "xb-09",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 0.5,
+        "evidence_recall5_crag": 0.5,
+        "xb_both5_first": 1.0,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 38.76,
+        "latency_crag_s": 38.76,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "xb-10",
+        "category": "xb",
+        "set": "tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": 1.0,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 55.76,
+        "latency_crag_s": 55.76,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "na-05",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 35.29,
+        "latency_crag_s": 86.08,
+        "searches": [
+          {
+            "query": "semaglutide weekly maintenance dose weight loss",
+            "book": "any"
+          },
+          {
+            "query": "GLP\u20111 receptor agonist dosing for obesity",
+            "book": "any"
+          },
+          {
+            "query": "semaglutide 2.4 mg weekly regimen",
+            "book": "any"
+          }
+        ],
+        "new_chunks": 23
+      },
+      {
+        "id": "na-07",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 26.96,
+        "latency_crag_s": 53.17,
+        "searches": [
+          {
+            "query": "CFTR \u0394F508 mutation cystic fibrosis",
+            "book": "park_psm"
+          },
+          {
+            "query": "\u0394F508 most common CFTR mutation",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "na-08",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 29.5,
+        "latency_crag_s": 78.05,
+        "searches": [
+          {
+            "query": "netarsudil mechanism of IOP reduction",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "Rho kinase inhibitor aqueous humor dynamics",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 17
+      },
+      {
+        "id": "na-09",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 29.87,
+        "latency_crag_s": 77.66,
+        "searches": [
+          {
+            "query": "Bharatiya Nyaya Sanhita 2023 murder section",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "punishment for murder section 2023",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "criminal law murder clause 2023",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 14
+      },
+      {
+        "id": "na-10",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 27.61,
+        "latency_crag_s": 70.88,
+        "searches": [
+          {
+            "query": "balloon sinuplasty definition",
+            "book": "any"
+          },
+          {
+            "query": "indications balloon sinuplasty vs conventional sinus surgery",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "advantages complications balloon sinuplasty",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 22
+      },
+      {
+        "id": "na-11",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 24.19,
+        "latency_crag_s": 64.71,
+        "searches": [
+          {
+            "query": "polyvalent anti\u2011snake venom price India",
+            "book": "any"
+          },
+          {
+            "query": "anti\u2011snake venom cost India",
+            "book": "any"
+          },
+          {
+            "query": "snake bite treatment cost India",
+            "book": "any"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "na-12",
+        "category": "na",
+        "set": "tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 27.14,
+        "latency_crag_s": 64.95,
+        "searches": [
+          {
+            "query": "cost of cochlear implant India",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "price range cochlear implant India",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "cochlear implant cost India",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 5
+      },
+      {
+        "id": "rw-pk-01",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 0.3333333333333333,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 41.17,
+        "latency_crag_s": 94.43,
+        "searches": [
+          {
+            "query": "electrolysis of saline water disinfectant",
+            "book": "park_psm"
+          },
+          {
+            "query": "chlorine generation from NaCl electrolysis",
+            "book": "park_psm"
+          },
+          {
+            "query": "hypochlorite formation electrolytic water",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 18
+      },
+      {
+        "id": "rw-pk-02",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 68.09,
+        "latency_crag_s": 125.22,
+        "searches": [
+          {
+            "query": "paranoid schizophrenia suspiciousness",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "delusional disorder false beliefs",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "schizophrenia persecutory delusions",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "rw-kh-01",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 35.25,
+        "latency_crag_s": 35.25,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "rw-kh-02",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 35.06,
+        "latency_crag_s": 35.06,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "rw-dh-01",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 0.6666666666666666,
+        "faith_crag": 0.5833333333333334,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 44.91,
+        "latency_crag_s": 101.19,
+        "searches": [
+          {
+            "query": "adenoid hypertrophy growth failure nutrition",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "nasopharyngeal obstruction feeding difficulties weight gain",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "adenoidectomy impact on growth",
+            "book": "any"
+          }
+        ],
+        "new_chunks": 21
+      },
+      {
+        "id": "rw-dh-02",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 43.77,
+        "latency_crag_s": 72.66,
+        "searches": [
+          {
+            "query": "pus\u2011forming middle ear infection sudden pain relief",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "tympanic membrane perforation pain relief",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "acute otitis media drainage pain relief",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 25
+      },
+      {
+        "id": "rw-bd-01",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "enough",
+        "grade2": null,
+        "fired": false,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 36.77,
+        "latency_crag_s": 36.77,
+        "searches": null,
+        "new_chunks": null
+      },
+      {
+        "id": "rw-bd-02",
+        "category": "rw",
+        "set": "crag_tune",
+        "answerable": true,
+        "grade1": "partial",
+        "grade2": "enough",
+        "fired": true,
+        "evidence_recall5_first": 1.0,
+        "evidence_recall5_crag": 1.0,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": 1.0,
+        "faith_crag": 1.0,
+        "refused_base": false,
+        "refused_crag": false,
+        "latency_base_s": 33.52,
+        "latency_crag_s": 51.64,
+        "searches": [
+          {
+            "query": "latent prints on soft surfaces",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "fingerprint impressions in soap wax clay",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "soft material fingerprint terminology",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 13
+      },
+      {
+        "id": "nm-01",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 26.0,
+        "latency_crag_s": 34.28,
+        "searches": [
+          {
+            "query": "plasma half\u2011life THC smoking",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "THC pharmacokinetics smoking",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 12
+      },
+      {
+        "id": "nm-02",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 28.45,
+        "latency_crag_s": 37.26,
+        "searches": [
+          {
+            "query": "tinnitus masker frequency hertz",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "tinnitus retraining therapy masking frequency",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "tinnitus sound therapy frequency range",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 9
+      },
+      {
+        "id": "nm-03",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 20.21,
+        "latency_crag_s": 28.25,
+        "searches": [
+          {
+            "query": "national automated fingerprint database records India",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "fingerprint database size India",
+            "book": "bardale_fmt"
+          },
+          {
+            "query": "India fingerprint records national database",
+            "book": "bardale_fmt"
+          }
+        ],
+        "new_chunks": 15
+      },
+      {
+        "id": "nm-04",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 18.98,
+        "latency_crag_s": 25.66,
+        "searches": [
+          {
+            "query": "adenoidectomy mortality rate",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "adenoidectomy complications death",
+            "book": "dhingra_ent"
+          },
+          {
+            "query": "adenoidectomy adverse outcomes",
+            "book": "dhingra_ent"
+          }
+        ],
+        "new_chunks": 8
+      },
+      {
+        "id": "nm-05",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 19.51,
+        "latency_crag_s": 24.74,
+        "searches": [
+          {
+            "query": "Fuchs endothelial dystrophy corneal transplant percentage",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 5
+      },
+      {
+        "id": "nm-06",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 22.05,
+        "latency_crag_s": 24.73,
+        "searches": [
+          {
+            "query": "superoxidized water contact time spores kill",
+            "book": "park_psm"
+          },
+          {
+            "query": "superoxidized water disinfection spores",
+            "book": "park_psm"
+          }
+        ],
+        "new_chunks": 9
+      },
+      {
+        "id": "nm-07",
+        "category": "nm",
+        "set": "crag_tune",
+        "answerable": false,
+        "grade1": "none",
+        "grade2": "none",
+        "fired": true,
+        "evidence_recall5_first": null,
+        "evidence_recall5_crag": null,
+        "xb_both5_first": null,
+        "correct_base": 1.0,
+        "correct_crag": 1.0,
+        "faith_base": null,
+        "faith_crag": null,
+        "refused_base": true,
+        "refused_crag": true,
+        "latency_base_s": 19.22,
+        "latency_crag_s": 24.6,
+        "searches": [
+          {
+            "query": "interobserver agreement cataract grading LOCS III",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "LOCS III reproducibility cataract grading",
+            "book": "khurana_ophthal"
+          },
+          {
+            "query": "cataract grading reliability LOCS III",
+            "book": "khurana_ophthal"
+          }
+        ],
+        "new_chunks": 5
+      }
+    ]
+  }
+}
