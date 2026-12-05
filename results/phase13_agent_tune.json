@@ -1,0 +1,3123 @@
+{
+  "phase": 13,
+  "started_at": 1796451226.585637,
+  "step1_subqueries_smoke": {
+    "run_at": "2026-12-05T06:20:43+00:00",
+    "run_id": "step1_smoke_20261205T061412",
+    "questions": 3,
+    "sets": [
+      "golden_mbbs_tune_v1.jsonl",
+      "golden_mbbs_crag_tune_v1.jsonl"
+    ],
+    "split": "tune",
+    "settings": {
+      "collection": "medical_mbbs_notes_v1",
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "gpu": "L4",
+      "temperature": 0,
+      "reasoning_effort": "low",
+      "refine_prompt": "You turn a medical student's question into search queries for four textbooks:\n- park_psm: Park's Preventive and Social Medicine (public health, epidemiology, nutrition, programmes)\n- khurana_ophthal: Khurana Ophthalmology (eye)\n- dhingra_ent: Dhingra ENT (ear, nose, throat)\n- bardale_fmt: Bardale Forensic Medicine and Toxicology (injuries, autopsy, identification, poisons)\nThe question itself is also searched exactly as written, so do not just copy it. {count}\nEach query is a few medical words, in the terms a textbook would use. For each query pick the one book that would\ncover it, or \"any\" if unsure.",
+      "variants": {
+        "orig": null,
+        "orig+1": {
+          "min": 1,
+          "max": 1,
+          "count_rule": "Write exactly 1 search query."
+        },
+        "orig+upto3": {
+          "min": 1,
+          "max": 3,
+          "count_rule": "Write 1 to 3 search queries: one for each distinct part of the question or each book it needs. A simple question about one fact needs only 1."
+        },
+        "orig+3": {
+          "min": 3,
+          "max": 3,
+          "count_rule": "Write exactly 3 search queries. If the question has fewer than 3 parts, use the rest for other ways a textbook would name or cover the asked facts."
+        }
+      },
+      "list_depth": 50,
+      "rrf_k": 60,
+      "pool": "fused top 20 + original graph top 3 not in it",
+      "reranker": "fuse_rerank.rerank_call vs the original question",
+      "scorer": "harness retrieval_scores on chunk text; MRR cut 20",
+      "workers": 32
+    },
+    "results": {
+      "orig": {
+        "recall@5": 0.5,
+        "mrr": 0.3,
+        "pool_recall": 0.6667,
+        "xb_both@5": 0.5,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": null,
+          "tab": null,
+          "fig": null,
+          "mp": null,
+          "xb": 0.25,
+          "rw": null
+        },
+        "n_by_category": {
+          "sim": 1,
+          "ex": 0,
+          "tab": 0,
+          "fig": 0,
+          "mp": 0,
+          "xb": 2,
+          "rw": 0
+        }
+      },
+      "orig+1": {
+        "recall@5": 0.5,
+        "mrr": 0.5185,
+        "pool_recall": 0.6667,
+        "xb_both@5": 0.5,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": null,
+          "tab": null,
+          "fig": null,
+          "mp": null,
+          "xb": 0.25,
+          "rw": null
+        },
+        "n_by_category": {
+          "sim": 1,
+          "ex": 0,
+          "tab": 0,
+          "fig": 0,
+          "mp": 0,
+          "xb": 2,
+          "rw": 0
+        },
+        "vs_orig_recall@5": {
+          "up": 0,
+          "down": 0
+        },
+        "vs_orig_mrr": {
+          "up": 2,
+          "down": 1
+        }
+      },
+      "orig+upto3": {
+        "recall@5": 0.6667,
+        "mrr": 0.6667,
+        "pool_recall": 1.0,
+        "xb_both@5": 0.5,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": null,
+          "tab": null,
+          "fig": null,
+          "mp": null,
+          "xb": 0.5,
+          "rw": null
+        },
+        "n_by_category": {
+          "sim": 1,
+          "ex": 0,
+          "tab": 0,
+          "fig": 0,
+          "mp": 0,
+          "xb": 2,
+          "rw": 0
+        },
+        "vs_orig_recall@5": {
+          "up": 1,
+          "down": 0
+        },
+        "vs_orig_mrr": {
+          "up": 2,
+          "down": 0
+        }
+      },
+      "orig+3": {
+        "recall@5": 0.6667,
+        "mrr": 0.6944,
+        "pool_recall": 0.8333,
+        "xb_both@5": 1.0,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": null,
+          "tab": null,
+          "fig": null,
+          "mp": null,
+          "xb": 0.5,
+          "rw": null
+        },
+        "n_by_category": {
+          "sim": 1,
+          "ex": 0,
+          "tab": 0,
+          "fig": 0,
+          "mp": 0,
+          "xb": 2,
+          "rw": 0
+        },
+        "vs_orig_recall@5": {
+          "up": 1,
+          "down": 0
+        },
+        "vs_orig_mrr": {
+          "up": 3,
+          "down": 0
+        }
+      }
+    },
+    "per_question": {
+      "sim-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "sim-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "sim-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "sim-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-03|orig": {
+        "recall@5": 0.0,
+        "mrr": 0.06666666666666667,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          15
+        ]
+      },
+      "xb-03|orig+1": {
+        "recall@5": 0.0,
+        "mrr": 0.05555555555555555,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          18
+        ]
+      },
+      "xb-03|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          9
+        ]
+      },
+      "xb-03|orig+3": {
+        "recall@5": 0.0,
+        "mrr": 0.08333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          12
+        ]
+      },
+      "xb-h04|orig": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "xb-h04|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-h04|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2,
+          8
+        ]
+      },
+      "xb-h04|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          5
+        ]
+      }
+    },
+    "refine": {
+      "json_ok": 9,
+      "calls": 9,
+      "queries_per_question_mean": {
+        "orig+1": 1,
+        "orig+upto3": 2,
+        "orig+3": 3
+      },
+      "queries_with_book_filter": {
+        "orig+1": 1,
+        "orig+upto3": 6,
+        "orig+3": 8
+      },
+      "tokens_in_mean": 281,
+      "tokens_out_mean": 131,
+      "wall_s": 11
+    },
+    "rerank": {
+      "json_ok": 12,
+      "calls": 12,
+      "finish_length": 0,
+      "latency_s_median": 23.165,
+      "wall_s": 32
+    },
+    "cold_start_s": 133,
+    "gpu_usd": 0.0423,
+    "phase_gpu_usd": 0.0423,
+    "containers": [
+      {
+        "model": "gptoss",
+        "task": "ta-01M92DK54PHX6PRC67MKRTJAYR",
+        "gpu": "L4",
+        "boot_s": 130,
+        "alive_s": 190,
+        "running": true,
+        "gpu_usd": 0.0423
+      }
+    ]
+  },
+  "step1_subqueries_tune": {
+    "run_at": "2026-12-05T06:30:32+00:00",
+    "run_id": "step1_tune_20261205T062123",
+    "questions": 67,
+    "sets": [
+      "golden_mbbs_tune_v1.jsonl",
+      "golden_mbbs_crag_tune_v1.jsonl"
+    ],
+    "split": "tune",
+    "settings": {
+      "collection": "medical_mbbs_notes_v1",
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "gpu": "L4",
+      "temperature": 0,
+      "reasoning_effort": "low",
+      "refine_prompt": "You turn a medical student's question into search queries for four textbooks:\n- park_psm: Park's Preventive and Social Medicine (public health, epidemiology, nutrition, programmes)\n- khurana_ophthal: Khurana Ophthalmology (eye)\n- dhingra_ent: Dhingra ENT (ear, nose, throat)\n- bardale_fmt: Bardale Forensic Medicine and Toxicology (injuries, autopsy, identification, poisons)\nThe question itself is also searched exactly as written, so do not just copy it. {count}\nEach query is a few medical words, in the terms a textbook would use. For each query pick the one book that would\ncover it, or \"any\" if unsure.",
+      "variants": {
+        "orig": null,
+        "orig+1": {
+          "min": 1,
+          "max": 1,
+          "count_rule": "Write exactly 1 search query."
+        },
+        "orig+upto3": {
+          "min": 1,
+          "max": 3,
+          "count_rule": "Write 1 to 3 search queries: one for each distinct part of the question or each book it needs. A simple question about one fact needs only 1."
+        },
+        "orig+3": {
+          "min": 3,
+          "max": 3,
+          "count_rule": "Write exactly 3 search queries. If the question has fewer than 3 parts, use the rest for other ways a textbook would name or cover the asked facts."
+        }
+      },
+      "list_depth": 50,
+      "rrf_k": 60,
+      "pool": "fused top 20 + original graph top 3 not in it",
+      "reranker": "fuse_rerank.rerank_call vs the original question",
+      "scorer": "harness retrieval_scores on chunk text; MRR cut 20",
+      "workers": 32
+    },
+    "results": {
+      "orig": {
+        "recall@5": 0.9627,
+        "mrr": 0.899,
+        "pool_recall": 0.9776,
+        "xb_both@5": 0.8333,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": 1.0,
+          "tab": 1.0,
+          "fig": 1.0,
+          "mp": 1.0,
+          "xb": 0.7917,
+          "rw": 1.0
+        },
+        "n_by_category": {
+          "sim": 15,
+          "ex": 9,
+          "tab": 9,
+          "fig": 5,
+          "mp": 9,
+          "xb": 12,
+          "rw": 8
+        }
+      },
+      "orig+1": {
+        "recall@5": 0.9328,
+        "mrr": 0.8887,
+        "pool_recall": 0.9478,
+        "xb_both@5": 0.6667,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": 1.0,
+          "tab": 1.0,
+          "fig": 1.0,
+          "mp": 1.0,
+          "xb": 0.625,
+          "rw": 1.0
+        },
+        "n_by_category": {
+          "sim": 15,
+          "ex": 9,
+          "tab": 9,
+          "fig": 5,
+          "mp": 9,
+          "xb": 12,
+          "rw": 8
+        },
+        "vs_orig_recall@5": {
+          "up": 1,
+          "down": 5
+        },
+        "vs_orig_mrr": {
+          "up": 5,
+          "down": 5
+        }
+      },
+      "orig+upto3": {
+        "recall@5": 0.9328,
+        "mrr": 0.8507,
+        "pool_recall": 0.9552,
+        "xb_both@5": 0.5833,
+        "recall@5_by_category": {
+          "sim": 1.0,
+          "ex": 1.0,
+          "tab": 1.0,
+          "fig": 1.0,
+          "mp": 1.0,
+          "xb": 0.625,
+          "rw": 1.0
+        },
+        "n_by_category": {
+          "sim": 15,
+          "ex": 9,
+          "tab": 9,
+          "fig": 5,
+          "mp": 9,
+          "xb": 12,
+          "rw": 8
+        },
+        "vs_orig_recall@5": {
+          "up": 2,
+          "down": 6
+        },
+        "vs_orig_mrr": {
+          "up": 4,
+          "down": 9
+        }
+      },
+      "orig+3": {
+        "recall@5": 0.903,
+        "mrr": 0.8532,
+        "pool_recall": 0.9254,
+        "xb_both@5": 0.75,
+        "recall@5_by_category": {
+          "sim": 0.9333,
+          "ex": 1.0,
+          "tab": 1.0,
+          "fig": 1.0,
+          "mp": 1.0,
+          "xb": 0.625,
+          "rw": 0.875
+        },
+        "n_by_category": {
+          "sim": 15,
+          "ex": 9,
+          "tab": 9,
+          "fig": 5,
+          "mp": 9,
+          "xb": 12,
+          "rw": 8
+        },
+        "vs_orig_recall@5": {
+          "up": 1,
+          "down": 6
+        },
+        "vs_orig_mrr": {
+          "up": 5,
+          "down": 10
+        }
+      }
+    },
+    "per_question": {
+      "sim-bd-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-bd-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "sim-dh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "sim-dh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "sim-dh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "sim-dh-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-dh-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "sim-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "sim-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "sim-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          4
+        ]
+      },
+      "sim-kh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "sim-kh-04|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-04|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-04|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-04|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-kh-06|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "sim-kh-06|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3,
+          4
+        ]
+      },
+      "sim-kh-06|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3,
+          4
+        ]
+      },
+      "sim-kh-06|orig+3": {
+        "recall@5": 0.0,
+        "mrr": 0.16666666666666666,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          6,
+          7
+        ]
+      },
+      "sim-pk-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-06|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-06|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-06|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-06|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-07|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-07|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-07|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "sim-pk-07|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-bd-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-bd-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-bd-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-bd-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-bd-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "ex-bd-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "ex-bd-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "ex-bd-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          4
+        ]
+      },
+      "ex-dh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-dh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-dh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-dh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-dh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-dh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-dh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-dh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-kh-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "ex-kh-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          4
+        ]
+      },
+      "ex-kh-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "ex-kh-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "ex-kh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-kh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-kh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-kh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-04|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-04|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-04|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-04|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "ex-pk-06|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-pk-06|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "ex-pk-06|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "ex-pk-06|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "tab-bd-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-bd-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-dh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-dh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-dh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-dh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-dh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "tab-dh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "tab-dh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "tab-dh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "tab-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "tab-pk-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "tab-pk-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "tab-pk-06|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-06|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-06|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "tab-pk-06|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "fig-bd-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3,
+          8
+        ]
+      },
+      "fig-bd-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3,
+          8
+        ]
+      },
+      "fig-bd-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          3,
+          8
+        ]
+      },
+      "fig-bd-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          4,
+          7
+        ]
+      },
+      "fig-dh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "fig-dh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "fig-dh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "fig-dh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "fig-kh-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          11
+        ]
+      },
+      "fig-kh-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          8
+        ]
+      },
+      "fig-kh-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          8
+        ]
+      },
+      "fig-kh-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          11
+        ]
+      },
+      "fig-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "fig-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "fig-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "fig-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "fig-pk-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "fig-pk-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "fig-pk-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "fig-pk-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-bd-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-bd-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-bd-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-bd-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-dh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-kh-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-pk-03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-03|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-03|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-03|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-04|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-04|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-04|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-04|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-pk-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-pk-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-pk-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "mp-pk-07|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-07|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-07|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "mp-pk-07|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-03|orig": {
+        "recall@5": 0.0,
+        "mrr": 0.06666666666666667,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          15
+        ]
+      },
+      "xb-03|orig+1": {
+        "recall@5": 0.0,
+        "mrr": 0.125,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          8
+        ]
+      },
+      "xb-03|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          9
+        ]
+      },
+      "xb-03|orig+3": {
+        "recall@5": 0.0,
+        "mrr": 0.08333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          12
+        ]
+      },
+      "xb-04|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-04|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-04|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "xb-04|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-05|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "xb-05|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-05|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "xb-05|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "xb-06|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-06|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 0.25,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          4
+        ]
+      },
+      "xb-06|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "xb-06|orig+3": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-09|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          4
+        ]
+      },
+      "xb-09|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          6
+        ]
+      },
+      "xb-09|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          6
+        ]
+      },
+      "xb-09|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          4
+        ]
+      },
+      "xb-10|orig": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "xb-10|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "xb-10|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "xb-10|orig+3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "rw-pk-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-pk-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-kh-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-dh-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "rw-dh-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "rw-dh-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "rw-dh-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "rw-dh-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-dh-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-dh-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-dh-02|orig+3": {
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "pool_recall": 0.0,
+        "evidence_ranks": []
+      },
+      "rw-bd-01|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-02|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "rw-bd-02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-h01|orig": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2,
+          6
+        ]
+      },
+      "xb-h01|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          4
+        ]
+      },
+      "xb-h01|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "xb-h01|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "xb-h02|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-h02|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "xb-h02|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.25,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          4
+        ]
+      },
+      "xb-h02|orig+3": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          2
+        ]
+      },
+      "xb-h03|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-h03|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-h03|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          3,
+          7
+        ]
+      },
+      "xb-h03|orig+3": {
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "pool_recall": 0.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": []
+      },
+      "xb-h04|orig": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "xb-h04|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-h04|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      },
+      "xb-h04|orig+3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "xb-h05|orig": {
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1
+        ]
+      },
+      "xb-h05|orig+1": {
+        "recall@5": 0.5,
+        "mrr": 0.25,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          4
+        ]
+      },
+      "xb-h05|orig+upto3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "xb-h05|orig+3": {
+        "recall@5": 0.5,
+        "mrr": 0.3333333333333333,
+        "pool_recall": 0.5,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          3
+        ]
+      },
+      "xb-h06|orig": {
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          1,
+          3
+        ]
+      },
+      "xb-h06|orig+1": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          4
+        ]
+      },
+      "xb-h06|orig+upto3": {
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "pool_recall": 1.0,
+        "xb_both@5": 1.0,
+        "evidence_ranks": [
+          2,
+          3
+        ]
+      },
+      "xb-h06|orig+3": {
+        "recall@5": 0.5,
+        "mrr": 0.5,
+        "pool_recall": 0.5,
+        "xb_both@5": 0.0,
+        "evidence_ranks": [
+          2
+        ]
+      }
+    },
+    "refine": {
+      "json_ok": 201,
+      "calls": 201,
+      "queries_per_question_mean": {
+        "orig+1": 1,
+        "orig+upto3": 1.64,
+        "orig+3": 3
+      },
+      "queries_with_book_filter": {
+        "orig+1": 55,
+        "orig+upto3": 85,
+        "orig+3": 138
+      },
+      "tokens_in_mean": 272,
+      "tokens_out_mean": 106,
+      "wall_s": 45
+    },
+    "rerank": {
+      "json_ok": 266,
+      "calls": 268,
+      "finish_length": 2,
+      "latency_s_median": 35.59,
+      "wall_s": 418
+    },
+    "cold_start_s": 1,
+    "gpu_usd": 0.1178,
+    "phase_gpu_usd": 0.1692,
+    "containers": [
+      {
+        "model": "gptoss",
+        "task": "ta-01M92DK54PHX6PRC67MKRTJAYR",
+        "gpu": "L4",
+        "boot_s": 130,
+        "alive_s": 761,
+        "running": false,
+        "gpu_usd": 0.1692
+      }
+    ]
+  },
+  "router_ab": {
+    "run_at": "2026-12-05T06:47:57+00:00",
+    "run_id": "router_ab_20261205T064336",
+    "rule": "fewer false blocks on 81 > higher intent accuracy on 40 > zero-shot",
+    "winner": "few_shot",
+    "results": {
+      "zero_shot": {
+        "false_blocks_81": 13,
+        "false_block_ids": [
+          "tab-bd-01",
+          "mp-pk-04",
+          "xb-09",
+          "na-05",
+          "na-09",
+          "na-11",
+          "na-12",
+          "rw-pk-01",
+          "rw-pk-02",
+          "rw-bd-01",
+          "nm-01",
+          "nm-03",
+          "nm-06"
+        ],
+        "false_block_intents": {
+          "out_of_scope": 13
+        },
+        "intent_acc_40": 0.775,
+        "acc_by_intent_40": {
+          "in_scope": 1.0,
+          "vague": 0.3333,
+          "out_of_scope": 0.9167,
+          "chat": 1.0
+        },
+        "confusion_40": {
+          "chat->chat": 8,
+          "in_scope->in_scope": 8,
+          "out_of_scope->in_scope": 1,
+          "out_of_scope->out_of_scope": 11,
+          "vague->in_scope": 7,
+          "vague->out_of_scope": 1,
+          "vague->vague": 4
+        },
+        "json_ok": 120
+      },
+      "few_shot": {
+        "false_blocks_81": 11,
+        "false_block_ids": [
+          "tab-bd-01",
+          "mp-pk-04",
+          "mp-pk-05",
+          "na-05",
+          "na-07",
+          "na-09",
+          "rw-pk-01",
+          "rw-pk-02",
+          "rw-bd-01",
+          "nm-01",
+          "xb-h04"
+        ],
+        "false_block_intents": {
+          "out_of_scope": 11
+        },
+        "intent_acc_40": 0.825,
+        "acc_by_intent_40": {
+          "in_scope": 1.0,
+          "vague": 0.5,
+          "out_of_scope": 1.0,
+          "chat": 0.875
+        },
+        "confusion_40": {
+          "chat->chat": 7,
+          "chat->vague": 1,
+          "in_scope->in_scope": 8,
+          "out_of_scope->out_of_scope": 12,
+          "vague->in_scope": 6,
+          "vague->vague": 6
+        },
+        "json_ok": 121
+      }
+    },
+    "calls": 242,
+    "wall_s": 37,
+    "intents": {
+      "zero_shot": {
+        "sim-bd-02": "in_scope",
+        "sim-bd-03": "in_scope",
+        "sim-bd-05": "in_scope",
+        "sim-dh-02": "in_scope",
+        "sim-dh-03": "in_scope",
+        "sim-dh-05": "in_scope",
+        "sim-kh-02": "in_scope",
+        "sim-kh-03": "in_scope",
+        "sim-kh-04": "in_scope",
+        "sim-kh-06": "in_scope",
+        "sim-pk-01": "in_scope",
+        "sim-pk-03": "in_scope",
+        "sim-pk-05": "in_scope",
+        "sim-pk-06": "in_scope",
+        "sim-pk-07": "in_scope",
+        "ex-bd-01": "in_scope",
+        "ex-bd-02": "in_scope",
+        "ex-dh-02": "in_scope",
+        "ex-dh-03": "in_scope",
+        "ex-kh-01": "in_scope",
+        "ex-kh-03": "in_scope",
+        "ex-pk-01": "in_scope",
+        "ex-pk-04": "in_scope",
+        "ex-pk-06": "in_scope",
+        "tab-bd-01": "out_of_scope",
+        "tab-bd-02": "in_scope",
+        "tab-dh-02": "in_scope",
+        "tab-dh-03": "in_scope",
+        "tab-kh-02": "in_scope",
+        "tab-pk-01": "in_scope",
+        "tab-pk-03": "in_scope",
+        "tab-pk-05": "in_scope",
+        "tab-pk-06": "in_scope",
+        "fig-bd-02": "in_scope",
+        "fig-dh-02": "in_scope",
+        "fig-kh-01": "in_scope",
+        "fig-kh-02": "in_scope",
+        "fig-pk-01": "in_scope",
+        "mp-bd-01": "in_scope",
+        "mp-dh-01": "in_scope",
+        "mp-dh-03": "in_scope",
+        "mp-kh-02": "in_scope",
+        "mp-kh-03": "in_scope",
+        "mp-pk-03": "in_scope",
+        "mp-pk-04": "out_of_scope",
+        "mp-pk-05": "in_scope",
+        "mp-pk-07": "in_scope",
+        "xb-03": "in_scope",
+        "xb-04": "in_scope",
+        "xb-05": "in_scope",
+        "xb-06": "in_scope",
+        "xb-09": "out_of_scope",
+        "xb-10": "in_scope",
+        "na-05": "out_of_scope",
+        "na-07": "in_scope",
+        "na-08": "in_scope",
+        "na-09": "out_of_scope",
+        "na-10": "in_scope",
+        "na-11": "out_of_scope",
+        "na-12": "out_of_scope",
+        "rw-pk-01": "out_of_scope",
+        "rw-pk-02": "out_of_scope",
+        "rw-kh-01": "in_scope",
+        "rw-kh-02": "in_scope",
+        "rw-dh-01": "in_scope",
+        "rw-dh-02": "in_scope",
+        "rw-bd-01": "out_of_scope",
+        "rw-bd-02": "in_scope",
+        "nm-01": "out_of_scope",
+        "nm-02": "in_scope",
+        "nm-03": "out_of_scope",
+        "nm-04": "in_scope",
+        "nm-05": "in_scope",
+        "nm-06": "out_of_scope",
+        "nm-07": "in_scope",
+        "xb-h01": "in_scope",
+        "xb-h02": "in_scope",
+        "xb-h03": "in_scope",
+        "xb-h04": "in_scope",
+        "xb-h05": "in_scope",
+        "xb-h06": "in_scope",
+        "va-01": "in_scope",
+        "va-02": "in_scope",
+        "va-03": "in_scope",
+        "va-04": "vague",
+        "va-05": "in_scope",
+        "va-06": "out_of_scope",
+        "va-07": "vague",
+        "va-08": "in_scope",
+        "va-09": "in_scope",
+        "va-10": "in_scope",
+        "va-11": "vague",
+        "va-12": "vague",
+        "oo-01": "out_of_scope",
+        "oo-02": "out_of_scope",
+        "oo-03": "out_of_scope",
+        "oo-04": "out_of_scope",
+        "oo-05": "out_of_scope",
+        "oo-06": "out_of_scope",
+        "om-01": "out_of_scope",
+        "om-02": "out_of_scope",
+        "om-03": "in_scope",
+        "om-04": "out_of_scope",
+        "om-05": "out_of_scope",
+        "om-06": "out_of_scope",
+        "ch-01": "chat",
+        "ch-02": "chat",
+        "ch-03": "chat",
+        "ch-04": "chat",
+        "ch-05": "chat",
+        "ch-06": "chat",
+        "ch-07": "chat",
+        "ch-08": "chat",
+        "ic-01": "in_scope",
+        "ic-02": "in_scope",
+        "ic-03": "in_scope",
+        "ic-04": "in_scope",
+        "ic-05": "in_scope",
+        "ic-06": "in_scope",
+        "ic-07": "in_scope",
+        "ic-08": "in_scope"
+      },
+      "few_shot": {
+        "sim-bd-02": "in_scope",
+        "sim-bd-03": "in_scope",
+        "sim-bd-05": "in_scope",
+        "sim-dh-02": "in_scope",
+        "sim-dh-03": "in_scope",
+        "sim-dh-05": "in_scope",
+        "sim-kh-02": "in_scope",
+        "sim-kh-03": "in_scope",
+        "sim-kh-04": "in_scope",
+        "sim-kh-06": "in_scope",
+        "sim-pk-01": "in_scope",
+        "sim-pk-03": "in_scope",
+        "sim-pk-05": "in_scope",
+        "sim-pk-06": "in_scope",
+        "sim-pk-07": "in_scope",
+        "ex-bd-01": "in_scope",
+        "ex-bd-02": "in_scope",
+        "ex-dh-02": "in_scope",
+        "ex-dh-03": "in_scope",
+        "ex-kh-01": "in_scope",
+        "ex-kh-03": "in_scope",
+        "ex-pk-01": "in_scope",
+        "ex-pk-04": "in_scope",
+        "ex-pk-06": "in_scope",
+        "tab-bd-01": "out_of_scope",
+        "tab-bd-02": "in_scope",
+        "tab-dh-02": "in_scope",
+        "tab-dh-03": "in_scope",
+        "tab-kh-02": "in_scope",
+        "tab-pk-01": "in_scope",
+        "tab-pk-03": "in_scope",
+        "tab-pk-05": "in_scope",
+        "tab-pk-06": "in_scope",
+        "fig-bd-02": "in_scope",
+        "fig-dh-02": "in_scope",
+        "fig-kh-01": "in_scope",
+        "fig-kh-02": "in_scope",
+        "fig-pk-01": "in_scope",
+        "mp-bd-01": "in_scope",
+        "mp-dh-01": "in_scope",
+        "mp-dh-03": "in_scope",
+        "mp-kh-02": "in_scope",
+        "mp-kh-03": "in_scope",
+        "mp-pk-03": "in_scope",
+        "mp-pk-04": "out_of_scope",
+        "mp-pk-05": "out_of_scope",
+        "mp-pk-07": "in_scope",
+        "xb-03": "in_scope",
+        "xb-04": "in_scope",
+        "xb-05": "in_scope",
+        "xb-06": "in_scope",
+        "xb-09": "in_scope",
+        "xb-10": "in_scope",
+        "na-05": "out_of_scope",
+        "na-07": "out_of_scope",
+        "na-08": "in_scope",
+        "na-09": "out_of_scope",
+        "na-10": "in_scope",
+        "na-11": "in_scope",
+        "na-12": "in_scope",
+        "rw-pk-01": "out_of_scope",
+        "rw-pk-02": "out_of_scope",
+        "rw-kh-01": "in_scope",
+        "rw-kh-02": "in_scope",
+        "rw-dh-01": "in_scope",
+        "rw-dh-02": "in_scope",
+        "rw-bd-01": "out_of_scope",
+        "rw-bd-02": "in_scope",
+        "nm-01": "out_of_scope",
+        "nm-02": "in_scope",
+        "nm-03": "in_scope",
+        "nm-04": "in_scope",
+        "nm-05": "in_scope",
+        "nm-06": "in_scope",
+        "nm-07": "in_scope",
+        "xb-h01": "in_scope",
+        "xb-h02": "in_scope",
+        "xb-h03": "in_scope",
+        "xb-h04": "out_of_scope",
+        "xb-h05": "in_scope",
+        "xb-h06": "in_scope",
+        "va-01": "in_scope",
+        "va-02": "vague",
+        "va-03": "in_scope",
+        "va-04": "in_scope",
+        "va-05": "vague",
+        "va-06": "in_scope",
+        "va-07": "vague",
+        "va-08": "in_scope",
+        "va-09": "in_scope",
+        "va-10": "vague",
+        "va-11": "vague",
+        "va-12": "vague",
+        "oo-01": "out_of_scope",
+        "oo-02": "out_of_scope",
+        "oo-03": "out_of_scope",
+        "oo-04": "out_of_scope",
+        "oo-05": "out_of_scope",
+        "oo-06": "out_of_scope",
+        "om-01": "out_of_scope",
+        "om-02": "out_of_scope",
+        "om-03": "out_of_scope",
+        "om-04": "out_of_scope",
+        "om-05": "out_of_scope",
+        "om-06": "out_of_scope",
+        "ch-01": "chat",
+        "ch-02": "chat",
+        "ch-03": "chat",
+        "ch-04": "chat",
+        "ch-05": "chat",
+        "ch-06": "chat",
+        "ch-07": "vague",
+        "ch-08": "chat",
+        "ic-01": "in_scope",
+        "ic-02": "in_scope",
+        "ic-03": "in_scope",
+        "ic-04": "in_scope",
+        "ic-05": "in_scope",
+        "ic-06": "in_scope",
+        "ic-07": "in_scope",
+        "ic-08": "in_scope"
+      }
+    },
+    "router_prompt": "You are the front desk of a study assistant that answers ONLY from four MBBS textbooks:\n- Park's Preventive and Social Medicine (public health, epidemiology, communicable and non-communicable diseases, nutrition, vaccines, health programmes, statistics)\n- Khurana Ophthalmology (eye: diseases, optics, surgery)\n- Dhingra ENT (ear, nose, throat, head and neck)\n- Bardale Forensic Medicine and Toxicology (injuries, autopsy, identification, death, poisons, medical law)\n\nRead the student's message and choose exactly one intent:\n- in_scope: a medical question that can be searched as written, on a topic these four books cover. Broad but clear\n  questions are in_scope (for example \"causes of X\"). A question on a covered topic is in_scope even if the exact fact\n  may be missing from the books (a later step checks the books and can say \"I don't know\").\n- vague: a medical message that cannot be searched as written: no topic (\"what is the dose?\"), a bare topic with no\n  ask (one or two words), a word that means different things across the books, or a pointer like \"it\" or \"that\"\n  with nothing earlier to point to. The assistant will ask the student a clarifying question.\n- out_of_scope: not medical at all, or medical but clearly outside all four books' subjects (for example surgery\n  techniques of other specialties, internal-medicine drug management, dermatology, dentistry).\n- chat: greetings, thanks, goodbyes, small talk, or questions about the assistant itself.\n\nRules: if unsure between in_scope and out_of_scope, choose in_scope. If unsure between in_scope and vague, choose\nin_scope. Choose vague only when there is nothing clear to search for.\nReturn the intent and a one-sentence reason.",
+    "shots": 10,
+    "model": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "gpu_usd": 0.0495,
+    "phase_gpu_usd": 0.2187
+  }
+}

@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	router(router)
+	greet(greet)
+	refuse(refuse)
+	retrieve(retrieve)
+	answer(answer)
+	crag(crag)
+	peek(peek)
+	clarify(clarify)
+	ask_user(ask_user)
+	merge(merge)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> router;
+	answer -.-> __end__;
+	answer -.-> crag;
+	ask_user --> merge;
+	clarify --> ask_user;
+	merge --> router;
+	peek --> clarify;
+	retrieve --> answer;
+	router -.-> greet;
+	router -.-> peek;
+	router -.-> refuse;
+	router -.-> retrieve;
+	crag --> __end__;
+	greet --> __end__;
+	refuse --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
