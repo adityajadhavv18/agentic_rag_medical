@@ -193,6 +193,20 @@ container kept warm from the smoke run. Every container was stopped by code at t
   seeing them. When v2 is run, its false-block number is partly a tuned number. The test split stays untouched for
   an unbiased check.
 
+## How to run
+
+Qdrant (`qdrant`) and Neo4j (`kg-neo4j`) Docker containers must be up. The keys are read from the git-ignored
+`.env`. Every command that boots a GPU checks the $2 hard stop first and stops its containers at the end.
+
+```
+uv run agent/graph.py                    # print the graph as Mermaid (no LLM, no GPU)
+uv run agent/subquery_test.py smoke      # step 1 on 3 questions (gpt-oss, L4)
+uv run agent/subquery_test.py tune       # step 1 on 67 questions
+uv run agent/eval_agent.py router_ab     # router with vs without few-shots (gpt-oss)
+uv run agent/eval_agent.py smoke         # one message per path through the whole graph (gpt-oss + Qwen)
+uv run agent/eval_agent.py tune          # the 40 intent questions end to end + the 81 scored (gpt-oss + Qwen)
+```
+
 ## Outputs
 
 **Code** (committed):
