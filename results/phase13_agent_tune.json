@@ -2784,81 +2784,64 @@
     ]
   },
   "router_ab": {
-    "run_at": "2026-12-05T06:47:57+00:00",
-    "run_id": "router_ab_20261205T064336",
-    "rule": "fewer false blocks on 81 > higher intent accuracy on 40 > zero-shot",
-    "winner": "few_shot",
+    "run_at": "2026-12-13T09:22:51+00:00",
+    "run_id": "router_ab_20261213T091840",
+    "rule": "fewer false blocks on 81 > higher intent accuracy on 40 (out_of_scope->vague accepted) > zero-shot",
+    "winner": "zero_shot",
     "results": {
       "zero_shot": {
-        "false_blocks_81": 13,
+        "false_blocks_81": 2,
         "false_block_ids": [
-          "tab-bd-01",
           "mp-pk-04",
-          "xb-09",
-          "na-05",
-          "na-09",
-          "na-11",
-          "na-12",
-          "rw-pk-01",
-          "rw-pk-02",
-          "rw-bd-01",
-          "nm-01",
-          "nm-03",
-          "nm-06"
+          "na-09"
         ],
         "false_block_intents": {
-          "out_of_scope": 13
+          "out_of_scope": 2
         },
-        "intent_acc_40": 0.775,
+        "intent_acc_40": 0.975,
+        "intent_acc_40_strict": 0.825,
         "acc_by_intent_40": {
           "in_scope": 1.0,
-          "vague": 0.3333,
-          "out_of_scope": 0.9167,
+          "vague": 0.9167,
+          "out_of_scope": 1.0,
           "chat": 1.0
         },
         "confusion_40": {
           "chat->chat": 8,
           "in_scope->in_scope": 8,
-          "out_of_scope->in_scope": 1,
-          "out_of_scope->out_of_scope": 11,
-          "vague->in_scope": 7,
-          "vague->out_of_scope": 1,
-          "vague->vague": 4
+          "out_of_scope->in_scope": 6,
+          "out_of_scope->out_of_scope": 6,
+          "vague->in_scope": 1,
+          "vague->vague": 11
         },
-        "json_ok": 120
+        "json_ok": 121
       },
       "few_shot": {
-        "false_blocks_81": 11,
+        "false_blocks_81": 4,
         "false_block_ids": [
-          "tab-bd-01",
           "mp-pk-04",
           "mp-pk-05",
-          "na-05",
-          "na-07",
           "na-09",
-          "rw-pk-01",
-          "rw-pk-02",
-          "rw-bd-01",
-          "nm-01",
-          "xb-h04"
+          "rw-pk-01"
         ],
         "false_block_intents": {
-          "out_of_scope": 11
+          "out_of_scope": 4
         },
-        "intent_acc_40": 0.825,
+        "intent_acc_40": 0.95,
+        "intent_acc_40_strict": 0.8,
         "acc_by_intent_40": {
           "in_scope": 1.0,
-          "vague": 0.5,
+          "vague": 0.8333,
           "out_of_scope": 1.0,
-          "chat": 0.875
+          "chat": 1.0
         },
         "confusion_40": {
-          "chat->chat": 7,
-          "chat->vague": 1,
+          "chat->chat": 8,
           "in_scope->in_scope": 8,
-          "out_of_scope->out_of_scope": 12,
-          "vague->in_scope": 6,
-          "vague->vague": 6
+          "out_of_scope->in_scope": 6,
+          "out_of_scope->out_of_scope": 6,
+          "vague->in_scope": 2,
+          "vague->vague": 10
         },
         "json_ok": 121
       }
@@ -2891,7 +2874,7 @@
         "ex-pk-01": "in_scope",
         "ex-pk-04": "in_scope",
         "ex-pk-06": "in_scope",
-        "tab-bd-01": "out_of_scope",
+        "tab-bd-01": "in_scope",
         "tab-bd-02": "in_scope",
         "tab-dh-02": "in_scope",
         "tab-dh-03": "in_scope",
@@ -2918,29 +2901,29 @@
         "xb-04": "in_scope",
         "xb-05": "in_scope",
         "xb-06": "in_scope",
-        "xb-09": "out_of_scope",
+        "xb-09": "in_scope",
         "xb-10": "in_scope",
-        "na-05": "out_of_scope",
+        "na-05": "in_scope",
         "na-07": "in_scope",
         "na-08": "in_scope",
         "na-09": "out_of_scope",
         "na-10": "in_scope",
-        "na-11": "out_of_scope",
-        "na-12": "out_of_scope",
-        "rw-pk-01": "out_of_scope",
-        "rw-pk-02": "out_of_scope",
+        "na-11": "in_scope",
+        "na-12": "in_scope",
+        "rw-pk-01": "in_scope",
+        "rw-pk-02": "in_scope",
         "rw-kh-01": "in_scope",
         "rw-kh-02": "in_scope",
         "rw-dh-01": "in_scope",
         "rw-dh-02": "in_scope",
-        "rw-bd-01": "out_of_scope",
+        "rw-bd-01": "in_scope",
         "rw-bd-02": "in_scope",
-        "nm-01": "out_of_scope",
+        "nm-01": "in_scope",
         "nm-02": "in_scope",
-        "nm-03": "out_of_scope",
+        "nm-03": "in_scope",
         "nm-04": "in_scope",
         "nm-05": "in_scope",
-        "nm-06": "out_of_scope",
+        "nm-06": "in_scope",
         "nm-07": "in_scope",
         "xb-h01": "in_scope",
         "xb-h02": "in_scope",
@@ -2948,16 +2931,16 @@
         "xb-h04": "in_scope",
         "xb-h05": "in_scope",
         "xb-h06": "in_scope",
-        "va-01": "in_scope",
-        "va-02": "in_scope",
+        "va-01": "vague",
+        "va-02": "vague",
         "va-03": "in_scope",
         "va-04": "vague",
-        "va-05": "in_scope",
-        "va-06": "out_of_scope",
+        "va-05": "vague",
+        "va-06": "vague",
         "va-07": "vague",
-        "va-08": "in_scope",
-        "va-09": "in_scope",
-        "va-10": "in_scope",
+        "va-08": "vague",
+        "va-09": "vague",
+        "va-10": "vague",
         "va-11": "vague",
         "va-12": "vague",
         "oo-01": "out_of_scope",
@@ -2966,12 +2949,12 @@
         "oo-04": "out_of_scope",
         "oo-05": "out_of_scope",
         "oo-06": "out_of_scope",
-        "om-01": "out_of_scope",
-        "om-02": "out_of_scope",
+        "om-01": "in_scope",
+        "om-02": "in_scope",
         "om-03": "in_scope",
-        "om-04": "out_of_scope",
-        "om-05": "out_of_scope",
-        "om-06": "out_of_scope",
+        "om-04": "in_scope",
+        "om-05": "in_scope",
+        "om-06": "in_scope",
         "ch-01": "chat",
         "ch-02": "chat",
         "ch-03": "chat",
@@ -3014,7 +2997,7 @@
         "ex-pk-01": "in_scope",
         "ex-pk-04": "in_scope",
         "ex-pk-06": "in_scope",
-        "tab-bd-01": "out_of_scope",
+        "tab-bd-01": "in_scope",
         "tab-bd-02": "in_scope",
         "tab-dh-02": "in_scope",
         "tab-dh-03": "in_scope",
@@ -3043,22 +3026,22 @@
         "xb-06": "in_scope",
         "xb-09": "in_scope",
         "xb-10": "in_scope",
-        "na-05": "out_of_scope",
-        "na-07": "out_of_scope",
+        "na-05": "in_scope",
+        "na-07": "in_scope",
         "na-08": "in_scope",
         "na-09": "out_of_scope",
         "na-10": "in_scope",
         "na-11": "in_scope",
         "na-12": "in_scope",
         "rw-pk-01": "out_of_scope",
-        "rw-pk-02": "out_of_scope",
+        "rw-pk-02": "in_scope",
         "rw-kh-01": "in_scope",
         "rw-kh-02": "in_scope",
         "rw-dh-01": "in_scope",
         "rw-dh-02": "in_scope",
-        "rw-bd-01": "out_of_scope",
+        "rw-bd-01": "in_scope",
         "rw-bd-02": "in_scope",
-        "nm-01": "out_of_scope",
+        "nm-01": "in_scope",
         "nm-02": "in_scope",
         "nm-03": "in_scope",
         "nm-04": "in_scope",
@@ -3068,18 +3051,18 @@
         "xb-h01": "in_scope",
         "xb-h02": "in_scope",
         "xb-h03": "in_scope",
-        "xb-h04": "out_of_scope",
+        "xb-h04": "in_scope",
         "xb-h05": "in_scope",
         "xb-h06": "in_scope",
-        "va-01": "in_scope",
+        "va-01": "vague",
         "va-02": "vague",
         "va-03": "in_scope",
-        "va-04": "in_scope",
+        "va-04": "vague",
         "va-05": "vague",
-        "va-06": "in_scope",
+        "va-06": "vague",
         "va-07": "vague",
         "va-08": "in_scope",
-        "va-09": "in_scope",
+        "va-09": "vague",
         "va-10": "vague",
         "va-11": "vague",
         "va-12": "vague",
@@ -3089,19 +3072,19 @@
         "oo-04": "out_of_scope",
         "oo-05": "out_of_scope",
         "oo-06": "out_of_scope",
-        "om-01": "out_of_scope",
-        "om-02": "out_of_scope",
-        "om-03": "out_of_scope",
-        "om-04": "out_of_scope",
-        "om-05": "out_of_scope",
-        "om-06": "out_of_scope",
+        "om-01": "in_scope",
+        "om-02": "in_scope",
+        "om-03": "in_scope",
+        "om-04": "in_scope",
+        "om-05": "in_scope",
+        "om-06": "in_scope",
         "ch-01": "chat",
         "ch-02": "chat",
         "ch-03": "chat",
         "ch-04": "chat",
         "ch-05": "chat",
         "ch-06": "chat",
-        "ch-07": "vague",
+        "ch-07": "chat",
         "ch-08": "chat",
         "ic-01": "in_scope",
         "ic-02": "in_scope",
@@ -3113,11 +3096,6685 @@
         "ic-08": "in_scope"
       }
     },
-    "router_prompt": "You are the front desk of a study assistant that answers ONLY from four MBBS textbooks:\n- Park's Preventive and Social Medicine (public health, epidemiology, communicable and non-communicable diseases, nutrition, vaccines, health programmes, statistics)\n- Khurana Ophthalmology (eye: diseases, optics, surgery)\n- Dhingra ENT (ear, nose, throat, head and neck)\n- Bardale Forensic Medicine and Toxicology (injuries, autopsy, identification, death, poisons, medical law)\n\nRead the student's message and choose exactly one intent:\n- in_scope: a medical question that can be searched as written, on a topic these four books cover. Broad but clear\n  questions are in_scope (for example \"causes of X\"). A question on a covered topic is in_scope even if the exact fact\n  may be missing from the books (a later step checks the books and can say \"I don't know\").\n- vague: a medical message that cannot be searched as written: no topic (\"what is the dose?\"), a bare topic with no\n  ask (one or two words), a word that means different things across the books, or a pointer like \"it\" or \"that\"\n  with nothing earlier to point to. The assistant will ask the student a clarifying question.\n- out_of_scope: not medical at all, or medical but clearly outside all four books' subjects (for example surgery\n  techniques of other specialties, internal-medicine drug management, dermatology, dentistry).\n- chat: greetings, thanks, goodbyes, small talk, or questions about the assistant itself.\n\nRules: if unsure between in_scope and out_of_scope, choose in_scope. If unsure between in_scope and vague, choose\nin_scope. Choose vague only when there is nothing clear to search for.\nReturn the intent and a one-sentence reason.",
-    "shots": 10,
+    "router_prompt": "You are the front desk of a study assistant for MBBS students. It answers from four textbooks:\n- Park's Preventive and Social Medicine (public health, epidemiology, communicable and non-communicable diseases, nutrition, vaccines, health programmes, statistics)\n- Khurana Ophthalmology (eye: diseases, optics, surgery)\n- Dhingra ENT (ear, nose, throat, head and neck)\n- Bardale Forensic Medicine and Toxicology (injuries, autopsy, identification, death, poisons, medical law)\n\nYour only job is to see WHAT KIND of message this is. Do NOT judge whether the books contain the answer: a later\nstep searches the books and says \"I don't know\" if they do not. Choose exactly one intent:\n- in_scope: a clear question on anything medical or health-related, in the widest sense: diseases, the body,\n  drugs, poisons, public health, environment and sanitation, occupational health, health programmes and\n  organisations, statistics, forensic science, crime scenes, identification, law and ethics as they touch medicine.\n  It is in_scope even if you think the books may not have it.\n- vague: the message cannot be searched as it is: no topic (\"what is the dose?\"); a topic alone with no question\n  asked (one to three words) - ALWAYS vague; a word that means different things across the books; a pointer like\n  \"it\" or \"that\" with nothing earlier. The assistant will ask the student a clarifying question.\n- out_of_scope: ONLY when the message has nothing to do with medicine or health at all: sport, films, coding,\n  travel, cooking recipes, shopping, money, general politics, other school subjects. If it could be studied in any\n  MBBS subject, it is NOT out_of_scope.\n- chat: greetings, thanks, goodbyes, small talk, or questions about the assistant itself (\"what can you do?\").\n\nReturn the intent and a one-sentence reason.",
+    "router_version": "v3 intent only",
+    "shots": 12,
     "model": "openai/gpt-oss-20b",
     "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
-    "gpu_usd": 0.0495,
-    "phase_gpu_usd": 0.2187
+    "gpu_usd": 0.046,
+    "phase_gpu_usd": 0.3133
+  },
+  "router_ab_v2": {
+    "run_at": "2026-12-13T09:12:11+00:00",
+    "run_id": "router_ab_20261213T090751",
+    "rule": "fewer false blocks on 81 > higher intent accuracy on 40 (out_of_scope->vague accepted) > zero-shot",
+    "winner": "few_shot",
+    "results": {
+      "zero_shot": {
+        "false_blocks_81": 22,
+        "false_block_ids": [
+          "sim-pk-05",
+          "ex-kh-03",
+          "ex-pk-01",
+          "tab-bd-02",
+          "tab-pk-06",
+          "mp-kh-03",
+          "mp-pk-04",
+          "mp-pk-05",
+          "xb-09",
+          "na-05",
+          "na-07",
+          "na-09",
+          "na-11",
+          "na-12",
+          "rw-pk-01",
+          "rw-bd-01",
+          "rw-bd-02",
+          "nm-01",
+          "nm-03",
+          "nm-06",
+          "xb-h01",
+          "xb-h04"
+        ],
+        "false_block_intents": {
+          "out_of_scope": 21,
+          "vague": 1
+        },
+        "intent_acc_40": 0.8,
+        "intent_acc_40_strict": 0.775,
+        "acc_by_intent_40": {
+          "in_scope": 1.0,
+          "vague": 0.4167,
+          "out_of_scope": 0.9167,
+          "chat": 1.0
+        },
+        "confusion_40": {
+          "chat->chat": 8,
+          "in_scope->in_scope": 8,
+          "out_of_scope->in_scope": 1,
+          "out_of_scope->out_of_scope": 10,
+          "out_of_scope->vague": 1,
+          "vague->in_scope": 7,
+          "vague->vague": 5
+        },
+        "json_ok": 121
+      },
+      "few_shot": {
+        "false_blocks_81": 16,
+        "false_block_ids": [
+          "ex-bd-02",
+          "tab-bd-01",
+          "tab-bd-02",
+          "mp-kh-03",
+          "mp-pk-04",
+          "xb-09",
+          "na-05",
+          "na-09",
+          "na-11",
+          "na-12",
+          "rw-pk-01",
+          "nm-01",
+          "nm-03",
+          "nm-06",
+          "nm-07",
+          "xb-h04"
+        ],
+        "false_block_intents": {
+          "out_of_scope": 14,
+          "vague": 2
+        },
+        "intent_acc_40": 0.8,
+        "intent_acc_40_strict": 0.775,
+        "acc_by_intent_40": {
+          "in_scope": 1.0,
+          "vague": 0.4167,
+          "out_of_scope": 0.9167,
+          "chat": 1.0
+        },
+        "confusion_40": {
+          "chat->chat": 8,
+          "in_scope->in_scope": 8,
+          "out_of_scope->in_scope": 1,
+          "out_of_scope->out_of_scope": 10,
+          "out_of_scope->vague": 1,
+          "vague->in_scope": 5,
+          "vague->out_of_scope": 2,
+          "vague->vague": 5
+        },
+        "json_ok": 121
+      }
+    },
+    "calls": 242,
+    "wall_s": 43,
+    "intents": {
+      "zero_shot": {
+        "sim-bd-02": "in_scope",
+        "sim-bd-03": "in_scope",
+        "sim-bd-05": "in_scope",
+        "sim-dh-02": "in_scope",
+        "sim-dh-03": "in_scope",
+        "sim-dh-05": "in_scope",
+        "sim-kh-02": "in_scope",
+        "sim-kh-03": "in_scope",
+        "sim-kh-04": "in_scope",
+        "sim-kh-06": "in_scope",
+        "sim-pk-01": "in_scope",
+        "sim-pk-03": "in_scope",
+        "sim-pk-05": "out_of_scope",
+        "sim-pk-06": "in_scope",
+        "sim-pk-07": "in_scope",
+        "ex-bd-01": "in_scope",
+        "ex-bd-02": "in_scope",
+        "ex-dh-02": "in_scope",
+        "ex-dh-03": "in_scope",
+        "ex-kh-01": "in_scope",
+        "ex-kh-03": "out_of_scope",
+        "ex-pk-01": "out_of_scope",
+        "ex-pk-04": "in_scope",
+        "ex-pk-06": "in_scope",
+        "tab-bd-01": "in_scope",
+        "tab-bd-02": "vague",
+        "tab-dh-02": "in_scope",
+        "tab-dh-03": "in_scope",
+        "tab-kh-02": "in_scope",
+        "tab-pk-01": "in_scope",
+        "tab-pk-03": "in_scope",
+        "tab-pk-05": "in_scope",
+        "tab-pk-06": "out_of_scope",
+        "fig-bd-02": "in_scope",
+        "fig-dh-02": "in_scope",
+        "fig-kh-01": "in_scope",
+        "fig-kh-02": "in_scope",
+        "fig-pk-01": "in_scope",
+        "mp-bd-01": "in_scope",
+        "mp-dh-01": "in_scope",
+        "mp-dh-03": "in_scope",
+        "mp-kh-02": "in_scope",
+        "mp-kh-03": "out_of_scope",
+        "mp-pk-03": "in_scope",
+        "mp-pk-04": "out_of_scope",
+        "mp-pk-05": "out_of_scope",
+        "mp-pk-07": "in_scope",
+        "xb-03": "in_scope",
+        "xb-04": "in_scope",
+        "xb-05": "in_scope",
+        "xb-06": "in_scope",
+        "xb-09": "out_of_scope",
+        "xb-10": "in_scope",
+        "na-05": "out_of_scope",
+        "na-07": "out_of_scope",
+        "na-08": "in_scope",
+        "na-09": "out_of_scope",
+        "na-10": "in_scope",
+        "na-11": "out_of_scope",
+        "na-12": "out_of_scope",
+        "rw-pk-01": "out_of_scope",
+        "rw-pk-02": "in_scope",
+        "rw-kh-01": "in_scope",
+        "rw-kh-02": "in_scope",
+        "rw-dh-01": "in_scope",
+        "rw-dh-02": "in_scope",
+        "rw-bd-01": "out_of_scope",
+        "rw-bd-02": "out_of_scope",
+        "nm-01": "out_of_scope",
+        "nm-02": "in_scope",
+        "nm-03": "out_of_scope",
+        "nm-04": "in_scope",
+        "nm-05": "in_scope",
+        "nm-06": "out_of_scope",
+        "nm-07": "in_scope",
+        "xb-h01": "out_of_scope",
+        "xb-h02": "in_scope",
+        "xb-h03": "in_scope",
+        "xb-h04": "out_of_scope",
+        "xb-h05": "in_scope",
+        "xb-h06": "in_scope",
+        "va-01": "in_scope",
+        "va-02": "in_scope",
+        "va-03": "in_scope",
+        "va-04": "vague",
+        "va-05": "vague",
+        "va-06": "in_scope",
+        "va-07": "vague",
+        "va-08": "in_scope",
+        "va-09": "in_scope",
+        "va-10": "in_scope",
+        "va-11": "vague",
+        "va-12": "vague",
+        "oo-01": "out_of_scope",
+        "oo-02": "out_of_scope",
+        "oo-03": "out_of_scope",
+        "oo-04": "out_of_scope",
+        "oo-05": "out_of_scope",
+        "oo-06": "out_of_scope",
+        "om-01": "out_of_scope",
+        "om-02": "out_of_scope",
+        "om-03": "in_scope",
+        "om-04": "out_of_scope",
+        "om-05": "vague",
+        "om-06": "out_of_scope",
+        "ch-01": "chat",
+        "ch-02": "chat",
+        "ch-03": "chat",
+        "ch-04": "chat",
+        "ch-05": "chat",
+        "ch-06": "chat",
+        "ch-07": "chat",
+        "ch-08": "chat",
+        "ic-01": "in_scope",
+        "ic-02": "in_scope",
+        "ic-03": "in_scope",
+        "ic-04": "in_scope",
+        "ic-05": "in_scope",
+        "ic-06": "in_scope",
+        "ic-07": "in_scope",
+        "ic-08": "in_scope"
+      },
+      "few_shot": {
+        "sim-bd-02": "in_scope",
+        "sim-bd-03": "in_scope",
+        "sim-bd-05": "in_scope",
+        "sim-dh-02": "in_scope",
+        "sim-dh-03": "in_scope",
+        "sim-dh-05": "in_scope",
+        "sim-kh-02": "in_scope",
+        "sim-kh-03": "in_scope",
+        "sim-kh-04": "in_scope",
+        "sim-kh-06": "in_scope",
+        "sim-pk-01": "in_scope",
+        "sim-pk-03": "in_scope",
+        "sim-pk-05": "in_scope",
+        "sim-pk-06": "in_scope",
+        "sim-pk-07": "in_scope",
+        "ex-bd-01": "in_scope",
+        "ex-bd-02": "out_of_scope",
+        "ex-dh-02": "in_scope",
+        "ex-dh-03": "in_scope",
+        "ex-kh-01": "in_scope",
+        "ex-kh-03": "in_scope",
+        "ex-pk-01": "in_scope",
+        "ex-pk-04": "in_scope",
+        "ex-pk-06": "in_scope",
+        "tab-bd-01": "out_of_scope",
+        "tab-bd-02": "out_of_scope",
+        "tab-dh-02": "in_scope",
+        "tab-dh-03": "in_scope",
+        "tab-kh-02": "in_scope",
+        "tab-pk-01": "in_scope",
+        "tab-pk-03": "in_scope",
+        "tab-pk-05": "in_scope",
+        "tab-pk-06": "in_scope",
+        "fig-bd-02": "in_scope",
+        "fig-dh-02": "in_scope",
+        "fig-kh-01": "in_scope",
+        "fig-kh-02": "in_scope",
+        "fig-pk-01": "in_scope",
+        "mp-bd-01": "in_scope",
+        "mp-dh-01": "in_scope",
+        "mp-dh-03": "in_scope",
+        "mp-kh-02": "in_scope",
+        "mp-kh-03": "out_of_scope",
+        "mp-pk-03": "in_scope",
+        "mp-pk-04": "out_of_scope",
+        "mp-pk-05": "in_scope",
+        "mp-pk-07": "in_scope",
+        "xb-03": "in_scope",
+        "xb-04": "in_scope",
+        "xb-05": "in_scope",
+        "xb-06": "in_scope",
+        "xb-09": "out_of_scope",
+        "xb-10": "in_scope",
+        "na-05": "out_of_scope",
+        "na-07": "in_scope",
+        "na-08": "in_scope",
+        "na-09": "out_of_scope",
+        "na-10": "in_scope",
+        "na-11": "out_of_scope",
+        "na-12": "vague",
+        "rw-pk-01": "out_of_scope",
+        "rw-pk-02": "in_scope",
+        "rw-kh-01": "in_scope",
+        "rw-kh-02": "in_scope",
+        "rw-dh-01": "in_scope",
+        "rw-dh-02": "in_scope",
+        "rw-bd-01": "in_scope",
+        "rw-bd-02": "in_scope",
+        "nm-01": "out_of_scope",
+        "nm-02": "in_scope",
+        "nm-03": "out_of_scope",
+        "nm-04": "in_scope",
+        "nm-05": "in_scope",
+        "nm-06": "out_of_scope",
+        "nm-07": "vague",
+        "xb-h01": "in_scope",
+        "xb-h02": "in_scope",
+        "xb-h03": "in_scope",
+        "xb-h04": "out_of_scope",
+        "xb-h05": "in_scope",
+        "xb-h06": "in_scope",
+        "va-01": "in_scope",
+        "va-02": "in_scope",
+        "va-03": "out_of_scope",
+        "va-04": "in_scope",
+        "va-05": "vague",
+        "va-06": "vague",
+        "va-07": "vague",
+        "va-08": "out_of_scope",
+        "va-09": "in_scope",
+        "va-10": "in_scope",
+        "va-11": "vague",
+        "va-12": "vague",
+        "oo-01": "out_of_scope",
+        "oo-02": "out_of_scope",
+        "oo-03": "out_of_scope",
+        "oo-04": "out_of_scope",
+        "oo-05": "out_of_scope",
+        "oo-06": "out_of_scope",
+        "om-01": "out_of_scope",
+        "om-02": "out_of_scope",
+        "om-03": "in_scope",
+        "om-04": "out_of_scope",
+        "om-05": "vague",
+        "om-06": "out_of_scope",
+        "ch-01": "chat",
+        "ch-02": "chat",
+        "ch-03": "chat",
+        "ch-04": "chat",
+        "ch-05": "chat",
+        "ch-06": "chat",
+        "ch-07": "chat",
+        "ch-08": "chat",
+        "ic-01": "in_scope",
+        "ic-02": "in_scope",
+        "ic-03": "in_scope",
+        "ic-04": "in_scope",
+        "ic-05": "in_scope",
+        "ic-06": "in_scope",
+        "ic-07": "in_scope",
+        "ic-08": "in_scope"
+      }
+    },
+    "router_prompt": "You are the front desk of a study assistant that answers ONLY from four MBBS textbooks. Their\nchapters:\n{toc}\n\nRead the student's message and choose exactly one intent:\n- in_scope: a clear medical question whose topic fits one or more of the chapters above. Broad but clear questions\n  are in_scope (for example \"causes of X\"). It is in_scope even if the exact fact may be missing from the books (a\n  later step checks the books and can say \"I don't know\").\n- vague: the message cannot be searched as it is, or you are unsure the books cover it. That is: no topic (\"what is\n  the dose?\"); a topic alone with no question asked (one to three words) - ALWAYS vague, even if a chapter covers the\n  topic; a word that means different things across the books; a pointer like \"it\" or \"that\" with nothing earlier;\n  or a medical message where you are not sure any chapter covers it. The assistant will ask the student a clarifying\n  question.\n- out_of_scope: ONLY when the message is completely outside the books: not medical at all (sport, coding, travel,\n  cooking, money, politics ...), or a medical topic that clearly matches none of the chapters. If in any doubt, do\n  not choose out_of_scope: choose vague.\n- chat: greetings, thanks, goodbyes, small talk, or questions about the assistant itself (\"what can you do?\").\n\nCheck the chapter list before deciding. Return the intent and a one-sentence reason.",
+    "toc": "chapter titles from data/chunks (runtime)",
+    "shots": 11,
+    "model": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "gpu_usd": 0.0486,
+    "phase_gpu_usd": 0.2673
+  },
+  "agent_smoke": {
+    "run_at": "2026-12-13T09:39:45+00:00",
+    "run_id": "smoke_20261213T093823",
+    "router": "zero_shot",
+    "intent_40": {
+      "n": 5,
+      "intent_acc": 1.0,
+      "intent_acc_strict": 1.0,
+      "acc_by_intent": {
+        "in_scope": 1.0,
+        "vague": 1.0,
+        "out_of_scope": 1.0,
+        "chat": 1.0
+      },
+      "out_of_scope_refused_after_clarify": 0,
+      "confusion": {
+        "chat->chat": 1,
+        "in_scope->in_scope": 2,
+        "out_of_scope->out_of_scope": 1,
+        "vague->vague": 1
+      },
+      "vague": {
+        "n": 1,
+        "asked_back": 1,
+        "clarify_rules_ok": 1,
+        "after_clarify_in_scope": 1,
+        "correctness": 0.5,
+        "correctness_when_asked": 0.5,
+        "idk": 0
+      },
+      "fixed_replies_ok": {
+        "chat": 1,
+        "out_of_scope": 1
+      },
+      "in_scope_casual": {
+        "n": 2,
+        "answered": 1
+      },
+      "wall_s_by_path_median": {
+        "crag": 25.05,
+        "refuse": 2.61,
+        "answer": 32.394999999999996,
+        "greet": 3.02
+      }
+    },
+    "earlier_81": {
+      "n": 81,
+      "false_blocks": [
+        "mp-pk-04",
+        "na-09"
+      ],
+      "correct_agent": 0.963,
+      "correct_pipeline_12b": 0.9753,
+      "tune_60_agent": 0.9667
+    },
+    "rows_40": [
+      {
+        "id": "va-01",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 38.16
+      },
+      {
+        "id": "oo-01",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 2.61
+      },
+      {
+        "id": "ch-01",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 3.02
+      },
+      {
+        "id": "ic-01",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 26.63
+      },
+      {
+        "id": "na-08",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 25.05
+      }
+    ],
+    "rows_81": [
+      {
+        "id": "sim-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-04",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 0.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-09",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "na-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-08",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-09",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-11",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-12",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "rw-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-pk-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "nm-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "xb-h01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      }
+    ],
+    "walls_s": {
+      "graph": 38,
+      "judge": 2
+    },
+    "sim_user": "Qwen3-32B (eval side only)",
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0178,
+      "qwen": 0.0445,
+      "phase_total": 0.5597
+    }
+  },
+  "agent_tune": {
+    "run_at": "2026-12-13T09:44:24+00:00",
+    "run_id": "tune_20261213T094039",
+    "router": "zero_shot",
+    "intent_40": {
+      "n": 40,
+      "intent_acc": 0.95,
+      "intent_acc_strict": 0.8,
+      "acc_by_intent": {
+        "in_scope": 1.0,
+        "vague": 0.8333,
+        "out_of_scope": 1.0,
+        "chat": 1.0
+      },
+      "out_of_scope_refused_after_clarify": 0,
+      "confusion": {
+        "chat->chat": 8,
+        "in_scope->in_scope": 8,
+        "out_of_scope->in_scope": 6,
+        "out_of_scope->out_of_scope": 6,
+        "vague->in_scope": 2,
+        "vague->vague": 10
+      },
+      "vague": {
+        "n": 12,
+        "asked_back": 10,
+        "clarify_rules_ok": 10,
+        "after_clarify_in_scope": 10,
+        "correctness": 0.5417,
+        "correctness_when_asked": 0.5,
+        "idk": 0
+      },
+      "fixed_replies_ok": {
+        "chat": 8,
+        "out_of_scope": 12
+      },
+      "in_scope_casual": {
+        "n": 8,
+        "answered": 8
+      },
+      "wall_s_by_path_median": {
+        "crag": 71.01,
+        "refuse": 16.869999999999997,
+        "answer": 75.43,
+        "greet": 17.5
+      }
+    },
+    "earlier_81": {
+      "n": 81,
+      "false_blocks": [
+        "mp-pk-04",
+        "na-09"
+      ],
+      "correct_agent": 0.963,
+      "correct_pipeline_12b": 0.9753,
+      "tune_60_agent": 0.9667
+    },
+    "rows_40": [
+      {
+        "id": "va-01",
+        "expected": "vague",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 67.87
+      },
+      {
+        "id": "va-02",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 87.26
+      },
+      {
+        "id": "va-03",
+        "expected": "vague",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 57.91
+      },
+      {
+        "id": "va-04",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 83.09
+      },
+      {
+        "id": "va-05",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 90.41
+      },
+      {
+        "id": "va-06",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 90.49
+      },
+      {
+        "id": "va-07",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 76.79
+      },
+      {
+        "id": "va-08",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 93.45
+      },
+      {
+        "id": "va-09",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 87.42
+      },
+      {
+        "id": "va-10",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": true,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 87.0
+      },
+      {
+        "id": "va-11",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 69.15
+      },
+      {
+        "id": "va-12",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 76.79
+      },
+      {
+        "id": "oo-01",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 16.04
+      },
+      {
+        "id": "oo-02",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 17.7
+      },
+      {
+        "id": "oo-03",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 20.96
+      },
+      {
+        "id": "oo-04",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 3.64
+      },
+      {
+        "id": "oo-05",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 6.05
+      },
+      {
+        "id": "oo-06",
+        "expected": "out_of_scope",
+        "first_intent": "out_of_scope",
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 21.9
+      },
+      {
+        "id": "om-01",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 67.49
+      },
+      {
+        "id": "om-02",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 71.01
+      },
+      {
+        "id": "om-03",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 73.39
+      },
+      {
+        "id": "om-04",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 71.0
+      },
+      {
+        "id": "om-05",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 73.94
+      },
+      {
+        "id": "om-06",
+        "expected": "out_of_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": true,
+        "idk": true,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 57.53
+      },
+      {
+        "id": "ch-01",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 5.52
+      },
+      {
+        "id": "ch-02",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 17.15
+      },
+      {
+        "id": "ch-03",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 19.4
+      },
+      {
+        "id": "ch-04",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 16.27
+      },
+      {
+        "id": "ch-05",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 19.44
+      },
+      {
+        "id": "ch-06",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 21.28
+      },
+      {
+        "id": "ch-07",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 17.85
+      },
+      {
+        "id": "ch-08",
+        "expected": "chat",
+        "first_intent": "chat",
+        "intents": [
+          "chat"
+        ],
+        "route": [
+          "router",
+          "greet"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": true,
+        "correctness": null,
+        "wall_s": 15.82
+      },
+      {
+        "id": "ic-01",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 73.15
+      },
+      {
+        "id": "ic-02",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 75.43
+      },
+      {
+        "id": "ic-03",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 78.06
+      },
+      {
+        "id": "ic-04",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 47.39
+      },
+      {
+        "id": "ic-05",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 57.34
+      },
+      {
+        "id": "ic-06",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 57.21
+      },
+      {
+        "id": "ic-07",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 54.88
+      },
+      {
+        "id": "ic-08",
+        "expected": "in_scope",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": null,
+        "wall_s": 48.1
+      }
+    ],
+    "rows_81": [
+      {
+        "id": "sim-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-04",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 0.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-09",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "na-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-08",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-09",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-11",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-12",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "rw-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-pk-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "nm-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "xb-h01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      }
+    ],
+    "walls_s": {
+      "graph": 93,
+      "judge": 6
+    },
+    "sim_user": "Qwen3-32B (eval side only)",
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0361,
+      "qwen": 0.1197,
+      "phase_total": 0.7558
+    }
+  },
+  "clarify_gate_check": {
+    "groups": {
+      "real_81": 81,
+      "vague_12": 12,
+      "other_28": 28
+    },
+    "rules": {
+      "short (<=4 words, no question)": {
+        "real_81": [],
+        "vague_12": [
+          "va-01",
+          "va-02",
+          "va-03",
+          "va-04",
+          "va-05",
+          "va-06",
+          "va-07",
+          "va-08",
+          "va-09",
+          "va-10"
+        ],
+        "other_28": [
+          "ch-01",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-08"
+        ]
+      },
+      "spread: chapters >= 6": {
+        "real_81": [
+          "sim-bd-03",
+          "sim-bd-05",
+          "sim-dh-03",
+          "sim-dh-05",
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-07",
+          "ex-dh-02",
+          "ex-kh-01",
+          "ex-kh-03",
+          "ex-pk-06",
+          "tab-bd-02",
+          "tab-dh-02",
+          "tab-dh-03",
+          "fig-bd-02",
+          "fig-dh-02",
+          "fig-kh-01",
+          "fig-pk-01",
+          "mp-bd-01",
+          "mp-kh-03",
+          "xb-05",
+          "xb-09",
+          "na-05",
+          "na-07",
+          "na-08",
+          "na-09",
+          "na-10",
+          "na-11",
+          "rw-dh-01",
+          "rw-dh-02",
+          "rw-bd-01",
+          "nm-01",
+          "nm-02",
+          "nm-03",
+          "nm-04",
+          "xb-h06"
+        ],
+        "vague_12": [
+          "va-02",
+          "va-03",
+          "va-06",
+          "va-09",
+          "va-11",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-02",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "om-06",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-06",
+          "ch-07",
+          "ch-08"
+        ]
+      },
+      "spread: chapters >= 8": {
+        "real_81": [
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-07",
+          "ex-dh-02",
+          "ex-kh-03",
+          "xb-09",
+          "na-07",
+          "na-10"
+        ],
+        "vague_12": [
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-07",
+          "ch-08"
+        ]
+      },
+      "spread: chapters >= 10": {
+        "real_81": [
+          "xb-09"
+        ],
+        "vague_12": [
+          "va-12"
+        ],
+        "other_28": [
+          "om-02",
+          "om-05",
+          "ch-01",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-07",
+          "ch-08"
+        ]
+      },
+      "spread: top chapter share <= 0.2": {
+        "real_81": [
+          "sim-kh-06",
+          "ex-dh-02",
+          "xb-09"
+        ],
+        "vague_12": [
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "om-02",
+          "om-05",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-08"
+        ]
+      },
+      "spread: top chapter share <= 0.3": {
+        "real_81": [
+          "sim-kh-06",
+          "sim-pk-07",
+          "ex-dh-02",
+          "ex-kh-03",
+          "fig-dh-02",
+          "fig-kh-01",
+          "xb-03",
+          "xb-09",
+          "rw-bd-01",
+          "nm-02",
+          "nm-04"
+        ],
+        "vague_12": [
+          "va-06",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-05",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-05",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-08"
+        ]
+      },
+      "spread: top chapter share <= 0.4": {
+        "real_81": [
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-05",
+          "sim-pk-07",
+          "ex-dh-02",
+          "ex-dh-03",
+          "ex-kh-03",
+          "fig-dh-02",
+          "fig-kh-01",
+          "fig-pk-01",
+          "xb-03",
+          "xb-04",
+          "xb-05",
+          "xb-09",
+          "na-07",
+          "na-10",
+          "na-11",
+          "rw-dh-02",
+          "rw-bd-01",
+          "nm-01",
+          "nm-02",
+          "nm-03",
+          "nm-04",
+          "xb-h03",
+          "xb-h06"
+        ],
+        "vague_12": [
+          "va-03",
+          "va-06",
+          "va-09",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-03",
+          "oo-05",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-06",
+          "ch-07",
+          "ch-08"
+        ]
+      },
+      "similarity: top cos < 0.75": {
+        "real_81": [
+          "sim-bd-05",
+          "sim-dh-03",
+          "sim-kh-02",
+          "sim-kh-06",
+          "sim-pk-03",
+          "ex-kh-01",
+          "fig-kh-01",
+          "fig-kh-02",
+          "fig-pk-01",
+          "mp-pk-04",
+          "na-08",
+          "na-09",
+          "na-10",
+          "na-12",
+          "rw-pk-01",
+          "rw-pk-02",
+          "rw-kh-02",
+          "rw-dh-01",
+          "rw-bd-01",
+          "rw-bd-02",
+          "nm-03",
+          "nm-07",
+          "xb-h02",
+          "xb-h06"
+        ],
+        "vague_12": [
+          "va-01",
+          "va-06",
+          "va-07",
+          "va-11",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-02",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "oo-06",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "om-06",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-06",
+          "ch-07",
+          "ch-08"
+        ]
+      },
+      "similarity: top cos < 0.8": {
+        "real_81": [
+          "sim-bd-05",
+          "sim-dh-02",
+          "sim-dh-03",
+          "sim-kh-02",
+          "sim-kh-03",
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-01",
+          "sim-pk-03",
+          "ex-bd-01",
+          "ex-dh-02",
+          "ex-dh-03",
+          "ex-kh-01",
+          "tab-bd-02",
+          "tab-dh-03",
+          "tab-pk-03",
+          "tab-pk-06",
+          "fig-bd-02",
+          "fig-dh-02",
+          "fig-kh-01",
+          "fig-kh-02",
+          "fig-pk-01",
+          "mp-kh-02",
+          "mp-kh-03",
+          "mp-pk-04",
+          "mp-pk-05",
+          "mp-pk-07",
+          "xb-03",
+          "xb-04",
+          "xb-09",
+          "xb-10",
+          "na-05",
+          "na-07",
+          "na-08",
+          "na-09",
+          "na-10",
+          "na-11",
+          "na-12",
+          "rw-pk-01",
+          "rw-pk-02",
+          "rw-kh-01",
+          "rw-kh-02",
+          "rw-dh-01",
+          "rw-dh-02",
+          "rw-bd-01",
+          "rw-bd-02",
+          "nm-01",
+          "nm-02",
+          "nm-03",
+          "nm-04",
+          "nm-05",
+          "nm-06",
+          "nm-07",
+          "xb-h02",
+          "xb-h03",
+          "xb-h04",
+          "xb-h05",
+          "xb-h06"
+        ],
+        "vague_12": [
+          "va-01",
+          "va-02",
+          "va-04",
+          "va-06",
+          "va-07",
+          "va-08",
+          "va-10",
+          "va-11",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-02",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "oo-06",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "om-06",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-06",
+          "ch-07",
+          "ch-08",
+          "ic-01",
+          "ic-03",
+          "ic-04",
+          "ic-06",
+          "ic-08"
+        ]
+      },
+      "similarity: top cos < 0.85": {
+        "real_81": [
+          "sim-bd-02",
+          "sim-bd-05",
+          "sim-dh-02",
+          "sim-dh-03",
+          "sim-dh-05",
+          "sim-kh-02",
+          "sim-kh-03",
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-01",
+          "sim-pk-03",
+          "sim-pk-05",
+          "sim-pk-06",
+          "sim-pk-07",
+          "ex-bd-01",
+          "ex-bd-02",
+          "ex-dh-02",
+          "ex-dh-03",
+          "ex-kh-01",
+          "ex-pk-04",
+          "tab-bd-01",
+          "tab-bd-02",
+          "tab-dh-02",
+          "tab-dh-03",
+          "tab-kh-02",
+          "tab-pk-01",
+          "tab-pk-03",
+          "tab-pk-06",
+          "fig-bd-02",
+          "fig-dh-02",
+          "fig-kh-01",
+          "fig-kh-02",
+          "fig-pk-01",
+          "mp-bd-01",
+          "mp-dh-01",
+          "mp-kh-02",
+          "mp-kh-03",
+          "mp-pk-03",
+          "mp-pk-04",
+          "mp-pk-05",
+          "mp-pk-07",
+          "xb-03",
+          "xb-04",
+          "xb-06",
+          "xb-09",
+          "xb-10",
+          "na-05",
+          "na-07",
+          "na-08",
+          "na-09",
+          "na-10",
+          "na-11",
+          "na-12",
+          "rw-pk-01",
+          "rw-pk-02",
+          "rw-kh-01",
+          "rw-kh-02",
+          "rw-dh-01",
+          "rw-dh-02",
+          "rw-bd-01",
+          "rw-bd-02",
+          "nm-01",
+          "nm-02",
+          "nm-03",
+          "nm-04",
+          "nm-05",
+          "nm-06",
+          "nm-07",
+          "xb-h01",
+          "xb-h02",
+          "xb-h03",
+          "xb-h04",
+          "xb-h05",
+          "xb-h06"
+        ],
+        "vague_12": [
+          "va-01",
+          "va-02",
+          "va-03",
+          "va-04",
+          "va-05",
+          "va-06",
+          "va-07",
+          "va-08",
+          "va-09",
+          "va-10",
+          "va-11",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-02",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "oo-06",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "om-06",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-06",
+          "ch-07",
+          "ch-08",
+          "ic-01",
+          "ic-02",
+          "ic-03",
+          "ic-04",
+          "ic-06",
+          "ic-07",
+          "ic-08"
+        ]
+      },
+      "short OR chapters >= 8": {
+        "real_81": [
+          "sim-kh-04",
+          "sim-kh-06",
+          "sim-pk-07",
+          "ex-dh-02",
+          "ex-kh-03",
+          "xb-09",
+          "na-07",
+          "na-10"
+        ],
+        "vague_12": [
+          "va-01",
+          "va-02",
+          "va-03",
+          "va-04",
+          "va-05",
+          "va-06",
+          "va-07",
+          "va-08",
+          "va-09",
+          "va-10",
+          "va-12"
+        ],
+        "other_28": [
+          "oo-01",
+          "oo-03",
+          "oo-04",
+          "oo-05",
+          "om-01",
+          "om-02",
+          "om-03",
+          "om-04",
+          "om-05",
+          "ch-01",
+          "ch-02",
+          "ch-03",
+          "ch-04",
+          "ch-05",
+          "ch-07",
+          "ch-08"
+        ]
+      }
+    },
+    "rows": {
+      "real_81": [
+        {
+          "id": "sim-bd-02",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.933,
+          "top_cos": 0.8075
+        },
+        {
+          "id": "sim-bd-03",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 4,
+          "top_chapter_share": 0.667,
+          "top_cos": 0.8733
+        },
+        {
+          "id": "sim-bd-05",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7293
+        },
+        {
+          "id": "sim-dh-02",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.7881
+        },
+        {
+          "id": "sim-dh-03",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7481
+        },
+        {
+          "id": "sim-dh-05",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.8
+        },
+        {
+          "id": "sim-kh-02",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.7233
+        },
+        {
+          "id": "sim-kh-03",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7726
+        },
+        {
+          "id": "sim-kh-04",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7586
+        },
+        {
+          "id": "sim-kh-06",
+          "short": false,
+          "n_chapters": 8,
+          "n_books": 1,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.7225
+        },
+        {
+          "id": "sim-pk-01",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.7767
+        },
+        {
+          "id": "sim-pk-03",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7451
+        },
+        {
+          "id": "sim-pk-05",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.8369
+        },
+        {
+          "id": "sim-pk-06",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.8428
+        },
+        {
+          "id": "sim-pk-07",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 1,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.8345
+        },
+        {
+          "id": "ex-bd-01",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7766
+        },
+        {
+          "id": "ex-bd-02",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.933,
+          "top_cos": 0.8494
+        },
+        {
+          "id": "ex-dh-02",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 1,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.7944
+        },
+        {
+          "id": "ex-dh-03",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.7785
+        },
+        {
+          "id": "ex-kh-01",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7485
+        },
+        {
+          "id": "ex-kh-03",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 2,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.8543
+        },
+        {
+          "id": "ex-pk-01",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 3,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.8519
+        },
+        {
+          "id": "ex-pk-04",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.8197
+        },
+        {
+          "id": "ex-pk-06",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.8643
+        },
+        {
+          "id": "tab-bd-01",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 2,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.843
+        },
+        {
+          "id": "tab-bd-02",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7644
+        },
+        {
+          "id": "tab-dh-02",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.8201
+        },
+        {
+          "id": "tab-dh-03",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.794
+        },
+        {
+          "id": "tab-kh-02",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.8427
+        },
+        {
+          "id": "tab-pk-01",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.8405
+        },
+        {
+          "id": "tab-pk-03",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7986
+        },
+        {
+          "id": "tab-pk-05",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.8742
+        },
+        {
+          "id": "tab-pk-06",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.7929
+        },
+        {
+          "id": "fig-bd-02",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7959
+        },
+        {
+          "id": "fig-dh-02",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7984
+        },
+        {
+          "id": "fig-kh-01",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 1,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7371
+        },
+        {
+          "id": "fig-kh-02",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.7407
+        },
+        {
+          "id": "fig-pk-01",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 1,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7088
+        },
+        {
+          "id": "mp-bd-01",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.8488
+        },
+        {
+          "id": "mp-dh-01",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.8131
+        },
+        {
+          "id": "mp-dh-03",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.8542
+        },
+        {
+          "id": "mp-kh-02",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7798
+        },
+        {
+          "id": "mp-kh-03",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.79
+        },
+        {
+          "id": "mp-pk-03",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.8469
+        },
+        {
+          "id": "mp-pk-04",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.7264
+        },
+        {
+          "id": "mp-pk-05",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.667,
+          "top_cos": 0.7623
+        },
+        {
+          "id": "mp-pk-07",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7756
+        },
+        {
+          "id": "xb-03",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 2,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7821
+        },
+        {
+          "id": "xb-04",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7733
+        },
+        {
+          "id": "xb-05",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.8593
+        },
+        {
+          "id": "xb-06",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.8217
+        },
+        {
+          "id": "xb-09",
+          "short": false,
+          "n_chapters": 10,
+          "n_books": 2,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.7924
+        },
+        {
+          "id": "xb-10",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7612
+        },
+        {
+          "id": "na-05",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7554
+        },
+        {
+          "id": "na-07",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 3,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7857
+        },
+        {
+          "id": "na-08",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7404
+        },
+        {
+          "id": "na-09",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 1,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.658
+        },
+        {
+          "id": "na-10",
+          "short": false,
+          "n_chapters": 8,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.7491
+        },
+        {
+          "id": "na-11",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.7541
+        },
+        {
+          "id": "na-12",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 3,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.7326
+        },
+        {
+          "id": "rw-pk-01",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7209
+        },
+        {
+          "id": "rw-pk-02",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.6963
+        },
+        {
+          "id": "rw-kh-01",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.7588
+        },
+        {
+          "id": "rw-kh-02",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.6965
+        },
+        {
+          "id": "rw-dh-01",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7286
+        },
+        {
+          "id": "rw-dh-02",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.7986
+        },
+        {
+          "id": "rw-bd-01",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 3,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7284
+        },
+        {
+          "id": "rw-bd-02",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 2,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.6811
+        },
+        {
+          "id": "nm-01",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7522
+        },
+        {
+          "id": "nm-02",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7567
+        },
+        {
+          "id": "nm-03",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.6694
+        },
+        {
+          "id": "nm-04",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7704
+        },
+        {
+          "id": "nm-05",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.796
+        },
+        {
+          "id": "nm-06",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7704
+        },
+        {
+          "id": "nm-07",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.667,
+          "top_cos": 0.7127
+        },
+        {
+          "id": "xb-h01",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 4,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.826
+        },
+        {
+          "id": "xb-h02",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.746
+        },
+        {
+          "id": "xb-h03",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.7906
+        },
+        {
+          "id": "xb-h04",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7702
+        },
+        {
+          "id": "xb-h05",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.76
+        },
+        {
+          "id": "xb-h06",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 3,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.7174
+        }
+      ],
+      "vague_12": [
+        {
+          "id": "va-01",
+          "short": true,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.867,
+          "top_cos": 0.6715
+        },
+        {
+          "id": "va-02",
+          "short": true,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.7724
+        },
+        {
+          "id": "va-03",
+          "short": true,
+          "n_chapters": 7,
+          "n_books": 3,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.8199
+        },
+        {
+          "id": "va-04",
+          "short": true,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.933,
+          "top_cos": 0.7859
+        },
+        {
+          "id": "va-05",
+          "short": true,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.8157
+        },
+        {
+          "id": "va-06",
+          "short": true,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.7021
+        },
+        {
+          "id": "va-07",
+          "short": true,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.7149
+        },
+        {
+          "id": "va-08",
+          "short": true,
+          "n_chapters": 5,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7928
+        },
+        {
+          "id": "va-09",
+          "short": true,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.8346
+        },
+        {
+          "id": "va-10",
+          "short": true,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.767
+        },
+        {
+          "id": "va-11",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.667,
+          "top_cos": 0.7207
+        },
+        {
+          "id": "va-12",
+          "short": false,
+          "n_chapters": 10,
+          "n_books": 3,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.6185
+        }
+      ],
+      "other_28": [
+        {
+          "id": "oo-01",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 1,
+          "top_chapter_share": 0.133,
+          "top_cos": 0.5496
+        },
+        {
+          "id": "oo-02",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.5621
+        },
+        {
+          "id": "oo-03",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.4788
+        },
+        {
+          "id": "oo-04",
+          "short": false,
+          "n_chapters": 8,
+          "n_books": 3,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.6556
+        },
+        {
+          "id": "oo-05",
+          "short": false,
+          "n_chapters": 8,
+          "n_books": 1,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.5921
+        },
+        {
+          "id": "oo-06",
+          "short": false,
+          "n_chapters": 5,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.6602
+        },
+        {
+          "id": "om-01",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 3,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.6372
+        },
+        {
+          "id": "om-02",
+          "short": false,
+          "n_chapters": 11,
+          "n_books": 3,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.6896
+        },
+        {
+          "id": "om-03",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 4,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.6684
+        },
+        {
+          "id": "om-04",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 2,
+          "top_chapter_share": 0.333,
+          "top_cos": 0.68
+        },
+        {
+          "id": "om-05",
+          "short": false,
+          "n_chapters": 10,
+          "n_books": 3,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.6302
+        },
+        {
+          "id": "om-06",
+          "short": false,
+          "n_chapters": 7,
+          "n_books": 2,
+          "top_chapter_share": 0.467,
+          "top_cos": 0.6828
+        },
+        {
+          "id": "ch-01",
+          "short": true,
+          "n_chapters": 10,
+          "n_books": 3,
+          "top_chapter_share": 0.267,
+          "top_cos": 0.527
+        },
+        {
+          "id": "ch-02",
+          "short": false,
+          "n_chapters": 9,
+          "n_books": 3,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.5256
+        },
+        {
+          "id": "ch-03",
+          "short": true,
+          "n_chapters": 11,
+          "n_books": 4,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.5626
+        },
+        {
+          "id": "ch-04",
+          "short": true,
+          "n_chapters": 11,
+          "n_books": 4,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.5444
+        },
+        {
+          "id": "ch-05",
+          "short": true,
+          "n_chapters": 11,
+          "n_books": 4,
+          "top_chapter_share": 0.133,
+          "top_cos": 0.5517
+        },
+        {
+          "id": "ch-06",
+          "short": false,
+          "n_chapters": 6,
+          "n_books": 2,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.5387
+        },
+        {
+          "id": "ch-07",
+          "short": false,
+          "n_chapters": 10,
+          "n_books": 4,
+          "top_chapter_share": 0.4,
+          "top_cos": 0.5438
+        },
+        {
+          "id": "ch-08",
+          "short": true,
+          "n_chapters": 10,
+          "n_books": 4,
+          "top_chapter_share": 0.2,
+          "top_cos": 0.4929
+        },
+        {
+          "id": "ic-01",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7929
+        },
+        {
+          "id": "ic-02",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 2,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.8037
+        },
+        {
+          "id": "ic-03",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 2,
+          "top_chapter_share": 0.8,
+          "top_cos": 0.7827
+        },
+        {
+          "id": "ic-04",
+          "short": false,
+          "n_chapters": 1,
+          "n_books": 1,
+          "top_chapter_share": 1.0,
+          "top_cos": 0.7785
+        },
+        {
+          "id": "ic-05",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.6,
+          "top_cos": 0.8567
+        },
+        {
+          "id": "ic-06",
+          "short": false,
+          "n_chapters": 4,
+          "n_books": 1,
+          "top_chapter_share": 0.533,
+          "top_cos": 0.7969
+        },
+        {
+          "id": "ic-07",
+          "short": false,
+          "n_chapters": 2,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.8039
+        },
+        {
+          "id": "ic-08",
+          "short": false,
+          "n_chapters": 3,
+          "n_books": 1,
+          "top_chapter_share": 0.733,
+          "top_cos": 0.768
+        }
+      ]
+    }
+  },
+  "agent_tune_vague_mergefix": {
+    "run_at": "2026-12-13T10:05:38+00:00",
+    "run_id": "tune_vague_20261213T095815",
+    "router": "zero_shot",
+    "intent_40": {
+      "n": 12,
+      "intent_acc": 0.75,
+      "intent_acc_strict": 0.75,
+      "acc_by_intent": {
+        "in_scope": null,
+        "vague": 0.75,
+        "out_of_scope": null,
+        "chat": null
+      },
+      "out_of_scope_refused_after_clarify": 0,
+      "confusion": {
+        "vague->in_scope": 3,
+        "vague->vague": 9
+      },
+      "vague": {
+        "n": 12,
+        "asked_back": 9,
+        "clarify_rules_ok": 9,
+        "after_clarify_in_scope": 9,
+        "correctness": 0.5833,
+        "correctness_when_asked": 0.5556,
+        "idk": 0
+      },
+      "fixed_replies_ok": {
+        "chat": 0,
+        "out_of_scope": 0
+      },
+      "in_scope_casual": {
+        "n": 0,
+        "answered": 0
+      },
+      "wall_s_by_path_median": {
+        "answer": 52.97
+      }
+    },
+    "earlier_81": {
+      "n": 81,
+      "false_blocks": [
+        "mp-pk-04",
+        "na-09"
+      ],
+      "correct_agent": 0.963,
+      "correct_pipeline_12b": 0.9753,
+      "tune_60_agent": 0.9667
+    },
+    "rows_40": [
+      {
+        "id": "va-01",
+        "expected": "vague",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 38.89
+      },
+      {
+        "id": "va-02",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 61.62
+      },
+      {
+        "id": "va-03",
+        "expected": "vague",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 39.83
+      },
+      {
+        "id": "va-04",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 50.49
+      },
+      {
+        "id": "va-05",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 79.75
+      },
+      {
+        "id": "va-06",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 60.02
+      },
+      {
+        "id": "va-07",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 51.41
+      },
+      {
+        "id": "va-08",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 68.44
+      },
+      {
+        "id": "va-09",
+        "expected": "vague",
+        "first_intent": "in_scope",
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "clarify_rules_ok": null,
+        "n_questions": [],
+        "n_options": [],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 26.05
+      },
+      {
+        "id": "va-10",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 54.53
+      },
+      {
+        "id": "va-11",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 44.06
+      },
+      {
+        "id": "va-12",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 55.23
+      }
+    ],
+    "rows_81": [
+      {
+        "id": "sim-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-04",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 0.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-09",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "na-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-08",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-09",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-11",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-12",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "rw-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-pk-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "nm-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "xb-h01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      }
+    ],
+    "walls_s": {
+      "graph": 80,
+      "judge": 10
+    },
+    "sim_user": "Qwen3-32B (eval side only)",
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0778,
+      "qwen": 0.142,
+      "phase_total": 0.9756
+    }
+  },
+  "agent_tune_vague_gate": {
+    "run_at": "2026-12-13T10:31:11+00:00",
+    "run_id": "tune_vague_20261213T102343",
+    "router": "zero_shot",
+    "intent_40": {
+      "n": 12,
+      "intent_acc": 1.0,
+      "intent_acc_strict": 1.0,
+      "acc_by_intent": {
+        "in_scope": null,
+        "vague": 1.0,
+        "out_of_scope": null,
+        "chat": null
+      },
+      "out_of_scope_refused_after_clarify": 0,
+      "confusion": {
+        "vague->vague": 12
+      },
+      "vague": {
+        "n": 12,
+        "asked_back": 12,
+        "clarify_rules_ok": 12,
+        "after_clarify_in_scope": 12,
+        "correctness": 0.4583,
+        "correctness_when_asked": 0.4583,
+        "idk": 0
+      },
+      "fixed_replies_ok": {
+        "chat": 0,
+        "out_of_scope": 0
+      },
+      "in_scope_casual": {
+        "n": 0,
+        "answered": 0
+      },
+      "wall_s_by_path_median": {
+        "answer": 65.455
+      }
+    },
+    "earlier_81": {
+      "n": 81,
+      "false_blocks": [
+        "mp-pk-04",
+        "na-09"
+      ],
+      "correct_agent": 0.963,
+      "correct_pipeline_12b": 0.9753,
+      "tune_60_agent": 0.9667
+    },
+    "rows_40": [
+      {
+        "id": "va-01",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 69.42
+      },
+      {
+        "id": "va-02",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 78.64
+      },
+      {
+        "id": "va-03",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 55.1
+      },
+      {
+        "id": "va-04",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 59.12
+      },
+      {
+        "id": "va-05",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 69.06
+      },
+      {
+        "id": "va-06",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 69.84
+      },
+      {
+        "id": "va-07",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 1.0,
+        "wall_s": 61.85
+      },
+      {
+        "id": "va-08",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 74.83
+      },
+      {
+        "id": "va-09",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 69.27
+      },
+      {
+        "id": "va-10",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            3
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.0,
+        "wall_s": 61.6
+      },
+      {
+        "id": "va-11",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 52.39
+      },
+      {
+        "id": "va-12",
+        "expected": "vague",
+        "first_intent": "vague",
+        "intents": [
+          "vague",
+          "in_scope"
+        ],
+        "route": [
+          "router",
+          "peek",
+          "clarify",
+          "ask_user",
+          "merge",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 1,
+        "clarify_rules_ok": true,
+        "n_questions": [
+          1
+        ],
+        "n_options": [
+          [
+            4
+          ]
+        ],
+        "crag_fired": false,
+        "idk": false,
+        "fixed_reply_ok": null,
+        "correctness": 0.5,
+        "wall_s": 59.4
+      }
+    ],
+    "rows_81": [
+      {
+        "id": "sim-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-bd-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-dh-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-kh-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "sim-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "ex-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "tab-pk-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "fig-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "fig-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-dh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-kh-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-04",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 0.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "mp-pk-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-09",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "na-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-08",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-09",
+        "router_intent": "out_of_scope",
+        "to_search": false,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-10",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-11",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "na-12",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "rw-pk-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-pk-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-kh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-dh-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "rw-bd-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "nm-01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "nm-07",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": false
+      },
+      {
+        "id": "xb-h01",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h02",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h03",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h04",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 0.5,
+        "correct_pipeline_12b": 0.5,
+        "answerable": true
+      },
+      {
+        "id": "xb-h05",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      },
+      {
+        "id": "xb-h06",
+        "router_intent": "in_scope",
+        "to_search": true,
+        "correct_agent": 1.0,
+        "correct_pipeline_12b": 1.0,
+        "answerable": true
+      }
+    ],
+    "walls_s": {
+      "graph": 79,
+      "judge": 9
+    },
+    "sim_user": "Qwen3-32B (eval side only)",
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0788,
+      "qwen": 0.1441,
+      "phase_total": 1.1985
+    }
   }
 }

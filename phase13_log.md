@@ -1,37 +1,46 @@
-# Phase 13: LangGraph agent (in progress)
+# Phase 13: LangGraph agent (TUNE eval done)
 
 **Goal:** turn the Phase 10–12 pipeline into a LangGraph agent. In his words: "a langgraph agentic architecture
 where this retrieval would be a tool, considering the user intent and then routing accordingly for valid and invalid
 questions and also for better user clarification for vague queries".
 
-**Status (2026-12-07):** the architecture is built and pushed (dca2da7). Step 1 (query refinement test) is done and
-refinement was dropped. The router was changed after a first router test (v1). The new router (v2) and the full
-agent have **not been run yet**. The test split was not run.
+**Status (2026-12-13):**
+- The architecture is built and evaluated on TUNE.
+- Router v3 (intent only), the merge fix and the short-message gate are in.
+- Spend: $1.20 of the $2 hard stop.
+- The test split was not run.
+- Not done yet: the terminal chat (`agent/chat.py`) and conversation memory.
 
-**His choices** (2026-12-05):
+**His choices:**
 - fixed graph edges; the LLM makes only small strict-JSON choices;
 - the retrieval, answer and CRAG code from Phases 10–12 is reused as a tool and nodes, not rewritten;
 - every agent step and decision is logged;
 - a vague question gets 1 to 3 clarifying questions, each multiselect, with 2 to 4 options plus "Other";
 - the clarifier sees the notes of the top 15 matching chunks (he first wrote "15k"; the whole collection is only
   12,591 chunks, so 15 was agreed);
-- few-shot examples for the router and the clarifier;
-- query refinement (1 question → subqueries) tested first, then **dropped** after the results (step 1);
-- router v2: the router reads the books' chapter titles; it refuses only messages completely outside the books;
-  anything unsure goes to a clarifying question; still unclear after one clarification → refuse;
+- few-shot examples for the router and the clarifier (the router test then picked zero-shot);
+- query refinement (1 question → subqueries) was tested first, then **dropped** after the results (step 1);
+- still unclear after one clarification → refuse;
+- an out-of-scope message that gets a clarifying question first and is then refused **counts as correct**
+  (2026-12-13);
+- **router v3** (2026-12-13): the router judges intent only, never what the books cover (section 3);
+- **merge fix** (2026-12-13): the merged question is written as the student asking (section 5);
+- **short-message gate** (2026-12-13): a short message with no question is always asked back (section 6);
 - Qwen3-32B plays the student in the eval (answers the clarifying questions) and stays the fixed judge;
 - conversation memory (follow-up questions) later;
 - a **$2 hard stop** for the phase.
 
-Models: gpt-oss-20b (L4) for everything inside the agent: router, clarifier, merge, reranker, answers, CRAG. Qwen3-32B
-(L40S) is used only on the eval side (judge, pretend student), never inside the agent.
+**Models:**
+- gpt-oss-20b (L4) does everything inside the agent: router, clarifier, merge, reranker, answers and CRAG.
+- Qwen3-32B (L40S) is used only on the eval side (judge and pretend student), never inside the agent.
 
 ## 1. Step 1: does query refinement help retrieval?
 
 **Idea (his):** when a question is in scope, refine it into subqueries before searching.
 
-**Test:** retrieval only, no answers, no judge. 67 answerable TUNE questions (60 tune + 21 crag_tune, minus the 14
-no-answer ones). Four variants, all reranked in one run so reranker noise can't fake a difference:
+**Test:** retrieval only, with no answers and no judge, on 67 answerable TUNE questions (the 81 from tune 60 +
+crag_tune 21, minus the 14 no-answer ones). Four variants, all reranked in one run so reranker noise can't fake a
+difference:
 
 | Variant | What is searched |
 |---|---|
@@ -48,8 +57,6 @@ no-answer ones). Four variants, all reranked in one run so reranker noise can't 
 
 Script: `agent/subquery_test.py`.
 
-### Results
-
 | | recall@5 | MRR | Evidence in pool | Cross-book, both books in top 5 | recall@5 better / worse than orig |
 |---|---|---|---|---|---|
 | **orig** | **0.963** | **0.899** | **0.978** | **0.83** | — |
@@ -57,39 +64,30 @@ Script: `agent/subquery_test.py`.
 | orig+upto3 | 0.933 | 0.851 | 0.955 | 0.58 | 2 / 6 |
 | orig+3 | 0.903 | 0.853 | 0.925 | 0.75 | 1 / 6 |
 
-- Simple, exact-term, table, figure, multi-part and reworded questions: 1.00 for every variant, except orig+3 (simple
-  0.93, reworded 0.88).
-- Every loss is a cross-book question.
-- "Up to 3" used 1.64 refined queries per question on average.
+Every loss is a cross-book question.
 
-**Why refinement lost:** the refiner sends both halves of a two-book question to **one** book (xb-04, xb-06 and xb-10
-all routed to a single book). Each book-filtered list gets an equal vote in RRF, so two votes for the wrong book
-outvote the original question and push the other book's evidence out of the pool. When it routes right, it helps
-(orig+upto3 fixed xb-03). The same weakness was seen in the Phase 12b rewriter.
+**Why refinement lost:**
+- The refiner sends both halves of a two-book question to **one** book; xb-04, xb-06 and xb-10 all went to a single book.
+- Each book-filtered list gets an equal vote in RRF. Two votes for the wrong book outvote the original question and
+  push the other book's evidence out of the pool.
 
-The TUNE questions also reuse the books' own wording, so the original question is already a strong search, and
-refinement has little to add on this set.
+**Decision (his):** drop refinement and keep the single search. Refinement stays only where it already proved
+itself: the CRAG round on "I don't know".
 
-**Decision (his):** drop refinement; keep the single search. Refinement still exists where it already proved itself:
-the CRAG round on "I don't know".
-
-**Run details:** 201/201 refine replies in valid JSON; 266/268 reranks in valid JSON (2 cut at max tokens → RRF
-order). Walls: refine 45 s, pools 17 s, reranks 418 s (32 at a time).
-
-## 2. The architecture (built)
+## 2. The architecture
 
 ```
-START → router ─┬─ chat ──────────────────→ greet ──→ END            (fixed text)
-                ├─ completely outside ─────→ refuse ─→ END            (fixed text)
-                ├─ in_scope ───────────────→ retrieve (tool) → answer ─┬─ answered → END
-                │                                                      └─ "I don't know" → crag → END
-                └─ vague / unsure ─────────→ peek → clarify → ask_user (interrupt) → merge → router (2nd time)
+START → router ─┬─ chat ───────────────────→ greet ──→ END            (fixed text)
+                ├─ not medical at all ──────→ refuse ─→ END            (fixed text)
+                ├─ in_scope ────────────────→ retrieve (tool) → answer ─┬─ answered → END
+                │                                                       └─ "I don't know" → crag → END
+                └─ vague (or short, no "?") → peek → clarify → ask_user (interrupt) → merge → router (2nd time)
                      2nd time:  in_scope → retrieve …   |   vague or out of scope → refuse ("still unclear") → END
 ```
 
 | Node | What it does |
 |---|---|
-| router | gpt-oss, one JSON call {intent, reason}; reads the chapter titles of all four books (194, from the chunks file at run time) |
+| router | gpt-oss, one JSON call {intent, reason}, zero-shot; judges intent only (v3). A code gate then turns a short message with no question into vague |
 | greet | fixed greeting naming the four books |
 | refuse | fixed refusal; after a failed clarification, a fixed "still couldn't match your question" text |
 | retrieve | the `search_textbooks` tool = `retrieval/retrieve.py` (hybrid + graph, RRF, gpt-oss reranker, top 5) |
@@ -98,22 +96,21 @@ START → router ─┬─ chat ────────────────
 | peek | hybrid top 15 chunks + their Phase 9 notes (no LLM, no rerank) |
 | clarify | gpt-oss JSON: 1–3 questions, 2–4 options each; code enforces the rules, makes each question multiselect and adds "Other" |
 | ask_user | LangGraph `interrupt()`: the graph pauses (InMemorySaver checkpoint) until the user's picks come back |
-| merge | gpt-oss writes one clear question from the first message + the picks → back to the router once |
+| merge | gpt-oss writes one question, as the student, from the first message + the picks (1 example) → back to the router once |
+
+**A medical question the books don't cover** goes to search. The answer step says "I don't know", the CRAG round
+tries once more, and the final "I don't know" is the refusal.
 
 **Logging:** every node logs each action and decision twice:
-- to a JSONL trace (`agent/tracelog.py`): node, action, decision, reason, chunk ids, timings, tokens;
-- to the state's `steps` list, returned to the caller (terminal chat, eval, later the API).
+- to a JSONL trace (`agent/tracelog.py`): node, action, decision, reason, overrides, chunk ids, timings, tokens;
+- to the state's `steps` list, returned to the caller.
 
-Traces hold questions and chunk ids (no book text) and live in git-ignored `data/agent/traces/`.
+Traces live in git-ignored `data/agent/traces/`.
 
-**Local search** (Qdrant + fastembed + Neo4j, ~64 ms) runs under one lock; LLM calls are outside it, so many
+**Local search** (Qdrant + fastembed + Neo4j, ~64 ms) runs under one lock. LLM calls run outside the lock, so many
 questions still run at the same time.
 
-**Few-shot examples** (`agent/prompts.py`): 11 router examples, 2 clarifier examples. Written before the intent
-golden set, on topics that no TUNE or intent question uses. The clarifier examples' notes are written by hand, not
-copied from the books.
-
-## 3. Router v1 test and the change to v2
+## 3. The router: v1 → v2 → v3
 
 **Intent golden set** (`data/golden/golden_mbbs_intent_tune_v1.jsonl`, 40, git-ignored, written once):
 - **12 vague:** a topic alone, no topic, or a pointer. Each points to a TUNE question as what the student really
@@ -122,54 +119,133 @@ copied from the books.
   knee replacement, Gleason score, insulin pump) were checked absent from all 12,591 chunks.
 - **8 chat** and **8 in scope but casually worded**.
 
-**Router v1 test** (router alone, with vs without few-shots, 81 earlier TUNE questions + the 40). The 81 are all real
-questions on the books' topics, so any intent other than in_scope is a **false block**.
+**False block:** the 81 earlier TUNE questions are all real questions on the books' topics. Any intent other than
+in_scope sends one away.
 
-| Router v1 | False blocks on 81 | Intent accuracy on 40 | vague | out of scope | chat | in scope |
-|---|---|---|---|---|---|---|
-| zero-shot | 13 | 0.775 | 0.33 | 0.92 | 1.00 | 1.00 |
-| few-shot | 11 | 0.825 | 0.50 | 1.00 | 0.88 | 1.00 |
+| Router (better of zero-/few-shot) | False blocks on 81 | Vague caught (of 12) | Out of scope ok (of 12) | Chat (of 8) | In scope (of 8) |
+|---|---|---|---|---|---|
+| v1: one line per book | 11 | 6 | 12 | 7 | 8 |
+| v2: + chapter titles, "refuse only if completely outside" | 16 | 5 | 11 | 8 | 8 |
+| **v3: intent only** | **2** | **11** | **12** | **8** | **8** |
 
-**What went wrong:**
-1. **It turned away real questions.** Router v1 knew each book only from a one-line description, so it guessed what
-   the books cover, too narrowly. All 11 false blocks were "out of scope" calls on covered topics: obstetric
-   changes, the ILO, storm safety, water disinfection, mental illness, cannabis, insecticides. Park's has chapters on
-   occupational health, disasters, environment and mental health; Bardale has chapters on pregnancy, drug abuse and
-   pesticides. 4 of the 11 are no-answer questions (declined either way); **7 were answerable**.
-2. **It rarely asked back.** For a topic alone ("ligature mark", "laryngectomy") it reasoned "this topic is covered,
-   so search it", so only half of the vague messages got a clarifying question.
+**v1 → v2 (his decision, 2026-12-05):**
+- v1 guessed what the books cover from one line per book, and guessed too narrowly.
+- So v2 listed all 194 chapter titles and refused only when a message was completely outside them.
+- It got **worse**. The router compared each question with the titles, and when no title matched word for word it
+  said "not covered". Examples it refused: the stab-wound "fish-tail", uterus weight after delivery, burn slough and
+  Wallenberg syndrome, all of which are in the books.
 
-**Router v2** (his decision, 2026-12-05; general fixes, not aimed at particular questions):
-- the router prompt lists the four books' **chapter titles** (194);
-- **out_of_scope only when completely outside:** not medical at all, or a medical topic that clearly matches no
-  chapter. "If in any doubt, do not choose out_of_scope";
-- **unsure → vague** (ask back), and a topic alone with no question is **always** vague;
-- **still vague or out of scope after one clarification → refuse**, with a fixed "still couldn't match your
-  question" text (before: it searched anyway);
-- one few-shot example added for "medical but unsure → ask back".
+**v2 → v3 (his OK, 2026-12-13):** the router was doing two jobs:
+- **intent:** what kind of message this is. It was good at this.
+- **coverage:** are the books likely to have the answer? It can't judge this from titles.
 
-Router v2 has **not been run**. The v1 numbers above are kept as the record.
+v3 keeps only the intent job:
+- "out of scope" now means **nothing medical at all**;
+- every medical question goes to search, and the books step's "I don't know" handles what the books lack;
+- the chapter titles were removed.
 
-## 4. Eval plan for what's left (decided, not run)
+The few-shot examples were updated to match (12, on topics no TUNE or intent question uses).
 
-Script: `agent/eval_agent.py` (modes router_ab | smoke | tune). TUNE only.
+**v3 router test** (rule fixed before the run: fewer false blocks on 81 > higher intent accuracy on 40 > zero-shot):
 
-1. **Router v2 test** (~$0.05): false blocks on the 81, intent accuracy on the 40, with vs without few-shots.
-   The winning rule was fixed before any run: fewer false blocks on the 81; if equal, higher intent accuracy on the
-   40; if still equal, zero-shot.
-2. **Smoke** (~$0.15): one message per path through the whole graph.
-3. **Full TUNE run** (~$0.50):
-   - the 40 run through the whole graph. For a vague message, Qwen3-32B plays the student: it knows the real
-     question, picks the matching options (or a short "Other"), and never pastes the question;
-   - the final answers are judged by Qwen3-32B with the Phase 11 GRADE prompt against the real question's
-     reference;
-   - chat and refusal replies are checked by code (fixed texts);
-   - the 81: the pipeline after the router is unchanged, so a question the router sends to search keeps its saved
-     Phase 12b score (no re-run); a blocked answerable question scores 0.
-4. **Report** in this log, then commit when he says.
+| v3 | False blocks on 81 | Intent accuracy on 40 |
+|---|---|---|
+| **zero-shot (winner)** | **2** | **0.975** |
+| few-shot | 4 | 0.950 |
 
-**Open:** under router v2, a medical question outside the books may go to a clarifying question first and then be
-refused. My suggestion: count it as correct as long as it ends in a refusal. He has not decided yet.
+How intent accuracy counts out-of-scope messages:
+- A non-medical message sent to clarification counts as correct (his decision).
+- A medical-outside message counts as correct if it goes to search, is refused, or is asked back, since all three end
+  in a refusal.
+
+The 2 remaining false blocks:
+- the ILO question ("not medical"): it is answerable, from Park's occupational health;
+- the Bharatiya Nyaya Sanhita murder section ("legal"): a no-answer question, so it is declined either way.
+
+## 4. Full TUNE run (router v3, before the merge fix)
+
+The 40 intent messages go through the whole graph, 32 at a time. For a vague message, Qwen3-32B plays the student:
+it knows the real question, picks the matching options (or a short "Other"), and never pastes the question. The
+final answers are judged by Qwen3-32B with the Phase 11 GRADE prompt against the real question's reference. Chat
+and refusal replies are checked by code (fixed texts).
+
+| What | Result |
+|---|---|
+| Chat → greeting | 8/8 |
+| Not medical → refused | 6/6 |
+| Medical outside the books → ended in "I don't know" (search → answer → CRAG → still "I don't know") | 6/6 |
+| Casually worded in-scope → answered | 8/8 |
+| Vague → asked back | 10/12 |
+| Clarifying questions kept the rules (1–3 questions, 2–4 options, multiselect, Other) | 10/10 |
+| Vague → final answer correct | 0.54 |
+| The 81 earlier questions | **0.963** (pipeline alone 0.975) |
+
+On the 81 questions, the pipeline after the router is unchanged, so a question sent to search keeps its saved
+Phase 12b score. A blocked answerable question scores 0. The gap to 0.975 is the ILO false block only. On the 60
+TUNE questions alone the agent scores 0.967.
+
+The smoke run (one message per path, then CRAG on a no-answer question) passed every path first.
+
+## 5. The merge fix
+
+**Problem:** the merge step often wrote a question back to the student instead of the student's question. For
+example, for "egg allergy" with "Vaccination precautions" picked, it wrote "What specific vaccination precautions
+would you like to know about for someone with an egg allergy?". That sentence then went to search and to the answer
+model.
+
+**Fix:**
+- the merge prompt now says to write the question as the student asking the textbook ("no 'would you like'");
+- one example was added, on a topic no TUNE question uses.
+
+**Result** (only the 12 vague messages re-run, since no other message reaches merge):
+- every merged question now reads as the student's, e.g. "What precautions should be taken during vaccination for a
+  patient with an egg allergy?";
+- vague correctness went from 0.54 to 0.58.
+
+## 6. The short-message gate
+
+**His question:** should there be a stricter condition before a message goes straight to search? Three signals were
+checked for free (local search only, no LLM, no GPU) with `agent/clarify_gate_check.py`:
+
+| Rule: ask back when… | Real questions sent to clarify (of 81) | Vague caught (of 12) |
+|---|---|---|
+| **4 words or fewer, no question word, no "?"** | **0** | **10** |
+| peek top 15 spread over ≥ 8 chapters | 8 | 1 |
+| peek top 15 spread over ≥ 6 chapters | 36 | 6 |
+| top dense similarity < 0.75 | 24 | 5 |
+| top dense similarity < 0.85 | 74 | 12 |
+
+**Why similarity and spread fail:**
+- Similarity measures whether the books contain the topic, not whether the question is clear. Real and vague
+  messages score alike (median top cosine 0.78 vs 0.77).
+- Real questions are as spread across chapters as vague ones.
+
+**Built:** the short rule, in code, right after the router. It only applies when the router said in_scope, because
+greetings are short too. The 2 vague messages it misses contain a question word ("how long is the treatment?",
+"and when does it fall off?"); the router catches those itself.
+
+**Result** (12 vague messages re-run):
+
+| Vague, 12 messages | Asked back | Correct |
+|---|---|---|
+| full TUNE run (before the merge fix) | 10 | 0.54 |
+| + merge fix | 9 | 0.58 |
+| **+ short gate** | **12** | **0.46** |
+
+The gate now asks back on all 12. The 3 messages it newly caught scored the same as when they went straight to
+search ("angle closure attack" 0.5, "sulabh shauchalaya" 1.0, "asphyxiant gases" 0.5).
+
+**The drop from 0.58 to 0.46 is run-to-run noise, not the gate.** It comes from 2 items the gate did not touch:
+- "ligature mark" got the **same merged question word for word** and went from 1.0 to 0.5;
+- "egg allergy" got an almost identical question and went from 1.0 to 0.0.
+
+The answer and judge steps on the GPU servers vary slightly between runs, even at temperature 0. On 12 messages, one
+item flipping moves the mean by about 0.08. Vague correctness is about **0.5 ± 0.1**.
+
+**What limits vague answers:** one round of broad options (causes / diagnosis / treatment) can't recover a very
+narrow real question. Examples:
+- "why is biopsy avoided in angiofibroma?" becomes only "diagnostic methods for angiofibroma";
+- for "disadvantages of conventional hearing aids", no offered option matched.
 
 ## Cost
 
@@ -178,20 +254,29 @@ refused. My suggestion: count it as correct as long as it ends in a refusal. He 
 | Step 1 smoke (3 questions, gpt-oss L4 cold start) | 0.042 |
 | Step 1 tune (67 questions × 4 variants) | 0.127 |
 | Router v1 test (242 router calls) | 0.050 |
-| **Phase 13 so far** | **0.219** (hard stop $2) |
+| Router v2 test | 0.048 |
+| Router v3 test | 0.046 |
+| Smoke, first attempt (failed on a connection error while the GPU servers booted) | 0.184 |
+| Smoke | 0.063 |
+| Full TUNE run (incl. the GPUs kept warm from smoke) | 0.196 |
+| Vague re-run after the merge fix (both GPUs cold) | 0.220 |
+| Vague re-run with the short gate (both GPUs cold) | 0.222 |
+| Short-gate check (local only) | 0 |
+| **Phase 13 total** | **1.198** (hard stop $2) |
 
-Read from the Modal lifecycle logs (`answer.gpu_spent` from the phase start). The step 1 tune row includes the
-container kept warm from the smoke run. Every container was stopped by code at the end of its step.
+These figures come from the Modal lifecycle logs (`answer.gpu_spent` from the phase start). Every container was
+stopped by code at the end of its step. Most of each re-run's cost is cold start, about 2 minutes per GPU.
 
 ## Known limits
 
-- Step 1 used 67 questions, 12 of them cross-book. One question is 0.015 of recall@5.
-- TUNE questions reuse the books' wording, so they favour the plain search. Real student questions may be worded
-  differently, so the refinement result may not hold for them.
-- The intent set is small (40) and written by me: 12 vague, 12 out of scope, 8 chat, 8 casual in scope.
-- Router v1 was measured on 81 + 40; the 81 were then used to see what went wrong, and router v2 was written after
-  seeing them. When v2 is run, its false-block number is partly a tuned number. The test split stays untouched for
-  an unbiased check.
+- The intent set is small (40) and written by me. On the 12 vague messages, one item flipping moves the mean by
+  about 0.08.
+- The router was revised twice after seeing the 81 and the 40, so its TUNE numbers are partly tuned numbers. The
+  test split is untouched for an unbiased check.
+- The pretend student is a model that knows the real question; real students may pick options less cleanly.
+- Run-to-run noise in the answer and judge steps is about ±0.1 on the vague set.
+- TUNE questions reuse the books' wording, so they favour the plain search.
+- Wall times in the eval are under 32 questions at once with one search lock, so they don't show single-user speed.
 
 ## How to run
 
@@ -204,7 +289,9 @@ uv run agent/subquery_test.py smoke      # step 1 on 3 questions (gpt-oss, L4)
 uv run agent/subquery_test.py tune       # step 1 on 67 questions
 uv run agent/eval_agent.py router_ab     # router with vs without few-shots (gpt-oss)
 uv run agent/eval_agent.py smoke         # one message per path through the whole graph (gpt-oss + Qwen)
-uv run agent/eval_agent.py tune          # the 40 intent questions end to end + the 81 scored (gpt-oss + Qwen)
+uv run agent/eval_agent.py tune          # the 40 intent messages end to end + the 81 scored (gpt-oss + Qwen)
+uv run agent/eval_agent.py tune_vague    # only the 12 vague messages (the only ones that reach merge)
+uv run agent/clarify_gate_check.py       # the gate signals on 81 + 40 (local search only, no GPU)
 ```
 
 ## Outputs
@@ -212,13 +299,17 @@ uv run agent/eval_agent.py tune          # the 40 intent questions end to end + 
 **Code** (committed):
 - `agent/graph.py` (+ `graph.mmd`);
 - `agent/tools.py`, `agent/prompts.py`, `agent/tracelog.py`;
-- `agent/subquery_test.py`, `agent/eval_agent.py`;
+- `agent/subquery_test.py`, `agent/eval_agent.py`, `agent/clarify_gate_check.py`;
 - `langgraph` 1.2.24 added with `uv add`.
 
-**Results** (committed): `results/phase13_agent_tune.json` holds settings, metrics, per-question scores and intents,
-and cost. It contains ids only, no text.
+**Results** (committed): `results/phase13_agent_tune.json` holds ids and numbers only, no text. Keys:
+- `step1_subqueries_*`;
+- `router_ab_v2`, `router_ab` (v3);
+- `agent_smoke`, `agent_tune`;
+- `agent_tune_vague_mergefix`, `agent_tune_vague_gate`;
+- `clarify_gate_check`.
 
 **Git-ignored:**
 - `data/golden/golden_mbbs_intent_tune_v1.jsonl`;
-- `data/agent/traces/step1_smoke.*`, `step1_tune.*` and `router_ab.jsonl` (questions, queries, router reasons,
-  chunk ids).
+- `data/agent/traces/`: step1, router_ab(_v2), smoke, tune, tune_vague_mergefix and tune_vague_gate traces
+  (questions, router reasons, clarifying questions, merged questions, answers, chunk ids).

@@ -7,9 +7,9 @@
                      └─ vague        -> peek -> clarify -> ask_user (interrupt) -> merge -> router (once)
     after one clarification (asked_once): vague or out_of_scope again -> refuse -> END
 
-    router    gpt-oss-20b, one JSON call {intent, reason}; it reads the four books' chapter titles. Refuses
-              (out_of_scope) only when the message is completely outside the books; anything unsure -> vague
-              (ask back). The agent asks back at most once: if the clarified question is still vague or out of
+    router    gpt-oss-20b, one JSON call {intent, reason}; it judges INTENT only, never what the books cover
+              (v3). Refuses (out_of_scope) only a message with nothing medical in it; every medical question goes
+              to search, where "I don't know" (after CRAG) is the refusal; unsearchable -> vague (ask back). The agent asks back at most once: if the clarified question is still vague or out of
               scope, it is refused (his rule, 2026-12-05).
     retrieve  search_textbooks tool = retrieval/retrieve.py (hybrid + graph, RRF, gpt-oss reranker, top 5).
     answer    answer/answer.py answer_one (2-6 sentences, [n] citations, or the exact no-answer line).
@@ -27,6 +27,7 @@ Qwen3-32B is never used here (it is the fixed judge).
 
 import json
 import operator
+import re
 import sys
 import time
 from pathlib import Path
@@ -101,15 +102,32 @@ def route_message(message: str, fewshot: bool) -> tuple[str, str, bool, dict]:
 
 # ---------- nodes ----------
 
+QWORDS = {"what", "why", "how", "which", "when", "where", "who", "whom", "whose", "is", "are", "does", "do", "can",
+          "should", "list", "name", "define", "describe", "explain", "enumerate", "classify", "compare", "differentiate",
+          "mention", "give", "write", "discuss"}
+
+
+def short_no_question(msg: str) -> bool:
+    """The clarify gate (his request 2026-12-13; agent/clarify_gate_check.py: 0/81 real questions, 10/12 vague):
+    4 words or fewer, no question word and no "?" = a topic alone, so it is asked back, whatever the router said."""
+    words = re.findall(r"[A-Za-z0-9'-]+", msg.lower())
+    return len(words) <= 4 and "?" not in msg and not (set(words) & QWORDS)
+
+
 def router(state: AgentState) -> dict:
     q, asked = state["question"], bool(state.get("asked_once"))
     intent, reason, ok, meta = route_message(q, ROUTER_FEWSHOT)
+    override = None
+    if not asked and intent == "in_scope" and short_no_question(q):
+        override = f"router said in_scope ({reason}); short with no question -> vague (code gate)"
+        intent, reason = "vague", "short message with no question: ask back (code gate)"
     if asked and intent in ("vague", "out_of_scope"):
         decision = f"still {intent} after one clarification -> refuse"
     else:
-        decision = {"chat": "greet", "out_of_scope": "refuse (completely outside the books)",
+        decision = {"chat": "greet", "out_of_scope": "refuse (not medical)",
                     "vague": "ask back", "in_scope": "search"}[intent]
-    s = step(state, "router", "intent", question=q, intent=intent, reason=reason, decision=decision, json_ok=ok,
+    s = step(state, "router", "intent", question=q, intent=intent, reason=reason, decision=decision, override=override,
+             json_ok=ok,
              fewshot=ROUTER_FEWSHOT, asked_once=asked, **meta)
     return {"intent": intent, "intent_reason": reason, "route": ["router"], "steps": s}
 
@@ -216,9 +234,7 @@ def ask_user(state: AgentState) -> dict:
 
 def merge(state: AgentState) -> dict:
     qs, ans = state["clarify"]["questions"], state["user_reply"].get("answers", [])
-    d, meta = _json_call([{"role": "system", "content": PR.MERGE_SYSTEM},
-                          {"role": "user", "content": PR.merge_user(state["message"], qs, ans)}],
-                         "merged", PR.MERGE_SCHEMA, max_tokens=500)
+    d, meta = _json_call(PR.merge_messages(state["message"], qs, ans), "merged", PR.MERGE_SCHEMA, max_tokens=500)
     merged = (d or {}).get("question", "").strip()
     if not merged:  # unreadable reply: plain join, still searchable
         picks = [o for a in ans for o in a.get("selected", []) if o != PR.OTHER] + [a["other"] for a in ans if a.get("other")]

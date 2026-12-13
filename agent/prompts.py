@@ -1,15 +1,14 @@
 """Phase 13: prompts, few-shot examples and fixed replies for the LangGraph agent.
 
-Written once (2026-12-05), BEFORE the intent golden set. Router v2 (same day, his request): the router reads the
-books' chapter titles, refuses only messages completely outside the books, and sends anything unsure to a
-clarifying question; one gout shot added for that rule. The few-shot topics were chosen to share no topic
+Written once (2026-12-05), BEFORE the intent golden set. Router v2 (same day) read the books' chapter titles and
+judged coverage from them: it turned away 16 of 81 real questions (v1: 11). Router v3 (2026-12-13, his OK): the
+router judges INTENT only, never coverage. Out of scope = nothing medical at all; every medical question goes to
+search, and the books step's "I don't know" (after the CRAG round) is the refusal for medical topics the books lack. The few-shot topics were chosen to share no topic
 with any TUNE question or with the intent golden set (data/golden/golden_mbbs_intent_tune_v1.jsonl). The example
 "notes" in the clarifier shots are written here by hand: they are not book text.
 """
 
 import json
-from functools import cache
-from pathlib import Path
 
 BOOKS = {"park_psm": "Park's Preventive and Social Medicine (public health, epidemiology, communicable and "
                      "non-communicable diseases, nutrition, vaccines, health programmes, statistics)",
@@ -30,63 +29,45 @@ OTHER = "Other"
 # ---------- router ----------
 
 INTENTS = ["in_scope", "vague", "out_of_scope", "chat"]
-CHUNKS = Path(__file__).resolve().parent.parent / "data" / "chunks" / "chunks_v1.jsonl"
-BOOK_TITLES = {"park_psm": "Park's Preventive and Social Medicine", "khurana_ophthal": "Khurana Ophthalmology",
-               "dhingra_ent": "Dhingra ENT", "bardale_fmt": "Bardale Forensic Medicine and Toxicology"}
+ROUTER_RULES = f"""You are the front desk of a study assistant for MBBS students. It answers from four textbooks:
+{BOOK_LIST}
 
-
-@cache
-def table_of_contents() -> str:
-    """The four books' chapter titles (his request 2026-12-05: the router checks real chapters, not a one-line guess).
-    Read at run time from the git-ignored chunks file, so no book text is stored in code."""
-    chapters = {b: {} for b in BOOK_TITLES}
-    for line in CHUNKS.open():
-        c = json.loads(line)
-        if c["type"] not in ("index", "extra") and c.get("chapter_n") is not None:
-            chapters[c["book_id"]].setdefault(c["chapter_n"], c["chapter"])
-    return "\n".join(f"{BOOK_TITLES[b]}: " + "; ".join(t for _, t in sorted(ch.items())) for b, ch in chapters.items())
-
-
-ROUTER_RULES = """You are the front desk of a study assistant that answers ONLY from four MBBS textbooks. Their
-chapters:
-{toc}
-
-Read the student's message and choose exactly one intent:
-- in_scope: a clear medical question whose topic fits one or more of the chapters above. Broad but clear questions
-  are in_scope (for example "causes of X"). It is in_scope even if the exact fact may be missing from the books (a
-  later step checks the books and can say "I don't know").
-- vague: the message cannot be searched as it is, or you are unsure the books cover it. That is: no topic ("what is
-  the dose?"); a topic alone with no question asked (one to three words) - ALWAYS vague, even if a chapter covers the
-  topic; a word that means different things across the books; a pointer like "it" or "that" with nothing earlier;
-  or a medical message where you are not sure any chapter covers it. The assistant will ask the student a clarifying
-  question.
-- out_of_scope: ONLY when the message is completely outside the books: not medical at all (sport, coding, travel,
-  cooking, money, politics ...), or a medical topic that clearly matches none of the chapters. If in any doubt, do
-  not choose out_of_scope: choose vague.
+Your only job is to see WHAT KIND of message this is. Do NOT judge whether the books contain the answer: a later
+step searches the books and says "I don't know" if they do not. Choose exactly one intent:
+- in_scope: a clear question on anything medical or health-related, in the widest sense: diseases, the body,
+  drugs, poisons, public health, environment and sanitation, occupational health, health programmes and
+  organisations, statistics, forensic science, crime scenes, identification, law and ethics as they touch medicine.
+  It is in_scope even if you think the books may not have it.
+- vague: the message cannot be searched as it is: no topic ("what is the dose?"); a topic alone with no question
+  asked (one to three words) - ALWAYS vague; a word that means different things across the books; a pointer like
+  "it" or "that" with nothing earlier. The assistant will ask the student a clarifying question.
+- out_of_scope: ONLY when the message has nothing to do with medicine or health at all: sport, films, coding,
+  travel, cooking recipes, shopping, money, general politics, other school subjects. If it could be studied in any
+  MBBS subject, it is NOT out_of_scope.
 - chat: greetings, thanks, goodbyes, small talk, or questions about the assistant itself ("what can you do?").
 
-Check the chapter list before deciding. Return the intent and a one-sentence reason."""
+Return the intent and a one-sentence reason."""
 
 
 def router_system() -> str:
-    return ROUTER_RULES.format(toc=table_of_contents())
+    return ROUTER_RULES
 
 
 ROUTER_SHOTS = [  # (message, intent, reason): topics disjoint from every TUNE and intent-golden question
     ("hello there, good morning", "chat", "A greeting, no question."),
     ("thank you, that helped a lot", "chat", "Thanks, no question."),
-    ("who won the football world cup in 2022?", "out_of_scope", "Sport, not medical."),
-    ("What are the steps of a laparoscopic appendicectomy?", "out_of_scope",
-     "A general-surgery operation; it clearly matches none of the chapters."),
-    ("What is the incubation period of chickenpox?", "in_scope",
-     "A clear question; Park's has Epidemiology of Communicable Diseases."),
+    ("who won the football world cup in 2022?", "out_of_scope", "Sport, nothing medical."),
+    ("which laptop should I buy for college?", "out_of_scope", "Shopping, nothing medical."),
+    ("What are the steps of a laparoscopic appendicectomy?", "in_scope",
+     "A clear medical question; the search step checks the books."),
+    ("What is the incubation period of chickenpox?", "in_scope", "A clear medical question."),
     ("What is the current price of rabies vaccine in India?", "in_scope",
-     "A clear question on a covered topic; the books step decides if the price is there."),
-    ("causes of epistaxis", "in_scope", "Broad but clear; Dhingra has a chapter on Epistaxis."),
+     "A clear health question; the search step decides if the price is in the books."),
+    ("causes of epistaxis", "in_scope", "Broad but clear: it asks for causes."),
+    ("what diet is best for gout?", "in_scope", "A clear medical question; the search step checks the books."),
     ("squint", "vague", "A topic alone with no question: types, causes, tests or treatment?"),
     ("what is the dose?", "vague", "No topic: the dose of what?"),
     ("and what about its treatment?", "vague", "'its' points to nothing earlier."),
-    ("what diet is best for gout?", "vague", "Medical, but I am not sure any chapter covers it: ask first."),
 ]
 
 
@@ -158,9 +139,20 @@ def clarify_messages(message: str, notes: list[str]) -> list[dict]:
 # ---------- merge (after the student answers) ----------
 
 MERGE_SYSTEM = """A student's first message was too vague, so the assistant asked clarifying questions. Write ONE
-clear, self-contained question that combines the first message with the student's answers. Keep exactly the topics
-and aspects the student chose (if they chose several, ask about all of them in the one question). Do not add facts,
-topics or aspects they did not choose."""
+clear, self-contained question that combines the first message with the student's answers. Write it AS THE STUDENT
+asking the textbook (it goes straight to a textbook search), never as the assistant asking the student: no "would
+you like", "are you interested in", "could you tell me which". Keep exactly the topics and aspects the student chose
+(if they chose several, ask about all of them in the one question). Do not add facts, topics or aspects they did
+not choose."""
+
+MERGE_SHOTS = [  # Phase 13 fix (2026-12-13): merge wrote questions back to the student; topic disjoint from TUNE
+    {"message": "discharge",
+     "questions": [{"question": "Which discharge do you mean?",
+                    "options": ["Ear discharge", "Eye discharge", "Watery discharge from the nose (CSF)", OTHER]},
+                   {"question": "What do you want to know about it?", "options": ["Causes", "Types", "Treatment", OTHER]}],
+     "answers": [{"selected": ["Ear discharge"], "other": ""}, {"selected": ["Causes", "Types"], "other": ""}],
+     "output": {"question": "What are the causes and types of ear discharge?"}},
+]
 
 MERGE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["question"],
                 "properties": {"question": {"type": "string"}}}
@@ -174,3 +166,11 @@ def merge_user(message: str, questions: list[dict], answers: list[dict]) -> str:
             picked.append(a["other"])
         lines.append(f"- {q['question']} -> {', '.join(picked) if picked else '(no answer)'}")
     return "\n".join(lines)
+
+
+def merge_messages(message: str, questions: list[dict], answers: list[dict]) -> list[dict]:
+    msgs = [{"role": "system", "content": MERGE_SYSTEM}]
+    for m in MERGE_SHOTS:
+        msgs += [{"role": "user", "content": merge_user(m["message"], m["questions"], m["answers"])},
+                 {"role": "assistant", "content": json.dumps(m["output"])}]
+    return msgs + [{"role": "user", "content": merge_user(message, questions, answers)}]

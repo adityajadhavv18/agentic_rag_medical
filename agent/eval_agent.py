@@ -3,6 +3,7 @@
     uv run agent/eval_agent.py router_ab   # router alone, with vs without few-shots, on 81 + 40 questions
     uv run agent/eval_agent.py smoke       # 5 messages end to end (one per path), leaves both GPUs warm
     uv run agent/eval_agent.py tune        # the 40 intent questions end to end + the 81 scored, stops the GPUs
+    uv run agent/eval_agent.py tune_vague  # only the 12 vague ones (the only ones that reach merge), after the merge fix
 
 Questions
   - the 81 earlier TUNE questions (golden_mbbs_tune_v1 60 + golden_mbbs_crag_tune_v1 21): every one is a real
@@ -13,7 +14,9 @@ Questions
     key terms checked absent from all chunks), 8 chat, 8 in scope but casually worded.
 
 router_ab (rule fixed before the run): the router with few-shots wins if it has FEWER false blocks on the 81; if
-equal, HIGHER intent accuracy on the 40; if still equal, no few-shots (simpler). The 81's router intents of the
+equal, HIGHER intent accuracy on the 40; if still equal, no few-shots (simpler). His decision (2026-12-13): an
+out-of-scope message the router calls vague is ACCEPTED (it gets clarifying questions, then is refused), so the
+accuracy used by the rule counts out_of_scope->vague as correct; the strict accuracy is reported too. The 81's router intents of the
 winner are then reused by `tune` (no re-run): the pipeline after the router is unchanged, so a question the router
 sends to search keeps its saved Phase 12b score (results/phase12b_idk_trigger.json, correct_crag); a blocked
 answerable question scores 0.
@@ -21,7 +24,9 @@ answerable question scores 0.
 tune: the 40 run through the whole graph, concurrently. For a vague message the graph pauses with its clarifying
 questions; Qwen3-32B plays the student (EVAL SIDE ONLY, never inside the agent): it knows the real question and picks
 the matching options (or a short "Other"). The final answer is judged against the real question's reference with the
-Phase 11 GRADE prompt (Qwen3-32B, the fixed judge). Chat and out-of-scope replies are checked by code (fixed texts).
+Phase 11 GRADE prompt (Qwen3-32B, the fixed judge). Chat and out-of-scope replies are checked by code (fixed texts):
+an out-of-scope message is correct if it ends in a refusal, directly or after clarifying questions (his decision);
+a medical question outside the books (om-*) is also correct if search ends in "I don't know" (router v3).
 
 Every agent step is logged: data/agent/traces/<mode>.jsonl (+ <mode>.md readable), git-ignored.
 Results: results/phase13_agent_tune.json (ids, intents, scores, cost; no text; committable).
@@ -57,7 +62,7 @@ RESULT = ROOT / "results" / "phase13_agent_tune.json"
 TRACES = ROOT / "data" / "agent" / "traces"
 WORKERS = 32
 HARD_STOP = 2.00
-ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60}
+ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60, "tune_vague": 0.25}
 SMOKE_IDS = ["ch-01", "oo-01", "va-01", "ic-01"]
 SMOKE_OLD = ["na-08"]
 
@@ -100,6 +105,15 @@ def intent_items() -> list[dict]:
 
 def old_items():
     return [it for s in OLD_SETS for it in load_golden(str(GOLDEN / s))]
+
+
+def accepted(expected: str, got: str, qid: str = "") -> bool:
+    """His decision: out of scope sent to clarification (then refused) is fine. Router v3: a medical question the
+    books lack (om-*) is meant to go to search (the books step says "I don't know"); refusing it or asking back
+    also ends in a refusal, so any of those three is accepted."""
+    if qid.startswith("om-"):
+        return got in ("in_scope", "out_of_scope", "vague")
+    return got == expected or (expected == "out_of_scope" and got == "vague")
 
 
 def budget(mode: str) -> tuple[float, dict]:
@@ -151,11 +165,13 @@ def router_ab():
     def stats(fs):
         r = res[fs]
         blocks = [it.id for it in olds if r[it.id] != "in_scope"]
-        acc = mean([float(r[d["id"]] == d["intent"]) for d in news])
-        by = {c: mean([float(r[d["id"]] == c) for d in news if d["intent"] == c]) for c in PR.INTENTS}
+        acc = mean([float(accepted(d["intent"], r[d["id"]], d["id"])) for d in news])
+        strict = mean([float(r[d["id"]] == d["intent"]) for d in news])
+        by = {c: mean([float(accepted(c, r[d["id"]], d["id"])) for d in news if d["intent"] == c]) for c in PR.INTENTS}
         conf = Counter((d["intent"], r[d["id"]]) for d in news)
         return {"false_blocks_81": len(blocks), "false_block_ids": blocks,
                 "false_block_intents": dict(Counter(r[i] for i in blocks)), "intent_acc_40": acc,
+                "intent_acc_40_strict": strict,
                 "acc_by_intent_40": by, "confusion_40": {f"{a}->{b}": n for (a, b), n in sorted(conf.items())},
                 "json_ok": sum(o[2] for (m, f), o in zip(jobs, outs) if f == fs)}
     s = {"zero_shot": stats(False), "few_shot": stats(True)}
@@ -168,15 +184,17 @@ def router_ab():
         winner = "zero_shot"
     for k, v in s.items():
         print(f"{k:10} false blocks on 81: {v['false_blocks_81']} {v['false_block_ids']}  "
-              f"intent acc on 40: {v['intent_acc_40']}  by intent {v['acc_by_intent_40']}")
+              f"intent acc on 40: {v['intent_acc_40']} (strict {v['intent_acc_40_strict']})  "
+              f"by intent {v['acc_by_intent_40']}")
         print(f"           confusion: {v['confusion_40']}")
     print(f"winner (rule fixed before the run): {winner}; wall {wall:.0f}s; GPU ${cost['gptoss']:.3f}, "
           f"phase ${cost['phase_total']:.3f}")
     save("router_ab", {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run_id": tr.run_id,
-                       "rule": "fewer false blocks on 81 > higher intent accuracy on 40 > zero-shot",
+                       "rule": "fewer false blocks on 81 > higher intent accuracy on 40 (out_of_scope->vague "
+                               "accepted) > zero-shot",
                        "winner": winner, "results": s, "calls": len(jobs), "wall_s": round(wall),
                        "intents": {"zero_shot": res[False], "few_shot": res[True]},
-                       "router_prompt": PR.ROUTER_RULES, "toc": "chapter titles from data/chunks (runtime)", "shots": len(PR.ROUTER_SHOTS),
+                       "router_prompt": PR.ROUTER_RULES, "router_version": "v3 intent only", "shots": len(PR.ROUTER_SHOTS),
                        "model": MODELS["gptoss"]["repo"], "revision": MODELS["gptoss"]["revision"],
                        "gpu_usd": cost["gptoss"], "phase_gpu_usd": cost["phase_total"]})
 
@@ -257,6 +275,8 @@ def run_graph(mode: str):
     if mode == "smoke":
         news = [d for d in news if d["id"] in SMOKE_IDS] + [{"id": i, "intent": "in_scope", "question": old_by[i].question}
                                                              for i in SMOKE_OLD]
+    elif mode == "tune_vague":
+        news = [d for d in news if d["intent"] == "vague"]
     ab = load_result().get("router_ab")
     if not ab:
         sys.exit("run router_ab first (it picks few-shot vs zero-shot)")
@@ -290,7 +310,7 @@ def run_graph(mode: str):
     w_judge = time.perf_counter() - t
     for (d, r), c in zip(vague, vcorr):
         tr.log(d["id"], "eval", "judge", eval_side=True, hidden_id=d["hidden_id"], correctness=c)
-    if mode == "tune":
+    if mode in ("tune", "tune_vague"):
         A.stop("gptoss", t0 - 60)
         A.stop("qwen", t0 - 60)
         time.sleep(5)
@@ -308,16 +328,21 @@ def run_graph(mode: str):
                "n_questions": [len(q) for q in r["asks"]], "n_options": [[len(x["options"]) - 1 for x in q] for q in r["asks"]],
                "crag_fired": bool(st.get("crag_fired")), "idk": bool(st.get("answer")) and T.is_idk(st["answer"]),
                "fixed_reply_ok": (st.get("reply") == PR.GREETING) if d["intent"] == "chat" else
-                                 (st.get("reply") == PR.REFUSAL) if d["intent"] == "out_of_scope" else None,
+                                 ((st.get("reply") in (PR.REFUSAL, PR.UNCLEAR) and not st.get("answer"))
+                                  or (d["id"].startswith("om-") and bool(st.get("answer")) and T.is_idk(st["answer"])))
+                                 if d["intent"] == "out_of_scope" else None,
                "correctness": vc.get(d["id"]), "wall_s": r["wall_s"]}
         rows.append(row)
     readable(TRACES / f"{mode}.md", tr, [d["id"] for d in news], {d["id"]: d["question"] for d in news})
 
-    acc = mean([float(r["first_intent"] == r["expected"]) for r in rows])
-    by = {c: mean([float(r["first_intent"] == c) for r in rows if r["expected"] == c]) for c in PR.INTENTS}
+    acc = mean([float(accepted(r["expected"], r["first_intent"], r["id"])) for r in rows])
+    strict = mean([float(r["first_intent"] == r["expected"]) for r in rows])
+    by = {c: mean([float(accepted(c, r["first_intent"], r["id"])) for r in rows if r["expected"] == c]) for c in PR.INTENTS}
     conf = Counter((r["expected"], r["first_intent"]) for r in rows)
     vrows = [r for r in rows if r["expected"] == "vague"]
-    summ = {"n": len(rows), "intent_acc": acc, "acc_by_intent": by,
+    summ = {"n": len(rows), "intent_acc": acc, "intent_acc_strict": strict, "acc_by_intent": by,
+            "out_of_scope_refused_after_clarify": sum(r["expected"] == "out_of_scope" and r["asked"] > 0
+                                                      and bool(r["fixed_reply_ok"]) for r in rows),
             "confusion": {f"{a}->{b}": n for (a, b), n in sorted(conf.items())},
             "vague": {"n": len(vrows), "asked_back": sum(r["asked"] > 0 for r in vrows),
                       "clarify_rules_ok": sum(bool(r["clarify_rules_ok"]) for r in vrows if r["asked"]),
@@ -349,11 +374,12 @@ def run_graph(mode: str):
            "tune_60_agent": mean([r["correct_agent"] for r in old_rows if r["id"] in
                                   {it.id for it in load_golden(str(GOLDEN / OLD_SETS[0]))}])}
 
-    print(f"\nintent accuracy (40): {acc}  by intent {by}\nconfusion: {summ['confusion']}")
+    print(f"\nintent accuracy (40): {acc} (strict {strict})  by intent {by}\nconfusion: {summ['confusion']}")
     print(f"vague: asked {summ['vague']['asked_back']}/{len(vrows)}, rules ok {summ['vague']['clarify_rules_ok']}, "
           f"then in_scope {summ['vague']['after_clarify_in_scope']}, correctness {summ['vague']['correctness']}, "
           f"idk {summ['vague']['idk']}")
-    print(f"fixed replies ok: {summ['fixed_replies_ok']}; casual in-scope answered "
+    print(f"fixed replies ok: {summ['fixed_replies_ok']} (out of scope refused after clarifying: "
+          f"{summ['out_of_scope_refused_after_clarify']}); casual in-scope answered "
           f"{summ['in_scope_casual']['answered']}/{summ['in_scope_casual']['n']}")
     print(f"81 earlier: false blocks {old['false_blocks']}; agent correctness {old['correct_agent']} "
           f"(pipeline alone {old['correct_pipeline_12b']})")
