@@ -5,6 +5,7 @@ config:
 ---
 graph TD;
 	__start__([<p>__start__</p>]):::first
+	rewrite(rewrite)
 	router(router)
 	greet(greet)
 	refuse(refuse)
@@ -15,22 +16,25 @@ graph TD;
 	clarify(clarify)
 	ask_user(ask_user)
 	merge(merge)
+	remember(remember)
 	__end__([<p>__end__</p>]):::last
-	__start__ --> router;
-	answer -.-> __end__;
+	__start__ --> rewrite;
 	answer -.-> crag;
+	answer -.-> remember;
 	ask_user --> merge;
 	clarify --> ask_user;
+	crag --> remember;
+	greet --> remember;
 	merge --> router;
 	peek --> clarify;
+	refuse --> remember;
 	retrieve --> answer;
+	rewrite --> router;
 	router -.-> greet;
 	router -.-> peek;
 	router -.-> refuse;
 	router -.-> retrieve;
-	crag --> __end__;
-	greet --> __end__;
-	refuse --> __end__;
+	remember --> __end__;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc

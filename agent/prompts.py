@@ -174,3 +174,42 @@ def merge_messages(message: str, questions: list[dict], answers: list[dict]) -> 
         msgs += [{"role": "user", "content": merge_user(m["message"], m["questions"], m["answers"])},
                  {"role": "assistant", "content": json.dumps(m["output"])}]
     return msgs + [{"role": "user", "content": merge_user(message, questions, answers)}]
+
+
+# ---------- rewrite (conversation memory, his OK 2026-12-13) ----------
+
+HISTORY_TURNS = 3      # earlier turns the rewrite step sees
+REPLY_CHARS = 600      # each earlier reply is cut to this length
+
+REWRITE_SYSTEM = """You help a study assistant for MBBS students follow a conversation. You get the conversation so
+far; the LAST user message is the student's new message. Do not answer anything. Decide two things:
+
+- depends_on_history: true ONLY if the new message cannot be understood on its own because it points back to the
+  conversation: a pronoun or pointer (it, its, this, that, they, them, these, those, the same, the first one), or a
+  missing subject ("and the treatment?", "what about in children?", "dose?"). false if the new message makes sense
+  alone: a new topic (even a related one), a complete question, a greeting, thanks or small talk.
+- question: if true, rewrite the new message as ONE complete question that names the topic from the conversation,
+  asking exactly what the student asks: add no aspects they did not ask. If false, copy the new message exactly.
+
+Examples:
+- Earlier: "What is the incubation period of chickenpox?" New: "and how is it spread?" ->
+  {"depends_on_history": true, "question": "How is chickenpox spread?"}
+- Earlier: "What are the causes of epistaxis?" New: "what about in children?" ->
+  {"depends_on_history": true, "question": "What are the causes of epistaxis in children?"}
+- Earlier: "What are the causes of epistaxis?" New: "What is the treatment of otitis externa?" ->
+  {"depends_on_history": false, "question": "What is the treatment of otitis externa?"}
+- Earlier: "What is the incubation period of chickenpox?" New: "thanks, that helped" ->
+  {"depends_on_history": false, "question": "thanks, that helped"}"""
+
+REWRITE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["depends_on_history", "question"],
+                  "properties": {"depends_on_history": {"type": "boolean"}, "question": {"type": "string"}}}
+
+
+def rewrite_messages(history: list[dict], message: str) -> list[dict]:
+    """The conversation as real turns (user -> assistant -> ... -> new user message). Each earlier user turn is the
+    question the agent actually worked on (after any rewrite or clarification), so its topic is named."""
+    msgs = [{"role": "system", "content": REWRITE_SYSTEM}]
+    for t in history[-HISTORY_TURNS:]:
+        msgs += [{"role": "user", "content": t["question"]},
+                 {"role": "assistant", "content": t["reply"][:REPLY_CHARS]}]
+    return msgs + [{"role": "user", "content": message}]

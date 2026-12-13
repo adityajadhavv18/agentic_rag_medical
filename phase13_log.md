@@ -1,4 +1,4 @@
-# Phase 13: LangGraph agent (TUNE eval done)
+# Phase 13: LangGraph agent (TUNE eval + memory done)
 
 **Goal:** turn the Phase 10–12 pipeline into a LangGraph agent. In his words: "a langgraph agentic architecture
 where this retrieval would be a tool, considering the user intent and then routing accordingly for valid and invalid
@@ -9,7 +9,8 @@ questions and also for better user clarification for vague queries".
 - Router v3 (intent only), the merge fix and the short-message gate are in.
 - Spend: $1.20 of the $2 hard stop.
 - The test split was not run.
-- Not done yet: the terminal chat (`agent/chat.py`) and conversation memory.
+- Conversation memory is built and tested (section 7). Spend now $1.41 of $2.
+- The terminal chat was skipped (his call): he will test the agent in the UI.
 
 **His choices:**
 - fixed graph edges; the LLM makes only small strict-JSON choices;
@@ -27,7 +28,8 @@ questions and also for better user clarification for vague queries".
 - **merge fix** (2026-12-13): the merged question is written as the student asking (section 5);
 - **short-message gate** (2026-12-13): a short message with no question is always asked back (section 6);
 - Qwen3-32B plays the student in the eval (answers the clarifying questions) and stays the fixed judge;
-- conversation memory (follow-up questions) later;
+- **conversation memory** (2026-12-13): a separate rewrite step that uses the chat history, with a yes/no on
+  whether the message depends on it (section 7);
 - a **$2 hard stop** for the phase.
 
 **Models:**
@@ -247,6 +249,53 @@ narrow real question. Examples:
 - "why is biopsy avoided in angiofibroma?" becomes only "diagnostic methods for angiofibroma";
 - for "disadvantages of conventional hearing aids", no offered option matched.
 
+## 7. Conversation memory
+
+**His choice:** a separate step that rewrites the question using the chat history. The router was left untouched,
+so its measured numbers stand.
+
+**Why a rewrite is needed at all:** the LLM steps could read a conversation, but search can't. It only matches
+words, so "why is biopsy avoided in it?" would find biopsy chunks for any disease.
+
+**How it works:**
+- **rewrite** (first node):
+  - First message of a conversation: skipped, with no LLM call.
+  - Later messages: gpt-oss reads the last 3 turns as real user → assistant → user turns and returns
+    {depends_on_history, question}.
+  - A follow-up becomes one standalone question naming the topic. If it says "no", the code keeps exactly what the
+    user typed.
+- **remember** (last node): saves {user message, question worked on, reply cut to 600 chars} and keeps the last 3.
+- **One conversation = one thread id.** Each new message resets the per-turn fields but keeps the history.
+- The router, gate, clarify, search, answer and CRAG all work on the rewritten question. The answer model sees only
+  that question plus the chunks, never the chat.
+- Four short examples in the prompt, on topics no TUNE question uses.
+
+**Test** (`golden_mbbs_memory_tune_v1`, 10 two-turn conversations, git-ignored, written before the run):
+- 7 follow-ups ("it", "its", "and where…");
+- 3 topic switches, where turn 2 is a TUNE question word for word. One is deliberately close: "What is glaucoma?" →
+  the anterior chamber depth question.
+
+Turn 2 points to a TUNE question, so it is judged against its checked reference.
+
+| | Result |
+|---|---|
+| Follow-ups recognised (depends = yes) | 7/7 |
+| Follow-ups answered correctly | 1.0 |
+| Topic switches with the question left unchanged | 3/3 |
+| Topic switches answered correctly | 0.83 |
+
+**Example rewrites:**
+- "what are the indications for it?" → "What are the indications for a permanent tarsorrhaphy?"
+- "and where may soot particles be seen?" → "Where may soot particles be seen in a burn death?"
+
+**On the close switch** (glaucoma → anterior chamber), the step said "depends = yes" but returned the question
+word for word, so the search was not changed. Its 0.5 score is the same partial miss this question (fig-kh-01) had
+in Phase 11.
+
+**Not re-run:** the 81 single questions. A first message has no history, so the rewrite step makes no call.
+
+**Storage:** in memory for now (lost on restart); switch to a saved store (e.g. SQLite) with the UI/API.
+
 ## Cost
 
 | Item | USD |
@@ -262,7 +311,8 @@ narrow real question. Examples:
 | Vague re-run after the merge fix (both GPUs cold) | 0.220 |
 | Vague re-run with the short gate (both GPUs cold) | 0.222 |
 | Short-gate check (local only) | 0 |
-| **Phase 13 total** | **1.198** (hard stop $2) |
+| Memory test (10 conversations, both GPUs cold) | 0.206 |
+| **Phase 13 total** | **1.405** (hard stop $2) |
 
 These figures come from the Modal lifecycle logs (`answer.gpu_spent` from the phase start). Every container was
 stopped by code at the end of its step. Most of each re-run's cost is cold start, about 2 minutes per GPU.
@@ -292,6 +342,7 @@ uv run agent/eval_agent.py smoke         # one message per path through the whol
 uv run agent/eval_agent.py tune          # the 40 intent messages end to end + the 81 scored (gpt-oss + Qwen)
 uv run agent/eval_agent.py tune_vague    # only the 12 vague messages (the only ones that reach merge)
 uv run agent/clarify_gate_check.py       # the gate signals on 81 + 40 (local search only, no GPU)
+uv run agent/eval_agent.py memory        # 10 two-turn conversations (7 follow-ups, 3 topic switches)
 ```
 
 ## Outputs
@@ -307,9 +358,10 @@ uv run agent/clarify_gate_check.py       # the gate signals on 81 + 40 (local se
 - `router_ab_v2`, `router_ab` (v3);
 - `agent_smoke`, `agent_tune`;
 - `agent_tune_vague_mergefix`, `agent_tune_vague_gate`;
+- `agent_memory`;
 - `clarify_gate_check`.
 
 **Git-ignored:**
-- `data/golden/golden_mbbs_intent_tune_v1.jsonl`;
-- `data/agent/traces/`: step1, router_ab(_v2), smoke, tune, tune_vague_mergefix and tune_vague_gate traces
+- `data/golden/golden_mbbs_intent_tune_v1.jsonl`, `golden_mbbs_memory_tune_v1.jsonl`;
+- `data/agent/traces/`: step1, router_ab(_v2), smoke, tune, tune_vague_mergefix, tune_vague_gate and memory traces
   (questions, router reasons, clarifying questions, merged questions, answers, chunk ids).

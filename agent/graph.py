@@ -1,11 +1,21 @@
 """Phase 13: the LangGraph agent (his design, 2026-12-05). Fixed edges; the LLM only makes small strict-JSON choices.
 
-    START -> router ─┬─ chat         -> greet   -> END        (fixed text)
-                     ├─ out_of_scope -> refuse  -> END        (fixed text)
-                     ├─ in_scope     -> retrieve (tool) -> answer ─┬─ answered        -> END
-                     │                                             └─ "I don't know"  -> crag -> END
-                     └─ vague        -> peek -> clarify -> ask_user (interrupt) -> merge -> router (once)
-    after one clarification (asked_once): vague or out_of_scope again -> refuse -> END
+    START -> rewrite -> router ─┬─ chat         -> greet   ──────────────────────────────┐
+                                ├─ out_of_scope -> refuse  ──────────────────────────────┤
+                                ├─ in_scope     -> retrieve (tool) -> answer ─┬─ answered ┤
+                                │                                             └─ "I don't know" -> crag ┤
+                                └─ vague        -> peek -> clarify -> ask_user (interrupt) -> merge -> router (once)
+    after one clarification (asked_once): vague or out_of_scope again -> refuse
+    every turn ends:  ... -> remember -> END
+
+    rewrite   conversation memory (his OK, 2026-12-13). First message of a conversation: skipped (no LLM call).
+              Later messages: gpt-oss reads the last 3 turns as real user/assistant turns, one JSON call
+              {depends_on_history, question}: a follow-up becomes one standalone question naming the topic; a new
+              topic is copied unchanged (code also keeps the raw message whenever depends_on_history is false).
+              Everything after it (router, gate, clarify, search, answer, CRAG) works on that question; the answer
+              model sees only the question + chunks, never the chat.
+    remember  saves the turn {user message, question worked on, reply (cut to 600 chars)}; keeps the last 3.
+              One conversation = one thread_id (the checkpointer keeps `history` between turns).
 
     router    gpt-oss-20b, one JSON call {intent, reason}; it judges INTENT only, never what the books cover
               (v3). Refuses (out_of_scope) only a message with nothing medical in it; every medical question goes
@@ -26,7 +36,6 @@ Qwen3-32B is never used here (it is the fixed judge).
 """
 
 import json
-import operator
 import re
 import sys
 import time
@@ -51,10 +60,18 @@ def set_trace(trace):
     _TRACE = trace
 
 
+def per_turn(old: list | None, new: list | None) -> list:
+    """Reducer for route/steps: append within a turn; None (sent by new_turn) starts the next turn empty."""
+    return [] if new is None else (old or []) + new
+
+
 class AgentState(TypedDict, total=False):
     qid: str
-    message: str               # the user's first message
-    question: str              # what the pipeline works on: the message, or the merged question after clarifying
+    history: list[dict]        # earlier turns of this conversation (kept across turns): user, question, reply
+    message: str               # what the user typed this turn
+    standalone: str            # the message after the rewrite step (= message when it does not depend on history)
+    depends: bool              # the rewrite step's decision
+    question: str              # what the pipeline works on: standalone, or the merged question after clarifying
     asked_once: bool
     intent: str
     intent_reason: str
@@ -66,8 +83,8 @@ class AgentState(TypedDict, total=False):
     citations: list[dict]
     crag_fired: bool
     reply: str                 # what the user sees
-    route: Annotated[list[str], operator.add]
-    steps: Annotated[list[dict], operator.add]
+    route: Annotated[list[str], per_turn]
+    steps: Annotated[list[dict], per_turn]
 
 
 def step(state: dict, node: str, action: str, **details) -> list[dict]:
@@ -101,6 +118,25 @@ def route_message(message: str, fewshot: bool) -> tuple[str, str, bool, dict]:
 
 
 # ---------- nodes ----------
+
+def rewrite(state: AgentState) -> dict:
+    msg, hist = state["message"], state.get("history") or []
+    if not hist:
+        s = step(state, "rewrite", "skip", depends=False, decision="first message: no history, no LLM call")
+        return {"standalone": msg, "question": msg, "depends": False, "route": ["rewrite"], "steps": s}
+    d, meta = _json_call(PR.rewrite_messages(hist, msg), "rewrite", PR.REWRITE_SCHEMA, max_tokens=400)
+    depends = bool(d and d.get("depends_on_history"))
+    q = (d or {}).get("question", "").strip() if depends else ""
+    fallback = depends and not q
+    if not q:  # new topic, unreadable reply, or empty rewrite: keep exactly what the user typed
+        q, depends = msg, False
+    decision = ("follow-up: rewritten with history" if depends else
+                "unreadable or empty rewrite: raw message kept" if (d is None or fallback) else
+                "does not depend on history: raw message kept")
+    s = step(state, "rewrite", "standalone_question", message=msg, depends=depends, question=q,
+             history_turns=len(hist), json_ok=d is not None, decision=decision, **meta)
+    return {"standalone": q, "question": q, "depends": depends, "route": ["rewrite"], "steps": s}
+
 
 QWORDS = {"what", "why", "how", "which", "when", "where", "who", "whom", "whose", "is", "are", "does", "do", "can",
           "should", "list", "name", "define", "describe", "explain", "enumerate", "classify", "compare", "differentiate",
@@ -227,21 +263,30 @@ def clarify(state: AgentState) -> dict:
 def ask_user(state: AgentState) -> dict:
     # interrupt() pauses here; on resume LangGraph re-runs this node from the top and interrupt() returns the reply.
     # Nothing before interrupt() may have side effects (the clarify node already logged the questions).
-    reply = interrupt({"type": "clarify", "message": state["message"], **state["clarify"]})
+    reply = interrupt({"type": "clarify", "message": state.get("standalone") or state["message"], **state["clarify"]})
     s = step(state, "ask_user", "user_reply", answers=reply.get("answers", []))
     return {"user_reply": reply, "route": ["ask_user"], "steps": s}
 
 
 def merge(state: AgentState) -> dict:
     qs, ans = state["clarify"]["questions"], state["user_reply"].get("answers", [])
-    d, meta = _json_call(PR.merge_messages(state["message"], qs, ans), "merged", PR.MERGE_SCHEMA, max_tokens=500)
+    first = state.get("standalone") or state["message"]
+    d, meta = _json_call(PR.merge_messages(first, qs, ans), "merged", PR.MERGE_SCHEMA, max_tokens=500)
     merged = (d or {}).get("question", "").strip()
     if not merged:  # unreadable reply: plain join, still searchable
         picks = [o for a in ans for o in a.get("selected", []) if o != PR.OTHER] + [a["other"] for a in ans if a.get("other")]
-        merged = f"{state['message']} ({', '.join(picks)})"
+        merged = f"{first} ({', '.join(picks)})"
     s = step(state, "merge", "merged_question", question=merged, json_ok=d is not None,
              decision="back to router once (asked_once = True)", **meta)
     return {"question": merged, "asked_once": True, "route": ["merge"], "steps": s}
+
+
+def remember(state: AgentState) -> dict:
+    turn = {"user": state["message"], "question": state.get("question") or state["message"],
+            "reply": (state.get("reply") or "")[:PR.REPLY_CHARS]}
+    hist = ((state.get("history") or []) + [turn])[-PR.HISTORY_TURNS:]
+    s = step(state, "remember", "save_turn", history_turns=len(hist), decision="turn saved -> end")
+    return {"history": hist, "steps": s}
 
 
 # ---------- edges ----------
@@ -253,22 +298,24 @@ def after_router(state: AgentState) -> str:
 
 
 def after_answer(state: AgentState) -> str:
-    return "crag" if T.is_idk(state["answer"]) else END
+    return "crag" if T.is_idk(state["answer"]) else "remember"
 
 
 def build(checkpointer=None):
     g = StateGraph(AgentState)
-    for name, fn in [("router", router), ("greet", greet), ("refuse", refuse), ("retrieve", retrieve),
-                     ("answer", answer), ("crag", crag), ("peek", peek), ("clarify", clarify),
-                     ("ask_user", ask_user), ("merge", merge)]:
+    for name, fn in [("rewrite", rewrite), ("router", router), ("greet", greet), ("refuse", refuse),
+                     ("retrieve", retrieve), ("answer", answer), ("crag", crag), ("peek", peek),
+                     ("clarify", clarify), ("ask_user", ask_user), ("merge", merge), ("remember", remember)]:
         g.add_node(name, fn)
-    g.add_edge(START, "router")
+    g.add_edge(START, "rewrite")
+    g.add_edge("rewrite", "router")
     g.add_conditional_edges("router", after_router, ["greet", "refuse", "peek", "retrieve"])
-    g.add_edge("greet", END)
-    g.add_edge("refuse", END)
+    g.add_edge("greet", "remember")
+    g.add_edge("refuse", "remember")
     g.add_edge("retrieve", "answer")
-    g.add_conditional_edges("answer", after_answer, ["crag", END])
-    g.add_edge("crag", END)
+    g.add_conditional_edges("answer", after_answer, ["crag", "remember"])
+    g.add_edge("crag", "remember")
+    g.add_edge("remember", END)
     g.add_edge("peek", "clarify")
     g.add_edge("clarify", "ask_user")
     g.add_edge("ask_user", "merge")
@@ -276,8 +323,16 @@ def build(checkpointer=None):
     return g.compile(checkpointer=checkpointer or InMemorySaver())
 
 
-def start_state(qid: str, message: str) -> dict:
-    return {"qid": qid, "message": message, "question": message, "asked_once": False, "route": [], "steps": []}
+def new_turn(qid: str, message: str) -> dict:
+    """Input for one user message. Same thread_id = same conversation: `history` is not sent, so the checkpointer
+    keeps it; every per-turn field is reset, and route/steps start empty (None -> per_turn reducer)."""
+    return {"qid": qid, "message": message, "standalone": message, "depends": False, "question": message,
+            "asked_once": False, "intent": None, "intent_reason": None, "peek": None, "clarify": None,
+            "user_reply": None, "chunks": None, "answer": None, "citations": None, "crag_fired": False,
+            "reply": None, "route": None, "steps": None}
+
+
+start_state = new_turn  # one-message runs (eval tune/smoke) use a fresh thread each
 
 
 if __name__ == "__main__":  # write + print the graph as Mermaid (no LLM, no GPU)

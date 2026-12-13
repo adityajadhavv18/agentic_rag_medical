@@ -4,6 +4,7 @@
     uv run agent/eval_agent.py smoke       # 5 messages end to end (one per path), leaves both GPUs warm
     uv run agent/eval_agent.py tune        # the 40 intent questions end to end + the 81 scored, stops the GPUs
     uv run agent/eval_agent.py tune_vague  # only the 12 vague ones (the only ones that reach merge), after the merge fix
+    uv run agent/eval_agent.py memory      # 10 two-turn conversations (7 follow-ups, 3 topic switches)
 
 Questions
   - the 81 earlier TUNE questions (golden_mbbs_tune_v1 60 + golden_mbbs_crag_tune_v1 21): every one is a real
@@ -27,6 +28,13 @@ the matching options (or a short "Other"). The final answer is judged against th
 Phase 11 GRADE prompt (Qwen3-32B, the fixed judge). Chat and out-of-scope replies are checked by code (fixed texts):
 an out-of-scope message is correct if it ends in a refusal, directly or after clarifying questions (his decision);
 a medical question outside the books (om-*) is also correct if search ends in "I don't know" (router v3).
+
+memory (conversation memory, 2026-12-13): golden_mbbs_memory_tune_v1 (10, git-ignored, written once before any run).
+Each conversation is one thread: turn 1 sets a topic, turn 2 is either a follow-up that only makes sense with turn 1
+(7, "mf-") or a complete question on another topic (3, "ms-", the TUNE question word for word). Turn 2 points to a
+TUNE question (hidden_id), so its checked reference is reused: the turn-2 answer is judged like the vague set.
+Checked: follow-ups -> rewrite says depends_on_history; switches -> it says no and the question stays unchanged.
+The 81 single questions need no re-run: a first message has no history, so the rewrite step makes no call.
 
 Every agent step is logged: data/agent/traces/<mode>.jsonl (+ <mode>.md readable), git-ignored.
 Results: results/phase13_agent_tune.json (ids, intents, scores, cost; no text; committable).
@@ -62,7 +70,8 @@ RESULT = ROOT / "results" / "phase13_agent_tune.json"
 TRACES = ROOT / "data" / "agent" / "traces"
 WORKERS = 32
 HARD_STOP = 2.00
-ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60, "tune_vague": 0.25}
+ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60, "tune_vague": 0.25, "memory": 0.30}
+MEMORY_SET = GOLDEN / "golden_mbbs_memory_tune_v1.jsonl"
 SMOKE_IDS = ["ch-01", "oo-01", "va-01", "ic-01"]
 SMOKE_OLD = ["na-08"]
 
@@ -228,8 +237,8 @@ def sim_user(hidden: str, message: str, questions: list[dict]) -> tuple[dict, di
     return {"answers": answers}, {"json_ok": ok, "s": round(time.perf_counter() - t, 2)}
 
 
-def run_one(graph, tr: Trace, qid: str, message: str, hidden: str | None) -> dict:
-    cfg = {"configurable": {"thread_id": f"{tr.run_id}:{qid}"}}
+def run_one(graph, tr: Trace, qid: str, message: str, hidden: str | None, thread: str | None = None) -> dict:
+    cfg = {"configurable": {"thread_id": thread or f"{tr.run_id}:{qid}"}}
     t = time.perf_counter()
     out = graph.invoke(G.start_state(qid, message), cfg)
     asks = []
@@ -258,7 +267,7 @@ def readable(path: Path, tr: Trace, ids: list[str], msgs: dict):
             d = {k: v for k, v in e.items() if k not in ("seq", "ts", "run_id", "qid", "node", "action")}
             short = {k: v for k, v in d.items() if k in ("intent", "reason", "override", "decision", "questions",
                                                          "answers", "question", "reply", "idk", "answer", "searches",
-                                                         "top5", "rule_fixes")}
+                                                         "top5", "rule_fixes", "depends", "message")}
             if "top5" in short:
                 short["top5"] = [c["stamp"] for c in short["top5"]]
             lines.append(f"- **{e['node']}.{e['action']}** {json.dumps(short, ensure_ascii=False)}")
@@ -393,6 +402,81 @@ def run_graph(mode: str):
                            "gpu_usd": cost})
 
 
+# ---------- conversation memory ----------
+
+def run_memory():
+    t0, before = budget("memory")
+    tr = new_trace("memory")
+    G.set_trace(tr)
+    ab = load_result().get("router_ab")
+    G.ROUTER_FEWSHOT = ab["winner"] == "few_shot"
+    old_by = {it.id: it for it in old_items()}
+    convs = [json.loads(line) for line in MEMORY_SET.read_text().splitlines() if line.strip()]
+    print(f"1. router: {ab['winner']}; {len(convs)} two-turn conversations", flush=True)
+    graph = G.build()
+    P.warm("gptoss")
+    P.warm("qwen")
+    T.notes()
+
+    def converse(c):
+        thread = f"{tr.run_id}:{c['id']}"
+        hidden = old_by[c["hidden_id"]].question
+        t1 = run_one(graph, tr, f"{c['id']}/t1", c["turn1"], None, thread)
+        t2 = run_one(graph, tr, f"{c['id']}/t2", c["turn2"], hidden, thread)
+        return t1, t2
+    t = time.perf_counter()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        runs = list(ex.map(converse, convs))
+    w_graph = time.perf_counter() - t
+    print(f"2. conversations done in {w_graph:.0f}s", flush=True)
+
+    qcl, qmodel = P.client("qwen"), P.E["QWEN_MODEL"]
+
+    def judge(cr):
+        c, (_, t2) = cr
+        it, ans = old_by[c["hidden_id"]], t2["state"].get("answer")
+        if not ans or T.is_idk(ans):
+            return 0.0
+        return A.grade_one(qcl, qmodel, it.question, it.ground_truth, ans)
+    with ThreadPoolExecutor(WORKERS) as ex:
+        corr = list(ex.map(judge, zip(convs, runs)))
+    A.stop("gptoss", t0 - 60)
+    A.stop("qwen", t0 - 60)
+    time.sleep(5)
+    cost = cost_since(t0, before)
+
+    rows = []
+    for c, (t1, t2), k in zip(convs, runs, corr):
+        st = t2["state"]
+        rw = next((x for x in st.get("steps", []) if x["node"] == "rewrite"), {})
+        tr.log(f"{c['id']}/t2", "eval", "judge", eval_side=True, hidden_id=c["hidden_id"], correctness=k)
+        rows.append({"id": c["id"], "kind": c["kind"], "depends": bool(rw.get("depends")),
+                     "unchanged": st.get("standalone") == c["turn2"], "route_t1": t1["state"].get("route", []),
+                     "route_t2": st.get("route", []), "asked_t2": len(t2["asks"]),
+                     "history_turns": len(st.get("history") or []), "correctness": k,
+                     "wall_s": [t1["wall_s"], t2["wall_s"]]})
+    fu = [r for r in rows if r["kind"] == "follow_up"]
+    sw = [r for r in rows if r["kind"] == "switch"]
+    summ = {"follow_up": {"n": len(fu), "depends_true": sum(r["depends"] for r in fu),
+                          "correctness": mean([r["correctness"] for r in fu])},
+            "switch": {"n": len(sw), "depends_false": sum(not r["depends"] for r in sw),
+                       "unchanged": sum(r["unchanged"] for r in sw),
+                       "correctness": mean([r["correctness"] for r in sw])}}
+    ids = [f"{c['id']}/{t}" for c in convs for t in ("t1", "t2")]
+    msgs = {f"{c['id']}/{t}": c[f"turn{t[-1]}"] for c in convs for t in ("t1", "t2")}
+    readable(TRACES / "memory.md", tr, ids, msgs)
+    print(f"follow-ups: depends {summ['follow_up']['depends_true']}/{len(fu)}, correctness {summ['follow_up']['correctness']}")
+    print(f"switches: depends=false {summ['switch']['depends_false']}/{len(sw)}, unchanged {summ['switch']['unchanged']}, "
+          f"correctness {summ['switch']['correctness']}")
+    print(f"GPU this step: gpt-oss ${cost['gptoss']:.3f}, qwen ${cost['qwen']:.3f}; phase ${cost['phase_total']:.3f} of ${HARD_STOP}")
+    print(f"trace: {tr.path} ({len(tr.events())} events) + {TRACES / 'memory.md'}")
+    save("agent_memory", {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run_id": tr.run_id,
+                          "router": ab["winner"], "summary": summ, "rows": rows, "wall_s": round(w_graph),
+                          "history_turns": PR.HISTORY_TURNS, "reply_chars": PR.REPLY_CHARS,
+                          "rewrite_prompt": PR.REWRITE_SYSTEM, "sim_user": "Qwen3-32B (eval side only)",
+                          "judge": "Qwen3-32B, Phase 11 GRADE prompt", "gpu_usd": cost})
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
-    router_ab() if mode == "router_ab" else run_graph(mode)
+    router_ab() if mode == "router_ab" else run_memory() if mode == "memory" else run_graph(mode)

@@ -9776,5 +9776,286 @@
       "qwen": 0.1441,
       "phase_total": 1.1985
     }
+  },
+  "agent_memory": {
+    "run_at": "2026-12-13T11:52:03+00:00",
+    "run_id": "memory_20261213T114503",
+    "router": "zero_shot",
+    "summary": {
+      "follow_up": {
+        "n": 7,
+        "depends_true": 7,
+        "correctness": 1.0
+      },
+      "switch": {
+        "n": 3,
+        "depends_false": 2,
+        "unchanged": 3,
+        "correctness": 0.8333
+      }
+    },
+    "rows": [
+      {
+        "id": "mf-01",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          34.85,
+          25.99
+        ]
+      },
+      {
+        "id": "mf-02",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          44.93,
+          23.95
+        ]
+      },
+      {
+        "id": "mf-03",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          40.49,
+          28.27
+        ]
+      },
+      {
+        "id": "mf-04",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          33.98,
+          26.37
+        ]
+      },
+      {
+        "id": "mf-05",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          31.99,
+          28.25
+        ]
+      },
+      {
+        "id": "mf-06",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          40.74,
+          29.42
+        ]
+      },
+      {
+        "id": "mf-07",
+        "kind": "follow_up",
+        "depends": true,
+        "unchanged": false,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          37.62,
+          36.82
+        ]
+      },
+      {
+        "id": "ms-01",
+        "kind": "switch",
+        "depends": false,
+        "unchanged": true,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          35.5,
+          25.16
+        ]
+      },
+      {
+        "id": "ms-02",
+        "kind": "switch",
+        "depends": false,
+        "unchanged": true,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 1.0,
+        "wall_s": [
+          50.18,
+          19.07
+        ]
+      },
+      {
+        "id": "ms-03",
+        "kind": "switch",
+        "depends": true,
+        "unchanged": true,
+        "route_t1": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "route_t2": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked_t2": 0,
+        "history_turns": 2,
+        "correctness": 0.5,
+        "wall_s": [
+          55.45,
+          17.97
+        ]
+      }
+    ],
+    "wall_s": 74,
+    "history_turns": 3,
+    "reply_chars": 600,
+    "rewrite_prompt": "You help a study assistant for MBBS students follow a conversation. You get the conversation so\nfar; the LAST user message is the student's new message. Do not answer anything. Decide two things:\n\n- depends_on_history: true ONLY if the new message cannot be understood on its own because it points back to the\n  conversation: a pronoun or pointer (it, its, this, that, they, them, these, those, the same, the first one), or a\n  missing subject (\"and the treatment?\", \"what about in children?\", \"dose?\"). false if the new message makes sense\n  alone: a new topic (even a related one), a complete question, a greeting, thanks or small talk.\n- question: if true, rewrite the new message as ONE complete question that names the topic from the conversation,\n  asking exactly what the student asks: add no aspects they did not ask. If false, copy the new message exactly.\n\nExamples:\n- Earlier: \"What is the incubation period of chickenpox?\" New: \"and how is it spread?\" ->\n  {\"depends_on_history\": true, \"question\": \"How is chickenpox spread?\"}\n- Earlier: \"What are the causes of epistaxis?\" New: \"what about in children?\" ->\n  {\"depends_on_history\": true, \"question\": \"What are the causes of epistaxis in children?\"}\n- Earlier: \"What are the causes of epistaxis?\" New: \"What is the treatment of otitis externa?\" ->\n  {\"depends_on_history\": false, \"question\": \"What is the treatment of otitis externa?\"}\n- Earlier: \"What is the incubation period of chickenpox?\" New: \"thanks, that helped\" ->\n  {\"depends_on_history\": false, \"question\": \"thanks, that helped\"}",
+    "sim_user": "Qwen3-32B (eval side only)",
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0735,
+      "qwen": 0.1329,
+      "phase_total": 1.4049
+    }
   }
 }
