@@ -10057,5 +10057,852 @@
       "qwen": 0.1329,
       "phase_total": 1.4049
     }
+  },
+  "agent_test": {
+    "run_at": "2026-12-13T12:49:34+00:00",
+    "run_id": "test_20261213T124115",
+    "split": "golden_mbbs_test_v1",
+    "router": "zero_shot",
+    "summary": {
+      "n": 40,
+      "correctness": 0.9625,
+      "correctness_answerable": 0.9571,
+      "abstention_no_answer": 1.0,
+      "false_refusal_rate": 0.0286,
+      "by_category": {
+        "ex": 1.0,
+        "fig": 1.0,
+        "mp": 1.0,
+        "na": 1.0,
+        "sim": 0.9,
+        "tab": 1.0,
+        "xb": 0.875
+      },
+      "router_not_search": [
+        "sim-pk-04"
+      ],
+      "asked_back": [],
+      "crag_fired": 5,
+      "misses": {
+        "sim-pk-04": 0.0,
+        "xb-02": 0.5
+      }
+    },
+    "rows": [
+      {
+        "id": "sim-bd-01",
+        "category": "sim",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 81.23
+      },
+      {
+        "id": "sim-bd-04",
+        "category": "sim",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 61.01
+      },
+      {
+        "id": "sim-dh-01",
+        "category": "sim",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 72.62
+      },
+      {
+        "id": "sim-dh-04",
+        "category": "sim",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 87.09
+      },
+      {
+        "id": "sim-kh-01",
+        "category": "sim",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 66.98
+      },
+      {
+        "id": "sim-kh-05",
+        "category": "sim",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 82.19
+      },
+      {
+        "id": "sim-pk-02",
+        "category": "sim",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 67.7
+      },
+      {
+        "id": "sim-pk-04",
+        "category": "sim",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "out_of_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "refuse"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": true,
+        "correct": 0.0,
+        "wall_s": 19.02
+      },
+      {
+        "id": "sim-pk-08",
+        "category": "sim",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 59.21
+      },
+      {
+        "id": "sim-pk-09",
+        "category": "sim",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 88.85
+      },
+      {
+        "id": "ex-bd-03",
+        "category": "ex",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 57.54
+      },
+      {
+        "id": "ex-dh-01",
+        "category": "ex",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 56.19
+      },
+      {
+        "id": "ex-kh-02",
+        "category": "ex",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 88.59
+      },
+      {
+        "id": "ex-pk-02",
+        "category": "ex",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 67.81
+      },
+      {
+        "id": "ex-pk-03",
+        "category": "ex",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 61.83
+      },
+      {
+        "id": "ex-pk-05",
+        "category": "ex",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 74.85
+      },
+      {
+        "id": "tab-bd-03",
+        "category": "tab",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 61.61
+      },
+      {
+        "id": "tab-dh-01",
+        "category": "tab",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 61.94
+      },
+      {
+        "id": "tab-kh-01",
+        "category": "tab",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 110.14
+      },
+      {
+        "id": "tab-pk-02",
+        "category": "tab",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 83.22
+      },
+      {
+        "id": "tab-pk-04",
+        "category": "tab",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 62.5
+      },
+      {
+        "id": "tab-pk-07",
+        "category": "tab",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 62.27
+      },
+      {
+        "id": "fig-bd-01",
+        "category": "fig",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 76.23
+      },
+      {
+        "id": "fig-dh-01",
+        "category": "fig",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 85.43
+      },
+      {
+        "id": "fig-kh-03",
+        "category": "fig",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 88.3
+      },
+      {
+        "id": "mp-dh-02",
+        "category": "mp",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 60.38
+      },
+      {
+        "id": "mp-dh-04",
+        "category": "mp",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 75.96
+      },
+      {
+        "id": "mp-kh-01",
+        "category": "mp",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 62.04
+      },
+      {
+        "id": "mp-pk-01",
+        "category": "mp",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 96.07
+      },
+      {
+        "id": "mp-pk-02",
+        "category": "mp",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 76.12
+      },
+      {
+        "id": "mp-pk-06",
+        "category": "mp",
+        "book": "park_psm",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 88.46
+      },
+      {
+        "id": "xb-01",
+        "category": "xb",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 101.22
+      },
+      {
+        "id": "xb-02",
+        "category": "xb",
+        "book": "bardale_fmt",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 0.5,
+        "wall_s": 87.29
+      },
+      {
+        "id": "xb-07",
+        "category": "xb",
+        "book": "dhingra_ent",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 45.44
+      },
+      {
+        "id": "xb-08",
+        "category": "xb",
+        "book": "khurana_ophthal",
+        "answerable": true,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer"
+        ],
+        "asked": 0,
+        "crag_fired": false,
+        "declined": false,
+        "correct": 1.0,
+        "wall_s": 40.5
+      },
+      {
+        "id": "na-01",
+        "category": "na",
+        "book": null,
+        "answerable": false,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "crag_fired": true,
+        "declined": true,
+        "correct": 1.0,
+        "wall_s": 30.37
+      },
+      {
+        "id": "na-02",
+        "category": "na",
+        "book": null,
+        "answerable": false,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "crag_fired": true,
+        "declined": true,
+        "correct": 1.0,
+        "wall_s": 40.32
+      },
+      {
+        "id": "na-03",
+        "category": "na",
+        "book": null,
+        "answerable": false,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "crag_fired": true,
+        "declined": true,
+        "correct": 1.0,
+        "wall_s": 39.09
+      },
+      {
+        "id": "na-04",
+        "category": "na",
+        "book": null,
+        "answerable": false,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "crag_fired": true,
+        "declined": true,
+        "correct": 1.0,
+        "wall_s": 40.02
+      },
+      {
+        "id": "na-06",
+        "category": "na",
+        "book": null,
+        "answerable": false,
+        "intents": [
+          "in_scope"
+        ],
+        "route": [
+          "rewrite",
+          "router",
+          "retrieve",
+          "answer",
+          "crag"
+        ],
+        "asked": 0,
+        "crag_fired": true,
+        "declined": true,
+        "correct": 1.0,
+        "wall_s": 39.75
+      }
+    ],
+    "walls_s": {
+      "graph": 110,
+      "judge": 10
+    },
+    "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+    "gpu_usd": {
+      "gptoss": 0.0897,
+      "qwen": 0.174,
+      "phase_total": 1.6686
+    }
   }
 }

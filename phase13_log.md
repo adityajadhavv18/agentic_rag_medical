@@ -1,4 +1,4 @@
-# Phase 13: LangGraph agent (TUNE eval + memory done)
+# Phase 13: LangGraph agent (done: TUNE, memory, final test)
 
 **Goal:** turn the Phase 10–12 pipeline into a LangGraph agent. In his words: "a langgraph agentic architecture
 where this retrieval would be a tool, considering the user intent and then routing accordingly for valid and invalid
@@ -7,10 +7,10 @@ questions and also for better user clarification for vague queries".
 **Status (2026-12-13):**
 - The architecture is built and evaluated on TUNE.
 - Router v3 (intent only), the merge fix and the short-message gate are in.
-- Spend: $1.20 of the $2 hard stop.
-- The test split was not run.
-- Conversation memory is built and tested (section 7). Spend now $1.41 of $2.
+- Conversation memory is built and tested (section 7).
+- **The test split was run once, on his explicit go, after the agent logic was frozen: 0.963** (section 8).
 - The terminal chat was skipped (his call): he will test the agent in the UI.
+- Spend: $1.67 of the $2 hard stop.
 
 **His choices:**
 - fixed graph edges; the LLM makes only small strict-JSON choices;
@@ -296,6 +296,47 @@ in Phase 11.
 
 **Storage:** in memory for now (lost on restart); switch to a saved store (e.g. SQLite) with the UI/API.
 
+## 8. Final test (the test split, once)
+
+**When:** run on his explicit go (2026-12-13), after the agent logic was frozen: router v3, gate, merge fix and
+memory. Nothing was changed after seeing these numbers.
+
+**What:**
+- `golden_mbbs_test_v1`: 40 questions, 35 answerable and 5 no-answer. No earlier MBBS phase had run it.
+- Each question goes through the whole agent as a fresh conversation.
+- Scored like Phase 11:
+  - a no-answer question is correct if the agent declines (router refusal or "I don't know");
+  - an answerable question that is declined or blocked scores 0;
+  - otherwise Qwen3-32B grades it with the GRADE prompt.
+- Correctness only, no RAGAS metrics.
+
+| | TEST (40) | TUNE (for reference) |
+|---|---|---|
+| **Correctness** | **0.963** | 0.963 (81) / 0.967 (60) |
+| Answerable | 0.957 (35) | |
+| No-answer declined | 5/5 | |
+| False refusal (answerable declined) | 1/35 | |
+
+By category:
+
+| simple | exact-term | table | multi-part | cross-book | figure | no-answer |
+|---|---|---|---|---|---|---|
+| 0.90 | 1.0 | 1.0 | 1.0 | 0.875 | 1.0 | 1.0 |
+
+**The 2 misses:**
+- **sim-pk-04** ("In a bar chart, what does the length of each bar show?"): the router refused it as "not medical",
+  but it's from Park's statistics chapter. It's the same kind of slip as the ILO question on TUNE: a
+  medical-subject question that doesn't sound medical.
+- **xb-02** (methanol fatal dose and metabolites from Bardale + the eye condition from Khurana): 0.5. The Bardale
+  half was right, but part of the Khurana half was missed (a cross-book retrieval gap).
+
+**Other notes:**
+- No test question was asked back. They are all clear questions, and the gate never fired.
+- CRAG fired 5 times. That includes the 5 no-answer questions, which still ended in "I don't know".
+
+**Not run:** the Phase 10–12b pipeline alone on the test split, so there is no side-by-side on the same 40. Because
+the pipeline after the router is the same, the router can cost at most the one blocked question (sim-pk-04).
+
 ## Cost
 
 | Item | USD |
@@ -312,7 +353,8 @@ in Phase 11.
 | Vague re-run with the short gate (both GPUs cold) | 0.222 |
 | Short-gate check (local only) | 0 |
 | Memory test (10 conversations, both GPUs cold) | 0.206 |
-| **Phase 13 total** | **1.405** (hard stop $2) |
+| Final test (40 questions, both GPUs cold) | 0.264 |
+| **Phase 13 total** | **1.669** (hard stop $2) |
 
 These figures come from the Modal lifecycle logs (`answer.gpu_spent` from the phase start). Every container was
 stopped by code at the end of its step. Most of each re-run's cost is cold start, about 2 minutes per GPU.
@@ -322,7 +364,7 @@ stopped by code at the end of its step. Most of each re-run's cost is cold start
 - The intent set is small (40) and written by me. On the 12 vague messages, one item flipping moves the mean by
   about 0.08.
 - The router was revised twice after seeing the 81 and the 40, so its TUNE numbers are partly tuned numbers. The
-  test split is untouched for an unbiased check.
+  test split (run once, after freezing) is the unbiased check.
 - The pretend student is a model that knows the real question; real students may pick options less cleanly.
 - Run-to-run noise in the answer and judge steps is about ±0.1 on the vague set.
 - TUNE questions reuse the books' wording, so they favour the plain search.
@@ -343,6 +385,7 @@ uv run agent/eval_agent.py tune          # the 40 intent messages end to end + t
 uv run agent/eval_agent.py tune_vague    # only the 12 vague messages (the only ones that reach merge)
 uv run agent/clarify_gate_check.py       # the gate signals on 81 + 40 (local search only, no GPU)
 uv run agent/eval_agent.py memory        # 10 two-turn conversations (7 follow-ups, 3 topic switches)
+uv run agent/eval_agent.py test          # THE TEST SPLIT, once, only on his explicit say-so
 ```
 
 ## Outputs
@@ -359,9 +402,10 @@ uv run agent/eval_agent.py memory        # 10 two-turn conversations (7 follow-u
 - `agent_smoke`, `agent_tune`;
 - `agent_tune_vague_mergefix`, `agent_tune_vague_gate`;
 - `agent_memory`;
+- `agent_test` (the test split);
 - `clarify_gate_check`.
 
 **Git-ignored:**
 - `data/golden/golden_mbbs_intent_tune_v1.jsonl`, `golden_mbbs_memory_tune_v1.jsonl`;
-- `data/agent/traces/`: step1, router_ab(_v2), smoke, tune, tune_vague_mergefix, tune_vague_gate and memory traces
+- `data/agent/traces/`: step1, router_ab(_v2), smoke, tune, tune_vague_mergefix, tune_vague_gate, memory and test traces
   (questions, router reasons, clarifying questions, merged questions, answers, chunk ids).

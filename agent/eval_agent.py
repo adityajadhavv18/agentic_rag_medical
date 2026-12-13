@@ -5,6 +5,7 @@
     uv run agent/eval_agent.py tune        # the 40 intent questions end to end + the 81 scored, stops the GPUs
     uv run agent/eval_agent.py tune_vague  # only the 12 vague ones (the only ones that reach merge), after the merge fix
     uv run agent/eval_agent.py memory      # 10 two-turn conversations (7 follow-ups, 3 topic switches)
+    uv run agent/eval_agent.py test        # THE TEST SPLIT (40), once, only on his explicit say-so (2026-12-13)
 
 Questions
   - the 81 earlier TUNE questions (golden_mbbs_tune_v1 60 + golden_mbbs_crag_tune_v1 21): every one is a real
@@ -35,6 +36,12 @@ Each conversation is one thread: turn 1 sets a topic, turn 2 is either a follow-
 TUNE question (hidden_id), so its checked reference is reused: the turn-2 answer is judged like the vague set.
 Checked: follow-ups -> rewrite says depends_on_history; switches -> it says no and the question stays unchanged.
 The 81 single questions need no re-run: a first message has no history, so the rewrite step makes no call.
+
+test (his explicit go, 2026-12-13, after the agent logic was frozen): golden_mbbs_test_v1 (40: 35 answerable, 5
+no-answer) through the whole agent, one fresh conversation each. Scored like Phase 11: a no-answer question is
+correct if the agent declines (router refusal or "I don't know"); an answerable one that is declined or blocked
+scores 0; otherwise Qwen3-32B grades it with the GRADE prompt. If the router asks back, Qwen3-32B plays the student
+with the question itself as the real question. No RAGAS metrics (correctness only).
 
 Every agent step is logged: data/agent/traces/<mode>.jsonl (+ <mode>.md readable), git-ignored.
 Results: results/phase13_agent_tune.json (ids, intents, scores, cost; no text; committable).
@@ -70,7 +77,8 @@ RESULT = ROOT / "results" / "phase13_agent_tune.json"
 TRACES = ROOT / "data" / "agent" / "traces"
 WORKERS = 32
 HARD_STOP = 2.00
-ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60, "tune_vague": 0.25, "memory": 0.30}
+ESTIMATE = {"router_ab": 0.10, "smoke": 0.30, "tune": 0.60, "tune_vague": 0.25, "memory": 0.30, "test": 0.35}
+TEST_SET = GOLDEN / "golden_mbbs_test_v1.jsonl"
 MEMORY_SET = GOLDEN / "golden_mbbs_memory_tune_v1.jsonl"
 SMOKE_IDS = ["ch-01", "oo-01", "va-01", "ic-01"]
 SMOKE_OLD = ["na-08"]
@@ -477,6 +485,82 @@ def run_memory():
                           "judge": "Qwen3-32B, Phase 11 GRADE prompt", "gpu_usd": cost})
 
 
+# ---------- the test split (once) ----------
+
+def run_test():
+    t0, before = budget("test")
+    tr = new_trace("test")
+    G.set_trace(tr)
+    ab = load_result().get("router_ab")
+    G.ROUTER_FEWSHOT = ab["winner"] == "few_shot"
+    items = load_golden(str(TEST_SET))
+    print(f"1. router: {ab['winner']}; TEST split, {len(items)} questions through the whole agent", flush=True)
+    graph = G.build()
+    P.warm("gptoss")
+    P.warm("qwen")
+    T.notes()
+    t = time.perf_counter()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        runs = list(ex.map(lambda it: run_one(graph, tr, it.id, it.question, it.question), items))
+    w_graph = time.perf_counter() - t
+    print(f"2. graph runs done in {w_graph:.0f}s", flush=True)
+    qcl, qmodel = P.client("qwen"), P.E["QWEN_MODEL"]
+
+    def score(pair):
+        it, r = pair
+        ans = r["state"].get("answer")
+        declined = not ans or T.is_idk(ans)
+        if it.question_type == "no_answer":
+            return 1.0 if declined else 0.0
+        if declined:
+            return 0.0
+        return A.grade_one(qcl, qmodel, it.question, it.ground_truth, ans)
+    t = time.perf_counter()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        corr = list(ex.map(score, zip(items, runs)))
+    w_judge = time.perf_counter() - t
+    A.stop("gptoss", t0 - 60)
+    A.stop("qwen", t0 - 60)
+    time.sleep(5)
+    cost = cost_since(t0, before)
+
+    rows = []
+    for it, r, c in zip(items, runs, corr):
+        st = r["state"]
+        intents = [x["intent"] for x in st.get("steps", []) if x["node"] == "router"]
+        ans = st.get("answer")
+        tr.log(it.id, "eval", "judge", eval_side=True, correctness=c)
+        rows.append({"id": it.id, "category": it.id.split("-")[0], "book": it.source_doc,
+                     "answerable": it.question_type != "no_answer", "intents": intents, "route": st.get("route", []),
+                     "asked": len(r["asks"]), "crag_fired": bool(st.get("crag_fired")),
+                     "declined": not ans or T.is_idk(ans), "correct": c, "wall_s": r["wall_s"]})
+    readable(TRACES / "test.md", tr, [it.id for it in items], {it.id: it.question for it in items})
+    ans_rows = [r for r in rows if r["answerable"]]
+    cats = sorted({r["category"] for r in rows})
+    summ = {"n": len(rows), "correctness": mean([r["correct"] for r in rows]),
+            "correctness_answerable": mean([r["correct"] for r in ans_rows]),
+            "abstention_no_answer": mean([r["correct"] for r in rows if not r["answerable"]]),
+            "false_refusal_rate": mean([float(r["declined"]) for r in ans_rows]),
+            "by_category": {c: mean([r["correct"] for r in rows if r["category"] == c]) for c in cats},
+            "router_not_search": [r["id"] for r in rows if r["intents"] and r["intents"][0] != "in_scope"],
+            "asked_back": [r["id"] for r in rows if r["asked"]],
+            "crag_fired": sum(r["crag_fired"] for r in rows),
+            "misses": {r["id"]: r["correct"] for r in rows if r["correct"] < 1}}
+    print(f"\nTEST correctness {summ['correctness']} (answerable {summ['correctness_answerable']}, no-answer declined "
+          f"{summ['abstention_no_answer']}, false refusal {summ['false_refusal_rate']})")
+    print(f"by category {summ['by_category']}")
+    print(f"router did not send to search: {summ['router_not_search']}; asked back: {summ['asked_back']}; "
+          f"CRAG fired {summ['crag_fired']}")
+    print(f"misses {summ['misses']}")
+    print(f"wall: graph {w_graph:.0f}s, judge {w_judge:.0f}s")
+    print(f"GPU this step: gpt-oss ${cost['gptoss']:.3f}, qwen ${cost['qwen']:.3f}; phase ${cost['phase_total']:.3f} of ${HARD_STOP}")
+    print(f"trace: {tr.path} ({len(tr.events())} events) + {TRACES / 'test.md'}")
+    save("agent_test", {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run_id": tr.run_id,
+                        "split": "golden_mbbs_test_v1", "router": ab["winner"], "summary": summ, "rows": rows,
+                        "walls_s": {"graph": round(w_graph), "judge": round(w_judge)},
+                        "judge": "Qwen3-32B, Phase 11 GRADE prompt", "gpu_usd": cost})
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
-    router_ab() if mode == "router_ab" else run_memory() if mode == "memory" else run_graph(mode)
+    {"router_ab": router_ab, "memory": run_memory, "test": run_test}.get(mode, lambda: run_graph(mode))()
