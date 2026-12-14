@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .agent_runner import runner
 from .config import settings
 from .db import Base, engine
-from .routes import auth, books, conversations, messages, system
+from .routes import auth, books, conversations, messages, quote, system
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -34,5 +34,5 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_crede
                    allow_methods=["*"], allow_headers=["Authorization", "Content-Type", "Range"],
                    expose_headers=["Accept-Ranges", "Content-Range", "Content-Length"])  # PDF.js range loading
 
-for r in (auth.router, conversations.router, messages.router, books.router, system.router):
+for r in (auth.router, conversations.router, messages.router, books.router, quote.router, system.router):
     app.include_router(r)

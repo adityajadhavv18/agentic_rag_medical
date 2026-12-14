@@ -24,6 +24,12 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173"
 
+    # Web search button (Tavily). Missing key -> the endpoint answers "unavailable"; nothing else breaks.
+    tavily_api_key: str | None = None
+    # Thought of the day (API Ninjas /v2/quoteoftheday). Missing key -> no quote card; nothing else breaks.
+    api_ninjas_api_key: str | None = None
+    quote_every_hours: int = 12
+
     # Modal stops the gpt-oss GPU after 300 s idle (llm/modal_llm.py SCALEDOWN). /warmup does nothing if the
     # server answered more recently than this, so logging in twice does not boot (and pay for) it twice.
     warm_window_s: int = 240

@@ -33,6 +33,10 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    # thought of the day: when this student was last shown a quote (shown at most once per 12 hours)
+    last_quote_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # the text of that quote: the next card is a random quote if today's quote of the day is this one
+    last_quote_text: Mapped[str | None] = mapped_column(Text)
 
 
 class Conversation(Base):
@@ -61,6 +65,12 @@ class Message(Base):
     # assistant messages: the agent's full internal step log (graph.py `steps`); kept for debugging and for
     # reading feedback, never sent to the browser
     agent_steps: Mapped[list | None] = mapped_column(JSONB)
+    # assistant messages: the question the agent worked on (rewritten from the chat / merged after a clarify card);
+    # the web search button searches this, not a bare follow-up like "and its treatment?"
+    question: Mapped[str | None] = mapped_column(Text)
+    # web search button: {"query", "results": [{title, url, site, snippet}], "searched_at"}; saved so a second
+    # click or a reload costs no Tavily credits
+    web_results: Mapped[dict | None] = mapped_column(JSONB)
     feedback: Mapped[str | None] = mapped_column(String(8))        # "up" | "down"
     feedback_comment: Mapped[str | None] = mapped_column(Text)
     feedback_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

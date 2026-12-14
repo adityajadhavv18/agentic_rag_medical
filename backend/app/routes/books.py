@@ -42,7 +42,8 @@ def list_books():
             for b in AR.BOOK_TITLES if b in AR.runner.book_files]
 
 
-@router.api_route("/{book}/pdf", methods=["GET", "HEAD"], response_class=FileResponse)
+@router.get("/{book}/pdf", response_class=FileResponse)
+@router.head("/{book}/pdf", response_class=FileResponse, include_in_schema=False)
 def get_pdf(book: Book):
     return FileResponse(pdf_path(book), media_type="application/pdf", filename=f"{book}.pdf",
                         content_disposition_type="inline",

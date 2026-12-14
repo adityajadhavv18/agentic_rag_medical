@@ -7,6 +7,7 @@ dependencies = [
     "eval-harness",
     "fastapi>=0.168.0",
     "fastembed>=0.9.1",
+    "httpx>=0.29.0",
     "langgraph>=1.2.24",
     "langgraph-checkpoint-postgres>=3.3.0",
     "modal>=1.6.4",

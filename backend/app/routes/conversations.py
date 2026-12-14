@@ -59,7 +59,7 @@ def title_from(text: str) -> str:
 
 def message_out(m: Message) -> MessageOut:
     return MessageOut(id=m.id, role=m.role, created_at=m.created_at, text=m.text, turn=m.turn,
-                      feedback=m.feedback, clarify_answers=m.clarify_answers)
+                      feedback=m.feedback, clarify_answers=m.clarify_answers, web_results=m.web_results)
 
 
 def claim_or_409(conv_id: str):

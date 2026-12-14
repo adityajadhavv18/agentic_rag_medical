@@ -278,7 +278,7 @@ class TurnJob:
             # the run finished: from here on the turn is kept even if the browser has gone
             snapshot = runner.graph.get_state(cfg)
             turn = runner.build_turn(self.message_id, snapshot, steps)
-            self._save(turn, snapshot.values.get("steps") or [])
+            self._save(turn, snapshot.values.get("steps") or [], snapshot.values.get("question"))
             runner.mark_warm()
             self._put(("final", turn))
         except Cancelled:
@@ -293,10 +293,10 @@ class TurnJob:
             runner.release(self.conv_id)
             self._put(None)
 
-    def _save(self, turn: dict, agent_steps: list):
+    def _save(self, turn: dict, agent_steps: list, question: str | None):
         with SessionLocal() as db:
             db.add(Message(id=self.message_id, conversation_id=self.conv_id, role="assistant", turn=turn,
-                           agent_steps=agent_steps, created_at=now()))
+                           agent_steps=agent_steps, question=question, created_at=now()))
             conv = db.get(Conversation, self.conv_id)
             if conv is not None:
                 conv.updated_at = now()

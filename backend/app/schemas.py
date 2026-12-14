@@ -97,6 +97,24 @@ class ClarifyAnswer(BaseModel):
     other: str | None = Field(default=None, max_length=500)
 
 
+class WebResult(BaseModel):
+    title: str
+    url: str
+    site: str           # e.g. "who.int"
+    snippet: str
+
+
+class WebSearchOut(BaseModel):
+    query: str          # what was searched: the question the agent worked on
+    results: list[WebResult]  # top 5 from trusted medical sites; may be empty
+    searched_at: datetime
+
+
+class QuoteOut(BaseModel):   # shown like a traditional quote: the text, the author below it
+    quote: str
+    author: str
+
+
 class MessageOut(BaseModel):
     id: str
     role: Literal["user", "assistant"]
@@ -105,6 +123,7 @@ class MessageOut(BaseModel):
     turn: AssistantTurn | None = None
     feedback: Literal["up", "down"] | None = None
     clarify_answers: list[ClarifyAnswer] | None = None
+    web_results: WebSearchOut | None = None   # set once the student pressed "Search the web" on this answer
 
 
 class ConversationOut(BaseModel):
