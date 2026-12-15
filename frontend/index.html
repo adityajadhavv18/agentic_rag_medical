@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MBBS Study Assistant</title>
+    <meta name="description" content="Answers from your four MBBS textbooks, with page citations." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fafcfe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#132a33" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Apply the saved theme (or the system one) before anything paints, so there is no flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("mbbs.theme");
+          var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

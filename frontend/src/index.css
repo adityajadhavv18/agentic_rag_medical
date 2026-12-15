@@ -1,0 +1,390 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Type: Plus Jakarta Sans (interface), Fraunces (headings), Source Serif 4 (the assistant's answers). */
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/source-serif-4";
+
+/* Dark mode is a class on <html> (set from the system setting or the toggle). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * All colours live here as CSS variables, then become Tailwind tokens in @theme below.
+ * Brand: blue (#0066B1 deep, #009ADA bright) with Atlanticblau (#132A33) as the dark-mode base.
+ *   Light mode = white with subtle blue tints, #0066B1 as the main colour.
+ *   Dark mode  = Atlanticblau surfaces, #009ADA as the main colour (dark text on it for contrast).
+ * Book colours (chips, cards, PDF header):
+ *   Park = green, Khurana = indigo (not the app blue), Dhingra = amber, Bardale = rose/maroon (not the error red).
+ * Each book has three shades: --book-x (strong: dots, borders, header bar),
+ * --book-x-soft (chip background) and --book-x-fg (chip text, readable on the soft shade).
+ */
+:root {
+  --radius: 0.75rem;
+
+  --brand-blue: #0066b1;
+  --brand-blue-bright: #009ada;
+  --brand-atlantic: #132a33;
+
+  --background: #fafcfe;
+  --foreground: #0e1e25;
+  --card: #ffffff;
+  --card-foreground: #0e1e25;
+  --popover: #ffffff;
+  --popover-foreground: #0e1e25;
+
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --secondary: #eef5fa;
+  --secondary-foreground: #0e2a3a;
+  --muted: #f1f5f8;
+  --muted-foreground: #55656e;
+  --accent: #e5f2fa;
+  --accent-foreground: #00487d;
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+
+  --border: #e1e8ee;
+  --input: #cdd7df;
+  --ring: var(--brand-blue-bright);
+
+  --sidebar: #f3f8fb;
+  --sidebar-foreground: #0e1e25;
+  --sidebar-accent: #e3eff7;
+  --sidebar-accent-foreground: #0e2a3a;
+  --sidebar-border: #e1e8ee;
+
+  --book-park: oklch(0.55 0.13 150);
+  --book-park-soft: oklch(0.95 0.04 150);
+  --book-park-fg: oklch(0.36 0.09 150);
+  --book-khurana: oklch(0.52 0.17 285);
+  --book-khurana-soft: oklch(0.95 0.03 285);
+  --book-khurana-fg: oklch(0.4 0.15 285);
+  --book-dhingra: oklch(0.74 0.15 72);
+  --book-dhingra-soft: oklch(0.95 0.06 85);
+  --book-dhingra-fg: oklch(0.38 0.08 55);
+  --book-bardale: oklch(0.47 0.14 5);
+  --book-bardale-soft: oklch(0.95 0.025 5);
+  --book-bardale-fg: oklch(0.38 0.12 5);
+}
+
+.dark {
+  --background: var(--brand-atlantic);
+  --foreground: #e8f1f5;
+  --card: #183340;
+  --card-foreground: #e8f1f5;
+  --popover: #1c3a47;
+  --popover-foreground: #e8f1f5;
+
+  --primary: var(--brand-blue-bright);
+  --primary-foreground: #04131a;
+  --secondary: #1e3d4a;
+  --secondary-foreground: #e8f1f5;
+  --muted: #1a3541;
+  --muted-foreground: #9fb4be;
+  --accent: #1f4352;
+  --accent-foreground: #d6ecf7;
+  --destructive: #f0645a;
+  --destructive-foreground: #1a0705;
+
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: var(--brand-blue-bright);
+
+  --sidebar: #0f232b;
+  --sidebar-foreground: #e8f1f5;
+  --sidebar-accent: #1b3844;
+  --sidebar-accent-foreground: #e8f1f5;
+  --sidebar-border: rgb(255 255 255 / 8%);
+
+  --book-park: oklch(0.74 0.14 150);
+  --book-park-soft: oklch(0.32 0.05 155);
+  --book-park-fg: oklch(0.89 0.08 150);
+  --book-khurana: oklch(0.74 0.12 285);
+  --book-khurana-soft: oklch(0.31 0.06 285);
+  --book-khurana-fg: oklch(0.89 0.05 285);
+  --book-dhingra: oklch(0.8 0.14 80);
+  --book-dhingra-soft: oklch(0.33 0.06 70);
+  --book-dhingra-fg: oklch(0.91 0.09 85);
+  --book-bardale: oklch(0.72 0.13 5);
+  --book-bardale-soft: oklch(0.31 0.06 5);
+  --book-bardale-fg: oklch(0.89 0.06 5);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Headings: class `font-display`. */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  /* Reading text (answers, quote): class `font-serif`. */
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+
+  /* Motion: one easing curve everywhere for a calm, consistent feel. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.4s var(--ease-out-soft) both;
+  --animate-chip-flash: chip-flash 1.6s var(--ease-out-soft);
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes chip-flash {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 55%, transparent); }
+    70% { box-shadow: 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  /* Answer text: 16px with a comfortable line height -> class `text-answer`. */
+  --text-answer: 1.0625rem;
+  --text-answer--line-height: 1.8rem;
+
+  /* Layout sizes -> `max-w-chat`, `w-sidebar`, `w-pdf`. */
+  --container-chat: 48rem;
+  --spacing-sidebar: 17rem;
+  --spacing-pdf: 38rem;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 0.04), 0 1px 3px 0 oklch(0 0 0 / 0.04);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-brand: var(--brand-blue);
+  --color-brand-bright: var(--brand-blue-bright);
+  --color-brand-atlantic: var(--brand-atlantic);
+
+  --color-park: var(--book-park);
+  --color-park-soft: var(--book-park-soft);
+  --color-park-fg: var(--book-park-fg);
+  --color-khurana: var(--book-khurana);
+  --color-khurana-soft: var(--book-khurana-soft);
+  --color-khurana-fg: var(--book-khurana-fg);
+  --color-dhingra: var(--book-dhingra);
+  --color-dhingra-soft: var(--book-dhingra-soft);
+  --color-dhingra-fg: var(--book-dhingra-fg);
+  --color-bardale: var(--book-bardale);
+  --color-bardale-soft: var(--book-bardale-soft);
+  --color-bardale-fg: var(--book-bardale-fg);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent) transparent;
+  }
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  /* Fraunces: soft, upright and calm (no "wonky" letters), tightened a touch for headings. */
+  .font-display {
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+  }
+  .font-serif {
+    font-optical-sizing: auto;
+  }
+  /* Theme toggle: the new colours grow out of the button as a circle (see ThemeToggle). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand-blue-bright) 28%, transparent);
+  }
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Floating panel (left sidebar, PDF panel): rounded, a fine border, a soft layered shadow and a thin
+ * highlight along the top edge, so the panels read as solid objects resting above the page.
+ */
+@utility panel-surface {
+  background: var(--sidebar);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+    0 12px 32px -16px rgb(6 40 70 / 0.25),
+    0 2px 6px -2px rgb(6 40 70 / 0.08);
+  &:where(.dark, .dark *) {
+    border-color: rgb(255 255 255 / 0.09);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+      0 16px 40px -16px rgb(0 0 0 / 0.6),
+      0 2px 6px -2px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* Text with a soft light sweeping across it ("Working on it…"). */
+@utility text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 35%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 65%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+/* Markdown answers: a book-like serif at 17px with generous line spacing, made for reading. */
+@layer components {
+  .answer-prose {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: var(--text-answer);
+    line-height: var(--text-answer--line-height);
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+    font-feature-settings: "kern", "liga", "onum" 0;
+  }
+  .answer-prose h1,
+  .answer-prose h2,
+  .answer-prose h3,
+  .answer-prose h4,
+  .answer-prose th {
+    font-family: var(--font-sans);
+  }
+  .answer-prose > * + * {
+    margin-top: 0.85em;
+  }
+  .answer-prose strong {
+    font-weight: 600;
+  }
+  .answer-prose em {
+    font-style: italic;
+  }
+  .answer-prose ul,
+  .answer-prose ol {
+    padding-left: 1.35em;
+  }
+  .answer-prose ul {
+    list-style: disc;
+  }
+  .answer-prose ol {
+    list-style: decimal;
+  }
+  .answer-prose li + li {
+    margin-top: 0.3em;
+  }
+  .answer-prose li::marker {
+    color: color-mix(in oklab, var(--primary) 70%, var(--muted-foreground));
+  }
+  .answer-prose li > ul,
+  .answer-prose li > ol {
+    margin-top: 0.3em;
+  }
+  .answer-prose h1,
+  .answer-prose h2,
+  .answer-prose h3,
+  .answer-prose h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .answer-prose h1 { font-size: 1.25em; }
+  .answer-prose h2 { font-size: 1.15em; }
+  .answer-prose h3,
+  .answer-prose h4 { font-size: 1.05em; }
+  .answer-prose code {
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.35rem;
+    background: var(--muted);
+  }
+  .answer-prose blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 1em;
+    color: var(--muted-foreground);
+  }
+  .answer-prose a:not([data-cite]) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .answer-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.925em;
+    display: block;
+    overflow-x: auto;
+  }
+  .answer-prose th,
+  .answer-prose td {
+    border: 1px solid var(--border);
+    padding: 0.45em 0.7em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .answer-prose th {
+    background: var(--muted);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
