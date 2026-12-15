@@ -4,7 +4,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Loader2 } from "lucide-react";
 import { ApiError, MOCK } from "@/api";
-import { APP_NAME, AppLogo, TAGLINE } from "@/components/AppLogo";
+import { AndromedaMark } from "@/components/AndromedaMark";
+import { APP_NAME, TAGLINE } from "@/components/AppLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,7 +62,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
         className="relative w-full max-w-sm space-y-6"
       >
         <div className="flex flex-col items-center gap-3 text-center">
-          <AppLogo className="[&>span]:size-12 [&>span]:rounded-2xl [&>span]:shadow-[0_10px_30px_-10px_var(--primary)] [&_svg]:size-6" />
+          <AndromedaMark animated className="size-20 drop-shadow-[0_3px_8px_rgb(0_154_218/0.22)]" />
           <div>
             <h1 className="font-display text-[2rem] leading-tight font-semibold">{APP_NAME}</h1>
             <p className="text-muted-foreground mt-1 text-sm">{TAGLINE}</p>

@@ -1,7 +1,7 @@
 // Layout + entrance animation shared by every message in the thread.
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { BookOpenText } from "lucide-react";
+import { AndromedaMark } from "@/components/AndromedaMark";
 import { cn } from "@/lib/utils";
 
 const enter = { opacity: 0, y: 8 };
@@ -29,12 +29,7 @@ export function AssistantShell({
       transition={{ duration: 0.4, ease }}
       className={cn("flex gap-4", className)}
     >
-      <span
-        aria-hidden
-        className="bg-primary/10 text-primary ring-primary/15 mt-0.5 hidden size-8 shrink-0 place-items-center rounded-lg ring-1 sm:grid"
-      >
-        <BookOpenText className="size-4" />
-      </span>
+      <AndromedaMark className="-mt-0.5 hidden size-9 shrink-0 sm:block" />
       <div className="min-w-0 flex-1">{children}</div>
     </motion.article>
   );

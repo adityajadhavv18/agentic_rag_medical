@@ -1,7 +1,8 @@
 // New chat: app name, tagline, the four books, and example questions that send on click.
 import { motion, type Variants } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { APP_NAME, AppLogo, TAGLINE } from "@/components/AppLogo";
+import { AndromedaMark } from "@/components/AndromedaMark";
+import { APP_NAME, TAGLINE } from "@/components/AppLogo";
 import { BOOK_ORDER, BOOK_STYLES } from "@/lib/books";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ export function EmptyState({ onAsk, disabled = false }: { onAsk: (question: stri
       className="@container max-w-chat mx-auto flex flex-col items-center px-4 pt-10 pb-6 text-center sm:pt-[12vh]"
     >
       <motion.div variants={item}>
-        <AppLogo className="[&>span]:size-12 [&>span]:rounded-2xl [&>span]:shadow-[0_8px_24px_-8px_var(--primary)] [&_svg]:size-6" />
+        <AndromedaMark animated className="size-24 drop-shadow-[0_3px_8px_rgb(0_154_218/0.22)]" />
       </motion.div>
       <motion.h1 variants={item} className="font-display mt-5 text-[2.15rem] leading-[1.1] font-semibold sm:text-[2.75rem]">
         {APP_NAME}

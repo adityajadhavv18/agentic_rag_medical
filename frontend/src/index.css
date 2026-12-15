@@ -26,6 +26,14 @@
   --brand-blue-bright: #009ada;
   --brand-atlantic: #132a33;
 
+  /* The Andromeda mark (transparent): crisp deep-to-bright blue on light pages. */
+  --logo-arm-a: #0066b1;
+  --logo-arm-b: #009ada;
+  --logo-glow: #009ada;
+  --logo-core: #bfeaff;
+  --logo-core-edge: #009ada;
+  --logo-star: #0a84c9;
+
   --background: #fafcfe;
   --foreground: #0e1e25;
   --card: #ffffff;
@@ -69,6 +77,14 @@
 }
 
 .dark {
+  /* The Andromeda mark glows on dark pages. */
+  --logo-arm-a: #2fb3ea;
+  --logo-arm-b: #d6f3ff;
+  --logo-glow: #4cc3f0;
+  --logo-core: #e8f8ff;
+  --logo-core-edge: #7fd3f7;
+  --logo-star: #d6f3ff;
+
   --background: var(--brand-atlantic);
   --foreground: #e8f1f5;
   --card: #183340;
@@ -263,6 +279,17 @@
       inset 0 1px 0 0 rgb(255 255 255 / 0.06),
       0 16px 40px -16px rgb(0 0 0 / 0.6),
       0 2px 6px -2px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* Stars around the Andromeda mark (hero use). */
+@keyframes logo-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
   }
 }
 
