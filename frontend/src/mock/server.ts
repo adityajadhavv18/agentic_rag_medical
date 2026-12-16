@@ -368,6 +368,9 @@ interface Emitter {
   step(e: StepEvent): void;
   final(turn: AssistantTurn): void;
   error(message: string): void;
+  /** Live answer text, like the backend's "reset" + "delta" events. */
+  reset(): void;
+  delta(text: string): void;
   ping(): void;
   wait(ms: number): Promise<void>;
 }
@@ -389,6 +392,8 @@ function sse(run: (emit: Emitter) => Promise<void>, signal: AbortSignal | null |
         step: (e) => event("step", e),
         final: (t) => event("final", t),
         error: (message) => event("error", { message }),
+        reset: () => event("reset", {}),
+        delta: (text) => event("delta", { text }),
         ping: () => write(": ping\n\n"),
         wait: (ms) => sleep(ms, signal),
       };
@@ -422,7 +427,8 @@ function sse(run: (emit: Emitter) => Promise<void>, signal: AbortSignal | null |
 }
 
 /** Sends running -> done for each planned step; returns the finished steps for the turn. */
-async function runSteps(emit: Emitter, steps: PlannedStep[], slowFirst = false): Promise<Step[]> {
+/** `answerText`: during the "answer" step, stream it a few words at a time (like the real backend). */
+async function runSteps(emit: Emitter, steps: PlannedStep[], slowFirst = false, answerText?: string): Promise<Step[]> {
   const done: Step[] = [];
   for (const [i, s] of steps.entries()) {
     const label = LABELS[s.node];
@@ -435,7 +441,15 @@ async function runSteps(emit: Emitter, steps: PlannedStep[], slowFirst = false):
         emit.ping();
       }
     }
-    await emit.wait(s.wait);
+    if (s.node === "answer" && answerText) {
+      emit.reset();
+      for (const piece of answerText.match(/\S+\s*/g) ?? []) {
+        emit.delta(piece);
+        await emit.wait(28 + Math.random() * 40);
+      }
+    } else {
+      await emit.wait(s.wait);
+    }
     const step: Step = { node: s.node, label, detail: s.detail ?? null, ms: Math.round(performance.now() - t0) };
     emit.step({ ...step, status: "done" });
     done.push(step);
@@ -515,7 +529,7 @@ function startTurn(conv: MockConversation, text: string, signal?: AbortSignal | 
         return;
       }
       if (script) {
-        const steps = await runSteps(emit, plan("answer", script.citations), slow);
+        const steps = await runSteps(emit, plan("answer", script.citations), slow, script.text);
         const turn = answerTurn(script, steps, rewritten);
         finish(conv, turn);
         emit.final(turn);
@@ -560,7 +574,7 @@ function startClarify(conv: MockConversation, card: Message, answers: ClarifyAns
   return sse(
     async (emit) => {
       if (script) {
-        const steps = await runSteps(emit, plan("merge-answer", script.citations));
+        const steps = await runSteps(emit, plan("merge-answer", script.citations), false, script.text);
         const turn = answerTurn(script, steps, merged);
         finish(conv, turn);
         emit.final(turn);

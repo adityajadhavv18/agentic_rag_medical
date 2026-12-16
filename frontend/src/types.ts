@@ -139,5 +139,9 @@ export interface StepEvent extends Step {
 /** One parsed event from the answer stream. `: ping` comments never reach the app. */
 export type StreamEvent =
   | { type: "step"; step: StepEvent }
+  /** The next piece of the answer text, as the model writes it. */
+  | { type: "delta"; text: string }
+  /** An answer attempt starts (e.g. the careful re-search): clear the partial text. */
+  | { type: "reset" }
   | { type: "final"; turn: AssistantTurn }
   | { type: "error"; message: string };

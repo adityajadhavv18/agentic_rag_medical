@@ -65,7 +65,8 @@ export function Composer({
 
   // Focus on desktop only (on phones it would pop the keyboard up uninvited).
   useEffect(() => {
-    if (autoFocus && !locked && window.matchMedia("(pointer: fine)").matches) ref.current?.focus();
+    // preventScroll: Safari otherwise scrolls the chat back up to "reveal" the box when an answer finishes.
+    if (autoFocus && !locked && window.matchMedia("(pointer: fine)").matches) ref.current?.focus({ preventScroll: true });
   }, [autoFocus, locked, draftKey, working]);
 
   function submit(e?: FormEvent) {

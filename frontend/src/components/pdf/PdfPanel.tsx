@@ -69,7 +69,7 @@ export default function PdfPanel() {
     setPages((p) => ({ ...p, [c.book]: c.pdf_page }));
     setCited((x) => ({ ...x, [c.book]: c }));
     bodyRef.current?.scrollTo({ top: 0 });
-    if (!sideBySide) requestAnimationFrame(() => rootRef.current?.focus());
+    if (!sideBySide) requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
   }, [target?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Measure the reading area (debounced, so resizing doesn't re-render the page every frame).

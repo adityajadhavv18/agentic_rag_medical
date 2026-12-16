@@ -3,7 +3,7 @@
  *   /chat                   new chat: empty state + composer. Sending = create the conversation, open it, ask.
  *   /chat/:conversationId   the thread: saved messages + the live run (thinking card / error card) + composer.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
@@ -89,54 +89,88 @@ function ConversationView({ id }: { id: string }) {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const atBottomRef = useRef(true);
+  /**
+   * Follow mode: while on, the view stays pinned to the newest content as it grows (the answer streaming in,
+   * then its sources and buttons). It turns off ONLY when the reader scrolls up themselves, and back on when
+   * they return to the bottom or press "jump to latest". (Checking "am I near the bottom?" on every scroll event
+   * isn't enough: growing content and our own scrolling make that check fail mid-stream, and following stops.)
+   */
+  const followRef = useRef(true);
+  const lastTopRef = useRef(0);
   const [atBottom, setAtBottom] = useState(true);
   const initialCount = useRef<number | null>(null);
 
   const data = detail.data;
   if (data && initialCount.current === null) initialCount.current = data.messages.length;
 
+  const pinToBottom = useCallback((smooth = false) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+    lastTopRef.current = el.scrollTop;
+  }, []);
+
   // Open at the newest message, without animation.
   useLayoutEffect(() => {
-    const el = scrollRef.current;
-    if (el && data) el.scrollTop = el.scrollHeight;
+    if (data) pinToBottom();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!data]);
 
-  // Keep following new content while the reader is at the bottom.
+  // Content grew (streamed text, a new card, sources appearing): follow it if in follow mode.
   useEffect(() => {
     const content = contentRef.current;
-    const el = scrollRef.current;
-    if (!content || !el) return;
+    if (!content) return;
     const ro = new ResizeObserver(() => {
-      if (atBottomRef.current) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      if (followRef.current) pinToBottom();
     });
     ro.observe(content);
     return () => ro.disconnect();
-  }, [!!data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [!!data, pinToBottom]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A new question always brings the view down.
+  // A new question always brings the view down and turns following on.
   useEffect(() => {
     if (!run?.startedAt) return;
-    atBottomRef.current = true;
+    followRef.current = true;
     setAtBottom(true);
-    const el = scrollRef.current;
-    el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [run?.startedAt]);
+    pinToBottom(true);
+  }, [run?.startedAt, pinToBottom]);
+
+  // When did the READER last scroll (wheel, trackpad, touch, scrollbar, keyboard)? Only a scroll they made may
+  // switch following off; any other movement (e.g. Safari "revealing" a focused box) is undone.
+  const userScrollAt = useRef(0);
+  const markUserScroll = useCallback(() => {
+    userScrollAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    const keys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+    const onKey = (e: KeyboardEvent) => {
+      if (keys.has(e.key) && !(e.target as HTMLElement).closest("textarea, input")) markUserScroll();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [markUserScroll]);
 
   function onScroll() {
     const el = scrollRef.current;
     if (!el) return;
     const near = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
-    atBottomRef.current = near;
+    const movedUp = el.scrollTop < lastTopRef.current - 2; // growth below never moves scrollTop up
+    const byReader = Date.now() - userScrollAt.current < 1000;
+    if (movedUp && !near) {
+      if (byReader) followRef.current = false;
+      else if (followRef.current) {
+        pinToBottom(); // not the reader: put the view back where it was following
+        return;
+      }
+    } else if (near) followRef.current = true;
+    lastTopRef.current = el.scrollTop;
     if (near !== atBottom) setAtBottom(near);
   }
 
   function jumpToLatest() {
-    const el = scrollRef.current;
-    atBottomRef.current = true;
+    followRef.current = true;
     setAtBottom(true);
-    el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    pinToBottom(true);
   }
 
   if (detail.isPending) return <ThreadSkeleton />;
@@ -186,7 +220,14 @@ function ConversationView({ id }: { id: string }) {
       transition={{ duration: 0.25 }}
       className="relative flex h-full flex-col"
     >
-      <div ref={scrollRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div
+        ref={scrollRef}
+        onScroll={onScroll}
+        onWheel={markUserScroll}
+        onTouchMove={markUserScroll}
+        onPointerDown={markUserScroll}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+      >
         <div
           ref={contentRef}
           role="log"

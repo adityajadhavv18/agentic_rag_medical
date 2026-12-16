@@ -1,6 +1,6 @@
 // /login and /register: a centred card with email + password (min 8 characters).
 import { useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Loader2 } from "lucide-react";
 import { ApiError, MOCK } from "@/api";
@@ -131,17 +131,6 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             </form>
           </CardContent>
         </Card>
-
-        <p className="text-muted-foreground text-center text-sm">
-          {isLogin ? "No account yet? " : "Already have an account? "}
-          <Link
-            to={isLogin ? "/register" : "/login"}
-            state={from ? { from } : undefined}
-            className="text-primary font-medium underline-offset-4 hover:underline focus-visible:underline"
-          >
-            {isLogin ? "Create one" : "Log in"}
-          </Link>
-        </p>
 
         {MOCK && (
           <p className="text-muted-foreground text-center text-xs">

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, Loader2, RotateCw, Server, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnswerMarkdown } from "@/components/chat/Citations";
 import { AssistantShell, TurnCard } from "@/components/chat/MessageShell";
 import { StepTimeline } from "@/components/chat/StepTimeline";
 import type { Run } from "@/lib/runs";
@@ -18,11 +19,34 @@ function useTick(ms: number) {
   }, [ms]);
 }
 
+const NO_CITATIONS: never[] = [];
+const noop = () => {};
+
+/** The answer while it's being written: the same reading style as a finished answer, plus a blinking cursor.
+ *  [n] markers show as plain numbers until the final turn brings the citations (then they become chips). */
+function WritingCard({ run }: { run: Run }) {
+  return (
+    <AssistantShell label="Writing the answer">
+      <p className="text-muted-foreground mb-1.5 flex items-center gap-1.5 text-sm" aria-hidden>
+        <span className="bg-primary size-1.5 animate-pulse rounded-full" />
+        <span className="text-shimmer font-medium">Writing the answer</span>
+      </p>
+      <TurnCard>
+        <div className="answer-streaming">
+          <AnswerMarkdown text={run.draft} citations={NO_CITATIONS} onMarker={noop} />
+        </div>
+      </TurnCard>
+    </AssistantShell>
+  );
+}
+
 export function ThinkingCard({ run }: { run: Run }) {
   useTick(500);
   const now = Date.now();
   const elapsed = Math.max(0, Math.floor((now - run.startedAt) / 1000));
   const waking = now - run.lastEventAt >= WAKING_AFTER_MS;
+
+  if (run.draft) return <WritingCard run={run} />;
 
   return (
     <AssistantShell label="Working on your question">

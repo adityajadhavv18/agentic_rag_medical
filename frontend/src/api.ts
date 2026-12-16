@@ -178,6 +178,11 @@ function toStreamEvent(event: string, data: string): StreamEvent | null {
     return null;
   }
   if (event === "step") return { type: "step", step: json as StepEvent };
+  if (event === "delta") {
+    const text = (json as { text?: unknown }).text;
+    return typeof text === "string" && text ? { type: "delta", text } : null;
+  }
+  if (event === "reset") return { type: "reset" };
   if (event === "final") return { type: "final", turn: json as AssistantTurn };
   if (event === "error") {
     const message = (json as { message?: string }).message || "Something went wrong while answering. Please try again.";
@@ -222,7 +227,7 @@ async function stream(path: string, body: unknown, { onEvent, signal }: StreamOp
         const ev = toStreamEvent(raw.event, raw.data);
         if (!ev) continue;
         onEvent(ev);
-        if (ev.type !== "step") return; // `final` and `error` end the stream
+        if (ev.type === "final" || ev.type === "error") return; // these two end the stream
       }
     }
   } finally {

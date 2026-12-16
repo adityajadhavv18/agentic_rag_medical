@@ -28,6 +28,8 @@ interface RunBase {
   conversationId: string;
   status: "running" | "error";
   steps: StepRow[];
+  /** The answer as it's being written ("" until the first piece arrives; cleared on each new attempt). */
+  draft: string;
   error?: string;
   /** Time of the last step/final/error event (pings never touch it): drives the 8 s "waking up" hint. */
   lastEventAt: number;
@@ -100,6 +102,31 @@ export function clearRun(conversationId: string) {
 
 // ---------- events ----------
 
+/*
+ * Answer text arrives a few characters at a time. Re-rendering the thread for every piece would be wasteful, so
+ * pieces are gathered and applied about 25 times a second (smooth to the eye, light on the page).
+ */
+const pending = new Map<string, { controller: AbortController; text: string; timer: ReturnType<typeof setTimeout> }>();
+const DELTA_MS = 40;
+
+function bufferDelta(id: string, controller: AbortController, text: string) {
+  const p = pending.get(id);
+  if (p && p.controller === controller) {
+    p.text += text;
+    return;
+  }
+  if (p) clearTimeout(p.timer);
+  pending.set(id, { controller, text, timer: setTimeout(() => flushDelta(id, controller), DELTA_MS) });
+}
+
+function flushDelta(id: string, controller: AbortController) {
+  const p = pending.get(id);
+  if (!p || p.controller !== controller) return;
+  clearTimeout(p.timer);
+  pending.delete(id);
+  update(id, controller, (r) => applyEvent(r, { type: "delta", text: p.text }));
+}
+
 function applyEvent(r: Run, ev: StreamEvent): Run {
   const now = Date.now();
   if (ev.type === "step") {
@@ -122,6 +149,8 @@ function applyEvent(r: Run, ev: StreamEvent): Run {
     }
     return { ...r, steps, lastEventAt: now };
   }
+  if (ev.type === "delta") return { ...r, draft: r.draft + ev.text, lastEventAt: now };
+  if (ev.type === "reset") return { ...r, draft: "", lastEventAt: now };
   if (ev.type === "error") return { ...r, status: "error", error: ev.message, lastEventAt: now };
   return { ...r, lastEventAt: now };
 }
@@ -197,7 +226,11 @@ async function runStream(qc: QueryClient, run: Run, send: (opts: api.StreamOptio
       signal: controller.signal,
       onEvent: (ev) => {
         if (ev.type === "final") got.turn = ev.turn;
-        else update(id, controller, (r) => applyEvent(r, ev));
+        else if (ev.type === "delta") bufferDelta(id, controller, ev.text);
+        else {
+          flushDelta(id, controller); // keep order: text before the next step / reset / error
+          update(id, controller, (r) => applyEvent(r, ev));
+        }
       },
     });
     if (got.turn) {
@@ -236,6 +269,7 @@ export function startMessage(qc: QueryClient, conversationId: string, text: stri
     text,
     status: "running",
     steps: [],
+    draft: "",
     lastEventAt: now,
     startedAt: now,
     controller: new AbortController(),
@@ -259,6 +293,7 @@ export function startClarify(qc: QueryClient, conversationId: string, cardId: st
     answers,
     status: "running",
     steps: [],
+    draft: "",
     lastEventAt: now,
     startedAt: now,
     controller: new AbortController(),

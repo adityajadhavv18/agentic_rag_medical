@@ -3,7 +3,8 @@ import { AndromedaMark } from "@/components/AndromedaMark";
 import { cn } from "@/lib/utils";
 
 export const APP_NAME = "Andromeda";
-export const TAGLINE = "Answers from your four MBBS textbooks, with page citations";
+// A personal dedication (shown under the name on the login page and the welcome screen).
+export const TAGLINE = "Made with love for my favourite future doctor";
 
 export function AppLogo({
   className,

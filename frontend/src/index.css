@@ -282,6 +282,32 @@
   }
 }
 
+/* Blinking cursor at the end of an answer that's still being written (after the last line of text, also
+   inside a list's last item). */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+.answer-streaming .answer-prose > :last-child:not(ul):not(ol):not(table)::after,
+.answer-streaming .answer-prose > ul:last-child > li:last-child::after,
+.answer-streaming .answer-prose > ol:last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 0.12em;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--primary);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
 /* Stars around the Andromeda mark (hero use). */
 @keyframes logo-twinkle {
   0%,

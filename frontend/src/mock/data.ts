@@ -162,7 +162,7 @@ export const ANSWERS: { match: RegExp; script: AnswerScript }[] = [
 ];
 
 export const GREETING_TEXT =
-  "Hi! I'm your MBBS study assistant. I answer from four textbooks: Park's PSM, Khurana Ophthalmology, " +
+  "Hi! I'm Andromeda, your MBBS study assistant. I answer from four textbooks: Park's PSM, Khurana Ophthalmology, " +
   "Dhingra ENT and Bardale Forensic Medicine. What would you like to ask?";
 export const REFUSAL_TEXT =
   "Sorry, I can only answer questions from Park's PSM, Khurana Ophthalmology, Dhingra ENT and Bardale Forensic " +
