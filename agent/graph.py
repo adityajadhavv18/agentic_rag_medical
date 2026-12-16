@@ -48,6 +48,8 @@ sys.path.insert(0, str(ROOT / "agent"))
 import prompts as PR  # noqa: E402
 import tools as T  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
+from langchain_core.runnables import RunnableConfig  # noqa: E402
+from langgraph.config import get_stream_writer  # noqa: E402
 from langgraph.graph import END, START, StateGraph  # noqa: E402
 from langgraph.types import interrupt  # noqa: E402
 
@@ -189,8 +191,19 @@ def retrieve(state: AgentState) -> dict:
     return {"chunks": r["chunks"], "route": ["retrieve"], "steps": s}
 
 
-def answer(state: AgentState) -> dict:
-    a = T.answer_from(state["question"], state["chunks"])
+def _live_text(config: RunnableConfig | None):
+    """The live app (backend runner) asks for the answer text as it's written: configurable stream_answer=True.
+    Then each answer attempt starts with a "reset" and sends its text as "delta" events on the custom stream.
+    Evaluations don't set it, so they make the plain, unchanged call."""
+    if not ((config or {}).get("configurable") or {}).get("stream_answer"):
+        return None
+    write = get_stream_writer()
+    write({"type": "reset"})
+    return lambda piece: write({"type": "delta", "text": piece})
+
+
+def answer(state: AgentState, config: RunnableConfig | None = None) -> dict:
+    a = T.answer_from(state["question"], state["chunks"], _live_text(config))
     idk = T.is_idk(a["answer"])
     s = step(state, "answer", "answer", idk=idk, decision="'I don't know' -> CRAG round" if idk else "answered -> end",
              answer=a["answer"], citations=a["citations"], finish=a["finish"], s=a["answer_s"],
@@ -199,14 +212,14 @@ def answer(state: AgentState) -> dict:
             "route": ["answer"], "steps": s}
 
 
-def crag(state: AgentState) -> dict:
+def crag(state: AgentState, config: RunnableConfig | None = None) -> dict:
     fx = T.corrective_round(state["question"], state["chunks"])
     s = step(state, "crag", "corrective_search", searches=fx["searches"], new_chunks=fx["new_chunks"],
              pool=fx["pool"], rerank_order=fx["order"], rerank_json_ok=fx["rerank_json_ok"],
              top5=[{"chunk_id": c["chunk_id"], "book_id": c["book_id"], "stamp": c["stamp"]} for c in fx["chunks"]],
              rewrite_s=fx["rewrite"]["s"], rerank_s=fx["rerank_s"], tokens_in=fx["tokens_in"],
              tokens_out=fx["tokens_out"])
-    a = T.answer_from(state["question"], fx["chunks"])
+    a = T.answer_from(state["question"], fx["chunks"], _live_text(config))
     idk = T.is_idk(a["answer"])
     s += step(state, "crag", "answer_again", idk=idk, decision="still 'I don't know' -> end" if idk else "answered",
               answer=a["answer"], citations=a["citations"], s=a["answer_s"], tokens_in=a["tokens_in"],

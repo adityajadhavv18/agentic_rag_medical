@@ -58,9 +58,39 @@ def search_textbooks(question: str) -> dict:
     return R._finish(question, pool, seeds, ms, R.TOP_K)
 
 
-def answer_from(question: str, chunks: list[dict]) -> dict:
+def answer_from(question: str, chunks: list[dict], on_text=None) -> dict:
+    """on_text given (live app): stream the answer text to it as it's written; otherwise the plain call
+    (evaluations)."""
     cl, model = llm()
-    return A.answer_one(cl, model, question, chunks)
+    if on_text is None:
+        return A.answer_one(cl, model, question, chunks)
+    return A.answer_one_stream(cl, model, question, chunks, IdkGuard(on_text))
+
+
+_IDK_STARTS = ("i don't know", "i do not know")
+
+
+class IdkGuard:
+    """Streams answer text on, except an "I don't know" answer (the CRAG trigger, is_idk): its opening words are
+    held back until they can no longer turn into "I don't know", so a not-found reply never flashes on screen
+    before the careful re-search replaces it."""
+
+    def __init__(self, on_text):
+        self.on_text, self.held, self.state = on_text, "", "hold"  # hold -> pass | drop
+
+    def __call__(self, piece: str):
+        if self.state == "pass":
+            self.on_text(piece)
+            return
+        if self.state == "drop":
+            return
+        self.held += piece
+        norm = " ".join(self.held.split()).lower().replace("’", "'")
+        if any(norm.startswith(s) for s in _IDK_STARTS):
+            self.state = "drop"  # it IS "I don't know": show nothing; the step timeline carries on
+        elif not any(s.startswith(norm) for s in _IDK_STARTS):
+            self.state = "pass"  # can no longer become "I don't know": release what was held
+            self.on_text(self.held)
 
 
 def corrective_round(question: str, top5: list[dict]) -> dict:

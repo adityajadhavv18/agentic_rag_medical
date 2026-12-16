@@ -19,7 +19,7 @@ BOOKS = {"park_psm": "Park's Preventive and Social Medicine (public health, epid
 BOOK_LIST = "\n".join(f"- {v}" for v in BOOKS.values())
 BOOK_SHORT = "Park's PSM, Khurana Ophthalmology, Dhingra ENT and Bardale Forensic Medicine"
 
-GREETING = (f"Hi! I'm your MBBS study assistant. I answer from four textbooks: {BOOK_SHORT}. "
+GREETING = (f"Hi! I'm Andromeda, your MBBS study assistant. I answer from four textbooks: {BOOK_SHORT}. "
             "What would you like to ask?")
 REFUSAL = (f"Sorry, I can only answer questions from {BOOK_SHORT}. This question is outside those books.")
 UNCLEAR = (f"Sorry, I still couldn't match your question to {BOOK_SHORT}. Please ask a specific question "

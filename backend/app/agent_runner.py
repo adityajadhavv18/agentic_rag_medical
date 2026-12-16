@@ -11,6 +11,8 @@ One turn = one TurnJob:
     and the number of live answers is limited by the GPU, not by threads. Events sent:
         event: step   {"node", "label", "status": "running"}               a node started
         event: step   {"node", "label", "status": "done", "detail", "ms"}  it finished
+        event: reset  {}                     an answer attempt starts: clear any partial text shown so far
+        event: delta  {"text"}               the next piece of the answer as gpt-oss writes it (2026-12-16)
         event: final  AssistantTurn                                         saved as an assistant message
         event: error  {"message"}
     plus ": ping" comments every 10 s while a node is busy (keeps proxies from closing the connection).
@@ -261,10 +263,17 @@ class TurnJob:
 
     def _work(self):
         cfg, steps, started = AgentRunner.cfg(self.conv_id), [], {}
+        cfg["configurable"]["stream_answer"] = True  # answer text as it's written (graph._live_text)
         try:
-            for ev in runner.graph.stream(self.input, cfg, stream_mode="tasks"):
+            for mode, ev in runner.graph.stream(self.input, cfg, stream_mode=["tasks", "custom"]):
                 if self.cancel.is_set():
                     raise Cancelled
+                if mode == "custom":  # answer text: "reset" starts an attempt, "delta" is the next piece
+                    if ev.get("type") == "delta" and ev.get("text"):
+                        self._put(("delta", {"text": ev["text"]}))
+                    elif ev.get("type") == "reset":
+                        self._put(("reset", {}))
+                    continue
                 node, label = ev["name"], LABELS.get(ev["name"])
                 if "triggers" in ev:  # a node started
                     started[ev["id"]] = time.perf_counter()

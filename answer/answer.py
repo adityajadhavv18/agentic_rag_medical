@@ -101,6 +101,36 @@ def answer_one(cl, model: str, question: str, chunks: list[dict]) -> dict:
                            "chunk_id": chunks[n - 1]["chunk_id"]} for n in cited]}
 
 
+def answer_one_stream(cl, model: str, question: str, chunks: list[dict], on_text) -> dict:
+    """answer_one, streamed (live app, 2026-12-16): the same prompt and settings, but the visible answer text is
+    passed to on_text(piece) as gpt-oss writes it (its hidden reasoning is never passed on). Returns exactly
+    what answer_one returns. answer_one itself is unchanged, so all evaluations still describe the same call."""
+    ctx = "\n\n".join(f"[{i}] {block(c)}" for i, c in enumerate(chunks, start=1))
+    t = time.perf_counter()
+    stream = cl.chat.completions.create(
+        model=model, temperature=0, max_tokens=MAX_TOKENS, reasoning_effort="low",
+        messages=[{"role": "system", "content": ANSWER_SYSTEM},
+                  {"role": "user", "content": f"Passages:\n\n{ctx}\n\nQuestion: {question}"}],
+        stream=True, stream_options={"include_usage": True})
+    parts, finish, usage = [], None, None
+    for ch in stream:
+        if ch.usage is not None:
+            usage = ch.usage
+        if not ch.choices:
+            continue
+        piece = ch.choices[0].delta.content  # visible text only; reasoning arrives in another field
+        if piece:
+            parts.append(piece)
+            on_text(piece)
+        finish = ch.choices[0].finish_reason or finish
+    text = "".join(parts).strip()
+    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(chunks)})
+    return {"answer": text, "finish": finish, "answer_s": round(time.perf_counter() - t, 2),
+            "tokens_in": usage.prompt_tokens if usage else None, "tokens_out": usage.completion_tokens if usage else None,
+            "citations": [{"n": n, "book_id": chunks[n - 1]["book_id"], "pages": pages(chunks[n - 1]),
+                           "chunk_id": chunks[n - 1]["chunk_id"]} for n in cited]}
+
+
 def grade_one(cl, model: str, question: str, reference: str, answer: str) -> float:
     r = cl.chat.completions.create(
         model=model, temperature=0, max_tokens=3,
