@@ -15,18 +15,29 @@ export function AssistantMessage({
   conversationId,
   run,
   animate,
+  onMoreDetail,
 }: {
   message: Message;
   conversationId: string;
   run: Run | undefined;
   animate: boolean;
+  /** Show "More detail" under this answer (ChatPage decides when). */
+  onMoreDetail?: () => void;
 }) {
   const turn = message.turn;
   if (!turn) return null;
 
   switch (turn.kind) {
     case "answer":
-      return <AnswerCard message={message} turn={turn} conversationId={conversationId} animate={animate} />;
+      return (
+        <AnswerCard
+          message={message}
+          turn={turn}
+          conversationId={conversationId}
+          animate={animate}
+          onMoreDetail={onMoreDetail}
+        />
+      );
 
     case "idk":
       return (
@@ -37,7 +48,7 @@ export function AssistantMessage({
               <p className="text-answer text-foreground/85 font-serif">{turn.text}</p>
             </div>
           </TurnCard>
-          <MessageActions message={message} conversationId={conversationId} copyText={turn.text} steps={turn.steps} />
+          <MessageActions message={message} conversationId={conversationId} copyText={turn.text} />
         </AssistantShell>
       );
 
@@ -77,11 +88,13 @@ function AnswerCard({
   turn,
   conversationId,
   animate,
+  onMoreDetail,
 }: {
   message: Message;
   turn: AnswerTurn;
   conversationId: string;
   animate: boolean;
+  onMoreDetail?: () => void;
 }) {
   const pdf = usePdfPanel();
   const [flash, setFlash] = useState<{ n: number; key: number } | null>(null);
@@ -115,7 +128,7 @@ function AnswerCard({
         <AnswerMarkdown text={turn.text} citations={turn.citations} onMarker={onMarker} />
         <SourcesRow citations={turn.citations} flash={flash} onOpen={pdf.open} idPrefix={idPrefix} />
       </TurnCard>
-      <MessageActions message={message} conversationId={conversationId} copyText={copyText} steps={turn.steps} />
+      <MessageActions message={message} conversationId={conversationId} copyText={copyText} onMoreDetail={onMoreDetail} />
     </AssistantShell>
   );
 }

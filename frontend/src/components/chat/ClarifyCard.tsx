@@ -1,6 +1,7 @@
 /**
  * "Help me understand your question": 1-3 questions, each with 2-4 options + "Other" (multi-select).
- * Ticking "Other" shows a text box (required). "Continue" stays disabled until every question has a pick.
+ * Ticking "Other" shows a text box (required) and means "none of these": it clears and locks that question's
+ * offered options, so only the typed answer is sent. "Continue" stays disabled until every question has a pick.
  * After submitting, the card turns read-only and shows the picks; the answer streams in below it.
  */
 import { useId, useState } from "react";
@@ -53,6 +54,10 @@ export function ClarifyCard({
   function toggle(q: ClarifyQuestion, option: string, on: boolean) {
     setPicks((p) => {
       const cur = p[q.id] ?? [];
+      // "Other" means "none of these": ticking it clears the offered options (they're locked while it's on),
+      // so only the typed answer goes ahead. Unticking it unlocks them again.
+      if (option === OTHER) return { ...p, [q.id]: on ? [OTHER] : [] };
+      if (cur.includes(OTHER)) return p; // locked while "Other" is ticked
       // keep the options in the order they were offered
       const next = q.options.filter((o) => (o === option ? on : cur.includes(o)));
       return { ...p, [q.id]: next };
@@ -186,18 +191,24 @@ function QuestionBlock({
               </div>
             );
           }
+          // While "Other" is ticked, the offered options are locked (greyed out, can't be ticked).
+          const locked = otherOn && o !== OTHER;
           return (
             <label
               key={o}
               htmlFor={id}
+              aria-disabled={locked || undefined}
+              title={locked ? "Untick “Other” to choose this" : undefined}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-[background-color,border-color,box-shadow,transform] duration-150",
-                "hover:border-primary/40 hover:bg-accent/60 active:scale-[0.99]",
+                "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-[background-color,border-color,box-shadow,transform,opacity] duration-150",
                 "has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:ring-[3px]",
+                locked
+                  ? "cursor-not-allowed border-dashed opacity-45"
+                  : "hover:border-primary/40 hover:bg-accent/60 active:scale-[0.99]",
                 on && "border-primary/50 bg-primary/[0.06] shadow-sm",
               )}
             >
-              <Checkbox id={id} checked={on} onCheckedChange={(v) => onToggle(o, v === true)} />
+              <Checkbox id={id} checked={on} disabled={locked} onCheckedChange={(v) => onToggle(o, v === true)} />
               <span className={cn(on && "font-medium")}>{o}</span>
             </label>
           );

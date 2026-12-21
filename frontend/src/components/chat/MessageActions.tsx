@@ -1,20 +1,20 @@
 /**
  * Under an answer / "I don't know": copy, thumbs up/down (down opens an optional comment), "Search the web",
- * and "Show steps". Web results appear in a box clearly marked as NOT from the textbooks.
+ * and "More detail" (only where the page offers it: see ChatPage). Web results appear in a box clearly marked
+ * as NOT from the textbooks.
  */
 import { useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, Copy, ExternalLink, Globe, Loader2, ThumbsDown, ThumbsUp, TriangleAlert } from "lucide-react";
+import { Check, Copy, ExternalLink, Globe, ListPlus, Loader2, ThumbsDown, ThumbsUp, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import * as api from "@/api";
-import { StepTimeline } from "@/components/chat/StepTimeline";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { patchMessage } from "@/lib/cache";
 import { cn } from "@/lib/utils";
-import type { Message, Step, WebSearch } from "@/types";
+import type { Message, WebSearch } from "@/types";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -55,18 +55,18 @@ export function MessageActions({
   message,
   conversationId,
   copyText,
-  steps,
+  onMoreDetail,
 }: {
   message: Message;
   conversationId: string;
   copyText: string;
-  steps: Step[];
+  /** Given only when "More detail" should show (the latest answer, not itself a "more detail" reply). */
+  onMoreDetail?: () => void;
 }) {
   const qc = useQueryClient();
   const [copied, setCopied] = useState(false);
   const [commenting, setCommenting] = useState(false);
   const [comment, setComment] = useState("");
-  const [showSteps, setShowSteps] = useState(false);
   const [webError, setWebError] = useState<string | null>(null);
   const [showWeb, setShowWeb] = useState(!!message.web_results);
 
@@ -180,16 +180,14 @@ export function MessageActions({
           </Button>
         )}
 
-        {steps.length > 0 && (
+        {onMoreDetail && (
           <Button
             variant="ghost"
             size="sm"
-            className="text-muted-foreground hover:text-foreground h-8 gap-1 px-2.5"
-            aria-expanded={showSteps}
-            onClick={() => setShowSteps((v) => !v)}
+            className="text-primary hover:text-primary hover:bg-primary/10 h-8 gap-1.5 px-2.5 font-medium"
+            onClick={onMoreDetail}
           >
-            {showSteps ? "Hide steps" : "Show steps"}
-            <ChevronDown className={cn("size-4 transition-transform duration-200", showSteps && "rotate-180")} />
+            <ListPlus className="size-4" /> More detail
           </Button>
         )}
       </div>
@@ -222,14 +220,6 @@ export function MessageActions({
                   Send
                 </Button>
               </div>
-            </div>
-          </Reveal>
-        )}
-
-        {showSteps && (
-          <Reveal key="steps">
-            <div className="bg-muted/40 mt-2 rounded-xl border px-4 py-3">
-              <StepTimeline steps={steps.map((s) => ({ ...s, status: "done" as const }))} />
             </div>
           </Reveal>
         )}

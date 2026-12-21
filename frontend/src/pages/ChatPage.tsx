@@ -18,6 +18,7 @@ import { ErrorCard, FinishingCard, ThinkingCard } from "@/components/chat/Status
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getDraft, NEW_CHAT_KEY, setDraft } from "@/lib/drafts";
+import { isMoreDetailRequest, MORE_DETAIL_TEXT } from "@/lib/more-detail";
 import { clearRun, retryRun, startMessage, stopRun, titleFrom, useRun } from "@/lib/runs";
 import type { Conversation, ConversationDetail } from "@/types";
 
@@ -186,11 +187,29 @@ function ConversationView({ id }: { id: string }) {
   const first = initialCount.current ?? 0;
 
   // One flat, index-keyed list so the optimistic question bubble becomes the saved one without re-animating.
+  // "More detail" goes only under the newest message, when it's a real answer that wasn't itself a
+  // "more detail" reply, and only while nothing is running or waiting (no loops; see lib/more-detail.ts).
+  const lastIndex = messages.length - 1;
+  const offerMoreDetail =
+    !run &&
+    !working &&
+    !locked &&
+    messages[lastIndex]?.turn?.kind === "answer" &&
+    !isMoreDetailRequest(messages[lastIndex - 1]?.text);
+  const askMoreDetail = () => startMessage(qc, id, MORE_DETAIL_TEXT);
+
   const items: ReactNode[] = messages.map((m, i) =>
     m.role === "user" ? (
       <UserBubble key={i} text={m.text ?? ""} animate={i >= first} />
     ) : (
-      <AssistantMessage key={i} message={m} conversationId={id} run={run} animate={i >= first} />
+      <AssistantMessage
+        key={i}
+        message={m}
+        conversationId={id}
+        run={run}
+        animate={i >= first}
+        onMoreDetail={offerMoreDetail && i === lastIndex ? askMoreDetail : undefined}
+      />
     ),
   );
   const last = messages.at(-1);

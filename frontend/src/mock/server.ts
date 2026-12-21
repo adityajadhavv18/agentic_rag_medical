@@ -16,6 +16,7 @@
  * Demo login: demo@example.com / demo12345
  */
 import type { AssistantTurn, Citation, ClarifyAnswer, ClarifyQuestion, Message, Step, StepEvent } from "../types";
+import { isMoreDetailRequest } from "../lib/more-detail";
 import {
   ANSWERS,
   BOOK_TITLES,
@@ -516,8 +517,10 @@ function startTurn(conv: MockConversation, text: string, signal?: AbortSignal | 
       }
 
       // Follow-up ("what about complications?") -> rewritten question about the last topic.
-      const topic = FOLLOW_UP_RE.test(q) ? lastTopic(conv) : null;
-      const rewritten = topic ? rewriteFollowUp(text, topic) : null;
+      // "More detail" button, or a typed follow-up: rewritten into a full question about the last topic.
+      const moreDetail = isMoreDetailRequest(text);
+      const topic = FOLLOW_UP_RE.test(q) || moreDetail ? lastTopic(conv) : null;
+      const rewritten = topic ? (moreDetail ? `Explain ${topic} in more detail.` : rewriteFollowUp(text, topic)) : null;
       const script = findAnswer(rewritten ?? q);
 
       if (!script && words.length <= 2) {
