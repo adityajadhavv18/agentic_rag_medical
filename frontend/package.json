@@ -8,7 +8,8 @@
     "dev:mock": "vite --mode mock",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:surf": "node scripts/sync-surf.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",
@@ -27,7 +28,8 @@
     "react-router-dom": "^7.18.7",
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

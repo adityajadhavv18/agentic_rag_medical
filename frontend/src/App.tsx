@@ -6,6 +6,7 @@ import { RedirectIfAuthed, RequireAuth } from "@/lib/auth";
 const AuthPage = lazy(() => import("@/pages/AuthPage"));
 const ChatLayout = lazy(() => import("@/components/layout/ChatLayout"));
 const ChatPage = lazy(() => import("@/pages/ChatPage"));
+const SurfPage = lazy(() => import("@/pages/SurfPage"));
 
 function PageFallback() {
   return (
@@ -29,6 +30,8 @@ export default function App() {
             <Route path="/chat" element={<ChatPage />} />
             <Route path="/chat/:conversationId" element={<ChatPage />} />
           </Route>
+          {/* Study-break game: full screen, outside the chat layout. */}
+          <Route path="/surf" element={<SurfPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/chat" replace />} />
       </Routes>

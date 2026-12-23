@@ -1,16 +1,16 @@
 /**
  * Left column: "New chat", the conversations grouped Today / Previous 7 days / Older (rename + delete on hover
- * or keyboard focus; delete asks first), and at the bottom the user's email, theme menu and logout.
+ * or keyboard focus; delete asks first), and at the bottom the user's email and a Settings button (surf break, theme, log out).
  */
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useMatch, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { Check, LogOut, PanelLeftClose, Pencil, RotateCw, SquarePen, Trash2, X } from "lucide-react";
+import { Check, PanelLeftClose, Pencil, RotateCw, SquarePen, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import * as api from "@/api";
 import { AppLogo } from "@/components/AppLogo";
-import { ThemeMenu } from "@/components/ThemeMenu";
+import { SettingsMenu } from "@/components/SettingsMenu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -98,7 +98,7 @@ export function Sidebar({
   onClose?: () => void;
   onCollapse?: () => void;
 }) {
-  const { email, logout } = useAuth();
+  const { email } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const currentId = useMatch("/chat/:conversationId")?.params.conversationId;
@@ -256,15 +256,7 @@ export function Sidebar({
         ) : (
           <Skeleton className="mx-1.5 h-4 flex-1" />
         )}
-        <ThemeMenu align="end" />
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="ghost" size="icon" className="hover:text-destructive size-8" aria-label="Log out" onClick={logout}>
-              <LogOut />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>Log out</TooltipContent>
-        </Tooltip>
+        <SettingsMenu onNavigate={onNavigate} />
         </div>
       </div>
 
