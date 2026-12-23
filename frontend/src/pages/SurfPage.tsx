@@ -45,7 +45,7 @@ export default function SurfPage() {
         }
         const started = performance.now();
         const wait = () => {
-          if (game!.ready() || performance.now() - started > MAX_WAIT_MS) {
+          if (game!.isReady() || performance.now() - started > MAX_WAIT_MS) {
             timers.push(window.setTimeout(reveal, SETTLE_MS));
             return;
           }
