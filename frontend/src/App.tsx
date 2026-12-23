@@ -18,7 +18,7 @@ function PageFallback() {
   );
 }
 
-export default function App() {
+xport default function App() {
   return (
     <Suspense fallback={<PageFallback />}>
       <Routes>
