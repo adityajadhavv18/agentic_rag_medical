@@ -14,6 +14,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAuth } from "@/lib/auth";
 import { useTheme, type ThemeChoice } from "@/lib/theme";
+import { loadSurfPage } from "@/lib/surf";
 import { cn } from "@/lib/utils";
 
 const THEMES: { value: ThemeChoice; label: string; icon: typeof Sun }[] = [
@@ -48,7 +49,8 @@ export function SettingsMenu({ onNavigate }: { onNavigate?: () => void }) {
   const { choice, setChoice } = useTheme();
 
   return (
-    <DropdownMenu>
+    // Opening the menu starts downloading the game, so "Surf break" opens faster.
+    <DropdownMenu onOpenChange={(open) => open && void loadSurfPage()}>
       <Tooltip>
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>

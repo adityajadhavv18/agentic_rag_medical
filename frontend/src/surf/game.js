@@ -11,7 +11,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), damp = (a, b, k, dt) => 
 const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2)), R = (a = 1) => (Math.random() - 0.5) * 2 * a;
 const VIEWS = [{ name: "Follow", dist: 8.2, high: 0.24 }, { name: "Close", dist: 4.6, high: 0.16 }, { name: "Wide", dist: 17, high: 0.3 }, { name: "Drone", dist: 34, high: 0.62 }];
 
-/** Puts the game inside `host` (any sized element). Returns { dispose }. */
+/** Puts the game inside `host` (any sized element). Returns { ready, dispose }. */
 export function mountSurf(host, { onExit } = {}) {
   const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
@@ -294,6 +294,8 @@ export function mountSurf(host, { onExit } = {}) {
   raf = requestAnimationFrame(frame);
 
   return {
+    /** True once the sky has finished painting (the world then fades in). */
+    ready: () => tileN >= TILES,
     debug: { scene, renderer, seaNear, seaFar, land, G, orbit, keys, advance, draw, goTo, phi: (v) => (startPhi = v), cam, at, scale: () => scale, ready: () => tileN >= TILES },
     dispose() {
       dead = true; cancelAnimationFrame(raf); ro.disconnect(); audio.dispose(); ui.dispose(); for (const [n, f] of winEv) removeEventListener(n, f); document.removeEventListener("visibilitychange", onVis);

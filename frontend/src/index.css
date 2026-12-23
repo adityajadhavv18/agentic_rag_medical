@@ -319,6 +319,27 @@
   }
 }
 
+/* Surf break loader: rings spreading out like ripples, and the wave icon gently bobbing. */
+@keyframes surf-ripple {
+  from {
+    transform: scale(0.55);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+@keyframes surf-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+}
+
 /* Text with a soft light sweeping across it ("Working on it…"). */
 @utility text-shimmer {
   background-image: linear-gradient(

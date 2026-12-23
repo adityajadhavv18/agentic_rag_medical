@@ -53,7 +53,7 @@ export function makeUi(host, on) {
   <section class="panel" data-p="done"><h2>Break's over</h2><p class="sum"></p><div class="row"><button class="go" data-a="more">Surf 3 more minutes</button><button data-a="menu">Finish</button></div></section>`;
   host.appendChild(el);
   const $ = (s) => el.querySelector(s); let min = 5, spot = "wave", muted = false, tt, qt, oldT;
-  if (on.exit) for (const r of el.querySelectorAll(".panel .row")) { const b = document.createElement("button"); b.textContent = "Back to studying"; b.onclick = on.exit; r.append(b); }
+  if (on.exit) for (const p of el.querySelectorAll(".panel")) { const r = p.querySelector(".go").parentElement, b = document.createElement("button"); b.textContent = "Back to studying"; b.onclick = on.exit; r.append(b); }
   const show = (p) => { if (p) $(".toast").classList.remove("on");
     el.querySelectorAll(".panel").forEach((n) => n.classList.toggle("on", n.dataset.p === p)); el.classList.toggle("play", !p);
     if (p) $(`.panel[data-p=${p}] .go`).focus({ preventScroll: true }); else document.activeElement?.blur?.();
