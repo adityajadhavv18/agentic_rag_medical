@@ -18,7 +18,6 @@ Output (step 5): data/clean/blocks/<book_id>.jsonl (one block per paragraph / ta
   data/clean/readable/<book_id>.md for reading by eye; checks -> data/clean/check.json.
 """
 
-import html
 import json
 import random
 import re

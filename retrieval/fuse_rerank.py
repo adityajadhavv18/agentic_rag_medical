@@ -232,7 +232,7 @@ def print_table(title: str, summ: dict):
         print(f"{name:22}{a['recall@5']:>10.3f}{a['recall@20']:>11.3f}{a['mrr']:>8.3f}"
               f"{s['xb_both_books@5']:>11.2f}{s['xb_both_books@20']:>12.2f}")
     cats = list(next(iter(summ.values()))["by_category"])
-    print(f"  recall@5 by category: " + " | ".join(f"{c}" for c in cats))
+    print("  recall@5 by category: " + " | ".join(f"{c}" for c in cats))
     for name, s in summ.items():
         print(f"  {name:20}" + "".join(f"{s['by_category'][c]['recall@5']:>9.2f}" for c in cats))
 

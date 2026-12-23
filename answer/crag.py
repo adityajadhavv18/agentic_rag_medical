@@ -28,7 +28,6 @@ data/answers/crag_<mode>.json (questions, both answers, searches; git-ignored).
 """
 
 import json
-import re
 import statistics
 import sys
 import time

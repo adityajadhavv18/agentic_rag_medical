@@ -7,7 +7,6 @@ every 90 s (faulthandler) so the log shows exactly where it is stuck.
 """
 
 import time
-from pathlib import Path
 
 import modal
 

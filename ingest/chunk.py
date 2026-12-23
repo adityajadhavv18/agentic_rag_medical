@@ -26,7 +26,7 @@ import html
 import json
 import random
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path

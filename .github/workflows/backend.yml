@@ -1,0 +1,21 @@
+# CI for the Python code (backend, agent, retrieval, ingest...): on every push or pull request
+# that touches a .py file, GitHub runs ruff with the rules in pyproject.toml ([tool.ruff.lint]).
+# It only reads the code: no packages installed, no databases, GPU or API keys needed.
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.py", "pyproject.toml", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["**/*.py", "pyproject.toml", ".github/workflows/backend.yml"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      # Same ruff version as on the Mac, so both always agree.
+      - run: uvx ruff@0.17.8 check --output-format github .

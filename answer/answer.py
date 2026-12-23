@@ -33,7 +33,6 @@ import statistics
 import subprocess
 import sys
 import time
-from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -182,7 +181,6 @@ def run(mode: str):
           f"of the ${HARD_STOP} hard stop", flush=True)
     if spent["gptoss"] + spent["qwen"] + (0.9 if mode == "tune" else 0.3) > HARD_STOP:
         sys.exit("   projected spend would pass the hard stop: not started")
-    since = time.time()
 
     # 1. answer model: reranks then answers, all concurrent
     P.warm("gptoss")
@@ -197,7 +195,7 @@ def run(mode: str):
     print(f"1. {len(items)} retrievals in {rerank_wall:.0f}s, {len(items)} answers in {answer_wall:.0f}s "
           f"({WORKERS} at a time)", flush=True)
     if mode == "tune":
-        stop("gptoss", t0 - 60)  # t0, not since: a warm container from the smoke run must be stopped too
+        stop("gptoss", t0 - 60)  # from t0: a warm container from the smoke run must be stopped too
 
     results = []
     for it, rt, a in zip(items, rets, ans):

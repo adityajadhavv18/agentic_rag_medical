@@ -20,7 +20,7 @@ paper table can point at the exact source. Prints the mix by category, type and 
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 from eval_harness import load_golden

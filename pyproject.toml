@@ -28,3 +28,9 @@ dependencies = [
 
 [tool.uv.sources]
 eval-harness = { path = "../eval_harness", editable = true }
+
+# Lint (also run by CI, .github/workflows/backend.yml): only the rules that catch real breakage,
+# i.e. pyflakes (undefined names, unused imports/variables) and syntax errors. Style rules can be
+# added later, one group at a time.
+[tool.ruff.lint]
+select = ["F", "E9"]

@@ -12,7 +12,6 @@ the 12 vague ones (should be gated), and the other 28 of the intent set (reporte
 The short rule won and now lives in agent/graph.py (short_no_question). Results: results/phase13_agent_tune.json["clarify_gate_check"] (ids + numbers).
 """
 
-import json
 import statistics
 import sys
 from collections import Counter

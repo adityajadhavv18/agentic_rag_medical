@@ -292,7 +292,7 @@ def run(mode: str):
                                     for x in d["recall@5_by_category"].values()))
     n_q = {v: [len(refs[(it.id, v)]["searches"]) for it in items] for v in VARIANTS if v != "orig"}
     books = {v: sum(s["book"] != "any" for it in items for s in refs[(it.id, v)]["searches"]) for v in n_q}
-    print(f"refined queries per question (mean): " + ", ".join(f"{v} {statistics.mean(n):.2f}" for v, n in n_q.items()))
+    print("refined queries per question (mean): " + ", ".join(f"{v} {statistics.mean(n):.2f}" for v, n in n_q.items()))
     print(f"GPU this step ${cost['gptoss']:.3f}, phase total ${cost['phase_total']:.3f} of ${HARD_STOP} (cold start {boot_s:.0f}s)")
 
     write_readable(TRACES / f"step1_{mode}.md", items, refs, infos, rows)
