@@ -8,7 +8,6 @@ Needs Qdrant and Neo4j running (the agent's search) and the repo-root .env (gpt-
 """
 
 import logging
-import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -30,7 +29,7 @@ async def lifespan(app: FastAPI):
     runner.stop()
 
 
-app = FastAPI(title="MBBS Study Assistant API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="MBBS Study Assistant API", version="0.1.1", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_credentials=False,
                    allow_methods=["*"], allow_headers=["Authorization", "Content-Type", "Range"],
                    expose_headers=["Accept-Ranges", "Content-Range", "Content-Length"])  # PDF.js range loading
