@@ -6,6 +6,8 @@ const CSS = `
 .sg h2{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
 .sg p{margin:0 0 22px;max-width:36ch;font-size:17px;text-shadow:0 1px 14px #04203a99}
 .sg .panel{position:absolute;left:0;bottom:0;width:100%;padding:clamp(20px,5vw,64px);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;background:linear-gradient(#04182a00,#04182ab8);padding-top:140px}
+.sg.dark .panel{background:linear-gradient(#0a071f00,#0a071fc4)}
+.sg.dark button[aria-pressed=true],.sg.dark button.go{color:#1c1440}.sg.dark button.go:hover{background:#e6d9ff}
 .sg .panel.on{opacity:1;visibility:visible}
 .sg .panel.on>*{pointer-events:auto}
 .sg .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -39,13 +41,14 @@ export function makeUi(host, on) {
   const el = document.createElement("div"); el.className = "sg";
   const keys = touch
     ? "<span>Left thumb steers</span><span>Right thumb looks around</span>"
-    : "<span><kbd>←</kbd><kbd>→</kbd>steer</span><span><kbd>↑</kbd><kbd>↓</kbd>faster, slower</span><span><kbd>Space</kbd>jump</span><span><kbd>Drag</kbd>look around</span><span><kbd>C</kbd>camera</span><span><kbd>R</kbd>next big wave</span><span><kbd>B</kbd>breathing guide</span><span><kbd>M</kbd>sound</span><span><kbd>P</kbd>pause</span>";
+    : "<span><kbd>←</kbd><kbd>→</kbd>steer</span><span><kbd>↑</kbd><kbd>↓</kbd>faster, slower</span><span><kbd>Space</kbd>jump</span><span><kbd>Drag</kbd>look around</span><span><kbd>C</kbd>camera</span><span><kbd>R</kbd>next big wave</span><span><kbd>N</kbd>day or night</span><span><kbd>B</kbd>breathing guide</span><span><kbd>M</kbd>sound</span><span><kbd>P</kbd>pause</span>";
   el.innerHTML = `<style>${CSS}</style>
-  <div class="hud"><span class="clock"></span><div class="row"><button data-a="wave">Big wave</button><button data-a="view">Camera</button><button data-a="breath" aria-pressed="false">Breathe</button><button data-a="mute" aria-pressed="false">Mute</button><button data-a="pause">Pause</button></div></div>
+  <div class="hud"><span class="clock"></span><div class="row"><button data-a="wave">Big wave</button><button data-a="view">Camera</button><button data-a="night" aria-pressed="false">Night</button><button data-a="breath" aria-pressed="false">Breathe</button><button data-a="mute" aria-pressed="false">Mute</button><button data-a="pause">Pause</button></div></div>
   <div class="toast" role="status"><b></b><span></span></div><div class="breath" aria-hidden="true"></div>
   <div class="tip">${touch ? "Drag on the left to steer, on the right to look around." : "Steer with ← and →, drag to look around. Go anywhere: out to sea, or in to the beach."}</div>
   ${touch ? '<button class="hop" data-a="jump">Jump</button>' : ""}
   <section class="panel on" data-p="menu"><h1>Tideline</h1><p>An open ocean, and no way to fall. Choose where to start and how long a break you want.</p>
+    <div class="row pick" role="group" aria-label="Time of day"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Night</button></div>
     <div class="row pick" role="group" aria-label="Where to start">${[["wave", "Big wave"], ["beach", "Beach"], ["deep", "Deep sea"]].map(([k, n]) => `<button data-s="${k}" aria-pressed="${k === "wave"}">${n}</button>`).join("")}</div>
     <div class="row" role="group" aria-label="Break length">${[3, 5, 10, 0].map((m) => `<button data-m="${m}" aria-pressed="${m === 5}">${m ? m + " min" : "No timer"}</button>`).join("")}<button class="go" data-a="start">Paddle out</button></div><div class="keys">${keys}</div></section>
   <section class="panel" data-p="pause"><h2>Paused</h2><p>The ocean will wait for you. You can also start again somewhere else.</p>
@@ -65,8 +68,9 @@ export function makeUi(host, on) {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.m) { min = +b.dataset.m; el.querySelectorAll("[data-m]").forEach((n) => n.setAttribute("aria-pressed", n === b)); return; }
     if (b.dataset.s) { spot = b.dataset.s; el.querySelectorAll("[data-s]").forEach((n) => n.setAttribute("aria-pressed", n === b)); return; }
+    if (b.dataset.n) { on.night(b.dataset.n === "1"); return; }
     if (b.dataset.go) { on.spot(b.dataset.go); on.resume(); return; }
-    const a = b.dataset.a; if (a === "jump") on.jump(); if (a === "view") on.view(); if (a === "wave") on.wave();
+    const a = b.dataset.a; if (a === "jump") on.jump(); if (a === "view") on.view(); if (a === "wave") on.wave(); if (a === "night") on.night();
     if (a === "start") begin(min); if (a === "more") begin(3); if (a === "resume") on.resume(); if (a === "pause") on.pause();
     if (a === "menu") { show("menu"); on.menu(); } if (a === "mute") toggleMute(); if (a === "breath") toggleBreath();
     if (el.classList.contains("play")) b.blur();
@@ -77,6 +81,7 @@ export function makeUi(host, on) {
   let shown = "";
   return {
     show, toggleMute, toggleBreath,
+    night(v) { el.classList.toggle("dark", v); $("[data-a=night]").setAttribute("aria-pressed", v); el.querySelectorAll("[data-n]").forEach((n) => n.setAttribute("aria-pressed", (n.dataset.n === "1") === v)); },
     toast(a, b) { const t = $(".toast"); t.children[0].textContent = a; t.children[1].textContent = b; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); },
     done({ tube, air }) {
       const bits = []; if (tube > 1) bits.push(`${Math.round(tube)} seconds inside the tube`); if (air > 0) bits.push(`${air.toFixed(1)} seconds for your longest flight`);

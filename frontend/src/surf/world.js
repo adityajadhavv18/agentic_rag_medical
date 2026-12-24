@@ -18,6 +18,7 @@ const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return 
 
 const K = (2 * Math.PI) / COAST;
 export const coast = (z) => 85 * Math.sin(z * K + 0.6) + 32 * Math.sin(z * K * 3 + 2);
+coast.glsl = `85.*sin(z*${K.toFixed(8)}+.6)+32.*sin(z*${(K * 3).toFixed(8)}+2.)`; // the same line for shaders
 const pull = (x1) => smooth(-900, -60, x1);
 export const toWorld = (x1, z) => x1 + coast(z) * pull(x1);
 export function toFlat(x, z) { const c = coast(z); let a = x; for (let i = 0; i < 7; i++) a = x - c * pull(a); return a; }

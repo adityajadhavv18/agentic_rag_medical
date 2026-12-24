@@ -5,7 +5,7 @@ import { join } from "node:path";
 const from = join(import.meta.dirname, "../../../surf_game/src");
 const to = join(import.meta.dirname, "../src/surf");
 if (!existsSync(from)) throw new Error(`Surf game not found at ${from}`);
-for (const f of ["audio.js", "game.js", "land.js", "noise.js", "shaders.js", "surfer.js", "ui.js", "world.js"]) {
+for (const f of ["audio.js", "game.js", "land.js", "night.js", "noise.js", "shaders.js", "surfer.js", "ui.js", "world.js"]) {
   rmSync(join(to, f), { force: true });
   cpSync(join(from, f), join(to, f));
 }

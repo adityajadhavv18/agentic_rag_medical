@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { tileNoise } from "./noise.js";
-import { landVert, landFrag } from "./shaders.js";
-import { coast, COAST, smooth } from "./world.js";
+import { landVert, landFrag, palmShadeFrag } from "./shaders.js";
+import { makeFireflies } from "./night.js";
+import { coast, COAST, smooth, mix } from "./world.js";
 
 const GX = 200, GZ = 400, S = COAST / GZ; // 8 m height grid; x = metres inland, z = along the coast (repeats)
 const nA = tileNoise(21), nB = tileNoise(34);
@@ -29,7 +30,7 @@ function carve() {
     }
   }
   return (d, z) => {
-    const q = nA((z / COAST) * 60, d / 46, 60, 256), beach = d < 0 ? d * 0.055 : 2.6 * smooth(0, 42, d) + 1.7 * smooth(38, 70, d) + q * 0.5 * smooth(8, 50, d);
+    const q = nA((z / COAST) * 60, d / 46, 60, 256), beach = d < 0 ? d * 0.055 : 2.6 * smooth(0, 42, d) + 1.7 * smooth(38, 70, d) + q * mix(0.14, 0.5, smooth(48, 75, d)) * smooth(8, 50, d);
     return beach + (d > 0 && d < (GX - 2) * S ? Math.max(0, get(d / S, (((z / S) % GZ) + GZ) % GZ)[0]) : 0);
   };
 }
@@ -47,18 +48,31 @@ export function makeLand(uniforms) {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
   const ground = new THREE.ShaderMaterial({ vertexShader: landVert, fragmentShader: landFrag, uniforms, side: THREE.DoubleSide });
   const trees = (sway, low, leaf) => new THREE.ShaderMaterial({ vertexShader: landVert, fragmentShader: landFrag, uniforms, side: THREE.DoubleSide, defines: { TREES: "", SWAY: sway, LOW: low, LEAF: leaf } });
-  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), M = (x, y, z, s, sy) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, rnd() * 6.28), new THREE.Vector3(s, sy, s));
-  const palms = [], bush = [];
-  for (let i = 0; i < 900; i++) { const z = rnd() * COAST, d = 36 + rnd() ** 1.6 * 75; if (nA((z / COAST) * 24, 9.1, 24, 64) < -0.15) continue; const y = height(d, z); if (y > 2.6 && y < 14) { const s = 0.75 + rnd() * 0.7; palms.push(M(d + coast(z), y - 0.4, z, s, s)); } }
-  for (let i = 0; i < 2600; i++) { const z = rnd() * COAST, d = 58 + rnd() ** 1.7 * 520, y = height(d, z); if (y < 4) continue; const s = 3 + rnd() * 4.6; bush.push(M(d + coast(z), y - s * 0.25, z, s, s * (0.8 + rnd() * 0.6))); }
-  const sets = [[palmGeo(), trees(".1", ".09", ".5"), palms], [bushGeo(), trees(".05", ".8", "2.1"), bush]], group = new THREE.Group();
+  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), M = (x, y, z, s, sy, turn = rnd() * 6.28) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, turn), new THREE.Vector3(s, sy, s));
+  // trees are kept in blocks along the coast: full detail in the blocks near you, light versions further off
+  const CH = 16, BL = COAST / CH, block = () => Array.from({ length: CH }, () => []), palms = [block(), block(), block()], bush = block(), shrub = block(), flies = [];
+  const put = (list, z, m) => list[Math.min(CH - 1, Math.floor(z / BL))].push(m), thick = (z) => nA((z / COAST) * 24, 9.1, 24, 64);
+  for (let i = 0; i < 1250; i++) { const z = rnd() * COAST, d = 34 + rnd() ** 1.7 * 78; if (thick(z) < -0.22) continue; const y = height(d, z); if (y > 2.4 && y < 14) { const s = 0.8 + rnd() * 0.65; put(palms[rnd() < 0.6 ? 0 : 1], z, M(d + coast(z), y - 0.4, z, s, s)); if (rnd() < 0.3) flies.push([d + coast(z) - 3, y + 0.8 + rnd() * 3, z]); } }
+  // a few palms lean far out over the sand, towards the water
+  for (let i = 0; i < 70; i++) { const z = (i + rnd() * 0.8) * (COAST / 70), d = 27 + rnd() * 9, s = 0.85 + rnd() * 0.45; put(palms[2], z, M(d + coast(z), height(d, z) - 0.35, z, s, s, Math.PI + (rnd() - 0.5) * 1.7)); }
+  for (let i = 0; i < 3600; i++) { const z = rnd() * COAST, d = 66 + rnd() ** 1.7 * 560, y = height(d, z); if (y < 4) continue; const s = 3 + rnd() * 4.6; put(bush, z, M(d + coast(z), y - s * 0.25, z, s, s * (0.8 + rnd() * 0.6))); }
+  for (let i = 0; i < 2600; i++) { const z = rnd() * COAST, d = 41 + rnd() ** 1.5 * 34 - 7 * thick(z), y = height(d, z), s = (0.9 + rnd() * 1.5) * (0.75 + smooth(40, 62, d) * 0.9); put(shrub, z, M(d + coast(z), y - 0.15, z, s, s * (0.75 + rnd() * 0.5))); }
+  const fine = [palmGeo(0), palmGeo(1), palmGeo(2)], plain = palmGeo(0, true), leafy = shrubGeo(), dome = bushGeo(3), lump = bushGeo(1), palmMat = trees(".1", ".09", ".5"), bushMat = trees(".05", ".8", "2.1"), shrubMat = trees(".12", ".55", ".7");
+  const shadeMat = new THREE.ShaderMaterial({ vertexShader: landVert, fragmentShader: palmShadeFrag, uniforms, side: THREE.DoubleSide, defines: { SHADOW: "", SWAY: ".1" }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });
+  const group = new THREE.Group(), blocks = [], glow = [];
+  const inst = (geo, mat, list) => { const m = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((t, i) => m.setMatrixAt(i, t)); m.computeBoundingSphere(); return m; };
   for (let n = 0; n < 3; n++) {
     const part = new THREE.Group(); part.add(new THREE.Mesh(g, ground));
-    for (const [geo, mat, list] of sets) { const m = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((t, i) => m.setMatrixAt(i, t)); m.computeBoundingSphere(); part.add(m); }
-    group.add(part);
+    for (let b = 0; b < CH; b++) {
+      const near = [], far = [], all = palms.flatMap((p) => p[b]); palms.forEach((p, i) => { if (p[b].length) { near.push(inst(fine[i], palmMat, p[b])); const sh = inst(fine[i], shadeMat, p[b]); sh.boundingSphere.radius += 40; sh.renderOrder = 3; near.push(sh); } });
+      if (all.length) far.push(inst(plain, palmMat, all)); if (shrub[b].length) near.push(inst(leafy, shrubMat, shrub[b])); if (shrub[b].length) far.push(inst(lump, bushMat, shrub[b])); if (bush[b].length) { near.push(inst(dome, bushMat, bush[b])); far.push(inst(lump, bushMat, bush[b])); }
+      part.add(...near, ...far); blocks.push({ part, z: (b + 0.5) * BL, near, far });
+    }
+    const f = makeFireflies(uniforms, flies); f.frustumCulled = false; f.renderOrder = 7; glow.push(f); part.add(f); group.add(part);
   }
   /** Copies leapfrog along the coast so there is always land ahead and behind. */
   group.userData.scroll = (z) => { const b = Math.floor(z / COAST); group.children.forEach((p, i) => { p.position.z = (b + i - 1) * COAST; }); };
+  group.userData.detail = (x, z, night) => { for (const b of blocks) { const close = Math.hypot(b.part.position.z + b.z - z, Math.max(0, 40 + coast(z) - x)) < 520; for (const m of b.near) m.visible = close; for (const m of b.far) m.visible = !close; } for (const f of glow) f.visible = night; };
   group.userData.height = (x, z) => height(x - coast(z), z);
   return group;
 }
@@ -89,19 +103,29 @@ function soup() {
     geo() { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); return g; },
   };
 }
-function palmGeo() {
-  const { tri, geo } = soup(), bark = [0.15, 0.115, 0.075], mid = (t) => V(1.8 * t * t, 11 * t, 0);
-  for (let i = 0; i < 6; i++) for (let k = 0; k < 6; k++) { const P = (t, a) => mid(t).add(V(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.26 - 0.13 * t)), a = k * 1.0472, b = a + 1.0472, t = i / 6, u = (i + 1) / 6; tri(P(t, a), P(u, a), P(t, b), bark); tri(P(u, a), P(u, b), P(t, b), bark); }
-  const top = mid(1);
-  for (let f = 0; f < 15; f++) {
-    const a = f * 2.4, dir = V(Math.cos(a), 0, Math.sin(a)), side = V(-dir.z, 0, dir.x), L = 3.7 + (f % 4) * 0.35, lift = 2.4 - (f % 5) * 0.55, at = (t) => top.clone().addScaledVector(dir, L * t * (1 - 0.15 * t)).add(V(0, lift * t - (2.6 + (f % 3) * 0.5) * t * t, 0));
-    for (let i = 0; i < 9; i++) { const t = 0.08 + i * 0.1, w = 1.05 * Math.sin(Math.PI * (t * 0.85 + 0.12)), k = [0.042 + 0.025 * t, 0.098 + 0.022 * (f % 2), 0.02]; for (const s of [-1, 1]) tri(at(t), at(t + 0.085), at(t + 0.12).addScaledVector(side, s * w).add(V(0, -0.45 * w, 0)), k); }
+/** kind 0 = tall, 1 = curved, 2 = leaning out over the beach. `plain` = far fewer leaves, for the distance. */
+function palmGeo(kind, plain) {
+  const { tri, geo } = soup(), bark = [0.15, 0.115, 0.075], mid = [(t) => V(1.8 * t * t, 11.5 * t, 0), (t) => V(4.2 * t ** 1.4, 9.6 * t - 0.8 * t * t, 0), (t) => V(8.8 * t ** 0.9, 1.5 * t + 3.6 * t ** 2.6, 0)][kind], rings = plain ? 4 : 9, sides = plain ? 4 : 6;
+  for (let i = 0; i < rings; i++) for (let k = 0; k < sides; k++) { const P = (t, a) => { const c = mid(t), d = mid(t + 0.02).sub(mid(Math.max(0, t - 0.02))).normalize(), e = V(0, 0, 1), f = V().crossVectors(e, d), w = 0.27 - 0.13 * t + 0.12 * Math.exp(-t * 14) + (plain ? 0 : 0.012 * (i % 2)); return c.addScaledVector(e, Math.sin(a) * w).addScaledVector(f, Math.cos(a) * w); }, s = (Math.PI * 2) / sides, a = k * s, b = a + s, t = i / rings, u = (i + 1) / rings; tri(P(t, a), P(u, a), P(t, b), bark); tri(P(u, a), P(u, b), P(t, b), bark); }
+  const top = mid(1), fronds = plain ? 9 : 19, leaves = plain ? 4 : 13;
+  for (let f = 0; f < fronds; f++) {
+    const a = f * 2.4, dir = V(Math.cos(a), 0, Math.sin(a)), side = V(-dir.z, 0, dir.x), L = 3.9 + (f % 4) * 0.38, lift = 2.9 - (f / fronds) * 3.3, sag = 2.5 + (f % 3) * 0.55, at = (t) => top.clone().addScaledVector(dir, L * t * (1 - 0.17 * t)).add(V(0, lift * t - sag * t * t, 0));
+    for (let i = 0; i < leaves; i++) { const st = 0.92 / leaves, t = 0.06 + i * st, w = 1.12 * Math.sin(Math.PI * (t * 0.83 + 0.13)), k = [0.040 + 0.030 * t, 0.096 + 0.024 * (f % 2), 0.02]; for (const s of [-1, 1]) tri(at(t), at(t + st * (plain ? 1 : 0.78)), at(t + st * 1.5 + 0.03).addScaledVector(side, s * w).add(V(0, -0.42 * w - 0.1 * ((i * 7 + f) % 3), 0)), k); }
+  }
+  return geo();
+}
+/** Undergrowth: a low mound of separate leaves, so the edge of the beach is not made of smooth blobs. */
+function shrubGeo() {
+  const { tri, geo } = soup(), up = V(0, 1, 0);
+  for (let i = 0; i < 150; i++) {
+    const y = 1 - (i + 0.5) / 150, a = i * 2.39996, q = Math.sqrt(1 - y * y), out = V(q * Math.cos(a), y * 0.9 + 0.08, q * Math.sin(a)), k = 0.72 + 0.36 * rnd(), c = out.clone().multiplyScalar(k), dir = out.clone().add(V(rnd() - 0.5, rnd() * 0.7, rnd() - 0.5)).normalize(), side = V().crossVectors(dir, up).normalize().multiplyScalar(0.075 + 0.05 * rnd()), l = 0.26 + 0.24 * rnd(), m = c.clone().addScaledVector(dir, l * 0.45), e = c.clone().addScaledVector(dir, l).add(V(0, -0.09, 0)), t = rnd(), g = [0.032 + 0.030 * t * y, 0.080 + 0.055 * t * (0.4 + y), 0.016 + 0.012 * t];
+    tri(c, m.clone().add(side), e, g); tri(c, e, m.clone().sub(side), g);
   }
   return geo();
 }
 /** A tree crown: a lumpy dome, no trunk needed at this distance. */
-function bushGeo() {
-  const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position, c = [], n = [], v = V();
+function bushGeo(detail) {
+  const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position, c = [], n = [], v = V();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + 0.42 * nA(v.x * 2.4 + 30, v.z * 2.4 + v.y * 2 + 30, 256, 256) + 0.3 * nB(v.x * 5 + 30, v.y * 5 + v.z * 3 + 30, 256, 256); n.push(v.x, v.y, v.z); v.multiplyScalar(k); if (v.y < -0.3) v.y = -0.3; p.setXYZ(i, v.x, v.y, v.z); const t = Math.max(0, v.y); c.push(0.030 + 0.022 * t, 0.066 + 0.036 * t, 0.015); }
   g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); return g;
 }

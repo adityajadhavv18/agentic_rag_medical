@@ -3,6 +3,7 @@ import { water, front, state, face, toWorld, toFlat, coast, smooth, mix, LAM, C,
 import * as S from "./shaders.js";
 import { noiseTexture, puffTexture } from "./noise.js";
 import { makeLand, makeRocks, ROCKS } from "./land.js";
+import { galaxyFrag, discFrag, GALAXY, nebulaFrag, galaxyFrame, makeStars, skyDir } from "./night.js";
 import { makeSurfer } from "./surfer.js";
 import { makeAudio } from "./audio.js";
 import { makeUi } from "./ui.js";
@@ -12,18 +13,18 @@ const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a
 const VIEWS = [{ name: "Follow", dist: 8.2, high: 0.24 }, { name: "Close", dist: 4.6, high: 0.16 }, { name: "Wide", dist: 17, high: 0.3 }, { name: "Drone", dist: 34, high: 0.62 }];
 
 /** Puts the game inside `host` (any sized element). Returns { ready, dispose }. */
-export function mountSurf(host, { onExit } = {}) {
+export function mountSurf(host, { onExit, night: startNight } = {}) {
   const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
   renderer.autoClear = false; renderer.setClearColor(0x0a2a3c, 1); const canvas = renderer.domElement; host.appendChild(canvas);
   Object.assign(canvas.style, { position: "absolute", inset: 0, width: "100%", height: "100%", touchAction: "none", display: "block" });
 
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.25, 12000), sun = vec(-0.70, 0.47, -0.54).normalize(), noise = noiseTexture();
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.25, 12000), daySun = vec(-0.70, 0.47, -0.54).normalize(), sun = daySun.clone(), noise = noiseTexture();
   const rtOpts = { type: THREE.HalfFloatType, depthBuffer: false }, tile = (n) => new THREE.WebGLRenderTarget(n, n, { ...rtOpts, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8 });
   const rip = [tile(256), tile(256)], shadeRt = new THREE.WebGLRenderTarget(256, 256, { depthBuffer: false });
   const WS = 110, wakes = [0, 1].map(() => new THREE.WebGLRenderTarget(1024, 1024, rtOpts));
   const u = {
-    uSun: { value: sun }, uNoise: { value: noise }, uT: { value: 0 }, uZ: { value: 0 }, uClouds: { value: null }, uFade: { value: 0 }, uD1: { value: rip[0].texture }, uD2: { value: rip[1].texture },
+    uSun: { value: sun }, uKey: { value: vec(1, 0.81, 0.58) }, uNight: { value: 0 }, uMoon: { value: 1 }, uGal: { value: null }, uNeb: { value: null }, uGalM: { value: galaxyFrame() }, uPx: { value: 1 }, uDisc: { value: null }, uSpin: { value: 0 }, uMa: { value: [0, 1, 2].map(() => vec(0, 1, 0)) }, uMb: { value: [0, 1, 2].map(() => vec(0, 1, 0.1)) }, uMk: { value: [0, 1, 2].map(() => new THREE.Vector2()) }, uNoise: { value: noise }, uT: { value: 0 }, uZ: { value: 0 }, uClouds: { value: null }, uFade: { value: 0 }, uD1: { value: rip[0].texture }, uD2: { value: rip[1].texture },
     uWake: { value: null }, uWakeC: { value: vec(0, 0, WS) }, uShade: { value: shadeRt.texture }, uShadeM: { value: new THREE.Matrix4() }, uRocks: { value: ROCKS.map(() => new THREE.Vector4()) }, uPuff: { value: puffTexture() },
   };
 
@@ -41,18 +42,58 @@ export function mountSurf(host, { onExit } = {}) {
   const seaNear = strip([34, 14, 18, 44, 24], rows(280, 95, 5200), 4), seaFar = strip([9, 3, 4, 10, 6], rows(90, 160, 5200), 70, true);
   const land = makeLand(u), rocks = makeRocks(u); scene.add(land, rocks);
   const surfer = makeSurfer(u); surfer.root.scale.setScalar(1.06); scene.add(surfer.root);
-  { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ vertexShader: S.skyVert, fragmentShader: S.skyFrag, uniforms: u, side: THREE.BackSide, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); }
+  { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ vertexShader: S.skyVert, fragmentShader: S.skyFrag, uniforms: u, defines: { DOME: "" }, side: THREE.BackSide, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); }
+  const stars = makeStars(u); scene.add(stars);
 
   // ------------------------------------------------ off-screen pictures: clouds (once), ripples, board track, surfer's shadow
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
   const pass = (fragmentShader, uniforms) => new THREE.ShaderMaterial({ vertexShader: S.quadVert, fragmentShader, uniforms, depthTest: false, depthWrite: false });
   const paint = (mat, rt) => { quad.material = mat; renderer.setRenderTarget(rt); renderer.render(qs, flat); };
-  const CW = 3072, CH = 1024, TILES = 48, cloudRt = new THREE.WebGLRenderTarget(CW, CH, { ...rtOpts, wrapS: THREE.RepeatWrapping, generateMipmaps: false, minFilter: THREE.LinearMipmapLinearFilter }), cloudMat = pass(S.cloudFrag, { uSun: u.uSun });
-  cloudRt.scissorTest = true; u.uClouds.value = noise; let tileN = 0;
-  function paintClouds() {
-    if (tileN >= TILES) return; cloudRt.scissor.set((tileN % 12) * (CW / 12), Math.floor(tileN / 12) * (CH / 4), CW / 12, CH / 4);
-    if (tileN === TILES - 1) cloudRt.texture.generateMipmaps = true;
-    paint(cloudMat, cloudRt); if (++tileN === TILES) u.uClouds.value = cloudRt.texture;
+  // The skies are heavy to paint, so each is painted once, one small tile per frame: the one on show first, the other afterwards.
+  const small = matchMedia("(pointer: coarse)").matches, skyJob = (frag, w, h, nx, ny, wrap, use) => { const t = new THREE.WebGLRenderTarget(w, h, { ...rtOpts, wrapS: wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping, generateMipmaps: false, minFilter: THREE.LinearMipmapLinearFilter }); t.scissorTest = true; return { rt: t, mat: pass(frag, { uSun: { value: daySun } }), w, h, nx, ny, use, n: 0, all: nx * ny }; };
+  const skies = { day: [skyJob(S.cloudFrag, 3072, 1024, 12, 4, true, "uClouds")], night: [skyJob(galaxyFrag, small ? 512 : 1024, small ? 512 : 1024, 2, 2, false, "uGal"), skyJob(discFrag, small ? 1024 : 2048, small ? 1024 : 2048, 6, 4, false, "uDisc"), skyJob(nebulaFrag, small ? 1024 : 2048, small ? 512 : 1024, 6, 2, true, "uNeb")] };
+  for (const k of ["uClouds", "uGal", "uDisc", "uNeb"]) u[k].value = noise;
+  const painted = (k) => skies[k].every((j) => j.n >= j.all), skyReady = () => painted(night ? "night" : "day"), allPainted = () => painted("day") && painted("night");
+  function paintSky() {
+    const j = [...skies[night ? "night" : "day"], ...skies[night ? "day" : "night"]].find((x) => x.n < x.all); if (!j) return;
+    const w = j.w / j.nx, h = j.h / j.ny; j.rt.scissor.set(Math.floor((j.n % j.nx) * w), Math.floor(Math.floor(j.n / j.nx) * h), Math.ceil(w) + 1, Math.ceil(h) + 1);
+    if (j.n === j.all - 1) j.rt.texture.generateMipmaps = true;
+    paint(j.mat, j.rt); if (++j.n === j.all) u[j.use].value = j.rt.texture;
+  }
+
+  // ------------------------------------------------ day and night
+  let night = !!startNight, moonAz = -34, moonEl = 12, ridgeN = 0;
+  /** How high the mountains stand above the sea in one direction, in degrees. */
+  function ridgeAt(az) { const a = (az * Math.PI) / 180, dx = Math.cos(a), dz = Math.sin(a); let m = 0; for (let l = 60; l < 5200; l = l * 1.035 + 6) { const x = cam.position.x + dx * l, z = cam.position.z + dz * l; m = Math.max(m, (land.userData.height(x, z) - cam.position.y) / l); if (x > 1900) break; } return (Math.atan(m) * 180) / Math.PI; }
+  const moonRest = () => clamp((ridgeAt(moonAz - 1.5) + ridgeAt(moonAz) + ridgeAt(moonAz + 1.5)) / 3 + 1.5, 4.5, 19);
+  /** The moon starts just clear of a nearby ridge and then keeps to the skyline as you travel, so it never gets lost behind the land. */
+  function moon(dt, snap) {
+    if (!night) return;
+    if (snap) { let best = 1e9; for (let a = -60; a <= -36; a += 2) { const s = Math.abs(ridgeAt(a) - 13) + 0.14 * Math.abs(a + 48); if (s < best) { best = s; moonAz = a; } } moonEl = moonGoal = moonRest(); }
+    else if (ridgeN++ % 40 === 0) moonGoal = moonRest();
+    moonEl = damp(moonEl, moonGoal, 0.05, dt); skyDir(moonAz, moonEl, sun);
+  }
+  let moonGoal = 12;
+  function setNight(v) {
+    night = !!v; u.uNight.value = post.uniforms.uNight.value = night ? 1 : 0; stars.visible = night; if (night) u.uKey.value.set(0.26, 0.29, 0.42); else { u.uKey.value.set(1, 0.81, 0.58); sun.copy(daySun); }
+    moon(0, true); post.uniforms.uDim.value = 0; ui.night(night);
+  }
+  // Shooting stars: now and then a long one across the sky, and between them small faint ones that slip out of the galaxy.
+  const TURN = 240; // seconds for Andromeda to turn once
+  const gM = galaxyFrame().elements, gAt = (x, y) => vec(GALAXY.x + gM[0] * x + gM[1] * y, GALAXY.y + gM[3] * x + gM[4] * y, GALAXY.z + gM[6] * x + gM[7] * y).normalize();
+  const mets = [0, 1, 2].map((i) => ({ t: 1, wait: [9, 3, 7][i], life: 1, tail: 0.42, a: vec(), b: vec() }));
+  function meteors(dt) {
+    if (!night) return;
+    mets.forEach((m, i) => {
+      if (m.t >= 1 && (m.wait -= dt) < 0) {
+        m.t = 0;
+        if (!i) { const az = -82 + R(55), el = 22 + Math.random() * 26, s = Math.random() < 0.5 ? -1 : 1; m.wait = 14 + Math.random() * 18; m.life = 0.95; m.a = skyDir(az, el); m.b = skyDir(az + s * (14 + Math.random() * 12), el - 7 - Math.random() * 7); }
+        else { // starts on the disc and heads outwards
+          const a = Math.random() * 6.283, r = 0.12 + Math.random() * 0.22, l = 0.13 + Math.random() * 0.12, x = Math.cos(a) * r, y = Math.sin(a) * r * 0.45 + x * 0.35, d = a + R(0.35); m.wait = 8 + Math.random() * 11; m.life = 1.3 + Math.random() * 0.6; m.a = gAt(x, y); m.b = gAt(x + Math.cos(d) * l, y + Math.sin(d) * l); }
+      }
+      const k = u.uMk.value[i]; if (m.t >= 1) return void k.set(0, 1);
+      m.t += dt / m.life; const h = Math.min(1, m.t); u.uMb.value[i].lerpVectors(m.a, m.b, h).normalize(); u.uMa.value[i].lerpVectors(m.a, m.b, Math.max(0, h - m.tail)).normalize(); k.set(Math.sin(Math.PI * h) * (i ? 0.55 : 2.2), i ? 2.6e6 : 1.6e6);
+    });
   }
   let seed = 9; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
   /** Random small waves with a wind direction; each one keeps the speed physics gives a wave of its length. */
@@ -86,7 +127,7 @@ export function mountSurf(host, { onExit } = {}) {
       let best = null; for (let k = -900; k < 400; k++) { const f = front(k, G.t); if (f.xc > -640 || f.xc < -790) continue; best = f; break; }
       if (!best) { G.t += 4; return goTo2(); }
       placeOn(best);
-    } else if (spot === "beach") { G.z = 130; G.x = toWorld(-75, G.z); G.yaw = -0.9; G.v = 6; } else { G.x = -2350; G.z = 1250; G.yaw = Math.PI + 0.5; G.v = 10; }
+    } else if (spot === "beach") { G.z = 130; G.x = toWorld(-75, G.z); G.yaw = night ? -1.12 : -0.9; G.v = 6; } else { G.x = -2350; G.z = 1250; G.yaw = night ? -1.15 : Math.PI + 0.5; G.v = 10; }
     settle();
   }
   let startPhi = -1.6;
@@ -95,14 +136,14 @@ export function mountSurf(host, { onExit } = {}) {
     const c0 = f.r2 * PEAKS; let z = c0; for (let i = 0; i < 700; i++) { z = c0 - i; if (state(f, z).phi < startPhi) break; }
     const s = state(f, z); G.z = z; G.x = toWorld(f.xc + s.bend + s.W * 0.5, z); G.yaw = -Math.PI / 2; G.v = 13;
   }
-  function settle() { const w = at(G.x, G.z); G.w = w; G.y = w.y; pos.set(G.x, G.y, G.z); nrm.copy(slope(G.x, G.z, w.y)); camYaw = G.yaw; orbit.yaw = orbit.high = 0; wc.fresh = true; for (const p of P) p.life = 0; placeCam(1, true); }
+  function settle() { const w = at(G.x, G.z); G.w = w; G.y = w.y; pos.set(G.x, G.y, G.z); nrm.copy(slope(G.x, G.z, w.y)); camYaw = G.yaw; orbit.yaw = orbit.high = 0; wc.fresh = true; for (const p of P) p.life = 0; placeCam(1, true); moon(0, true); }
 
   // ------------------------------------------------ controls
   const keys = new Set(), stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, look = { id: null, x: 0, y: 0 };
   const jump = () => { if (G.mode === "ride" && !G.air && G.stand > 0.6) G.hop = true; };
   const down = (e) => {
     if (e.target.closest?.("button") && ["Space", "Enter"].includes(e.code)) return; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (e.repeat) return; keys.add(e.code);
-    if (e.code === "Space") jump(); if (e.code === "KeyC") nextView(); if (e.code === "KeyM") ui.toggleMute(); if (e.code === "KeyB") ui.toggleBreath(); if (e.code === "KeyP" || e.code === "Escape") togglePause(); if (e.code === "KeyR" && G.mode === "ride") catchWave();
+    if (e.code === "Space") jump(); if (e.code === "KeyC") nextView(); if (e.code === "KeyM") ui.toggleMute(); if (e.code === "KeyN") setNight(!night); if (e.code === "KeyB") ui.toggleBreath(); if (e.code === "KeyP" || e.code === "Escape") togglePause(); if (e.code === "KeyR" && G.mode === "ride") catchWave();
   };
   const up = (e) => keys.delete(e.code), blur = () => { keys.clear(); stick.id = look.id = null; stick.dx = stick.dy = 0; if (G.mode === "ride") togglePause(); }, onVis = () => document.hidden && blur();
   const pdown = (e) => { const r = host.getBoundingClientRect(); if (e.pointerType === "touch" && e.clientX - r.left < r.width / 2) Object.assign(stick, { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }); else Object.assign(look, { id: e.pointerId, x: e.clientX, y: e.clientY }); };
@@ -120,7 +161,7 @@ export function mountSurf(host, { onExit } = {}) {
   const audio = makeAudio();
   const ui = makeUi(host, {
     start(min, spot) { Object.assign(G, { left: min ? min * 60 : Infinity, tubeSum: 0, bestAir: 0 }); if (spot !== G.spot || G.mode === "menu") { goTo(spot); post.uniforms.uDim.value = 0; } G.mode = "ride"; audio.start(); audio.pause(false); },
-    spot(s) { goTo(s); post.uniforms.uDim.value = 0; }, resume: () => togglePause(), pause: () => togglePause(), jump, view: nextView, wave: catchWave, mute: (v) => audio.mute(v), menu() { G.mode = "menu"; audio.pause(false); }, exit: onExit,
+    spot(s) { goTo(s); post.uniforms.uDim.value = 0; }, resume: () => togglePause(), pause: () => togglePause(), jump, view: nextView, wave: catchWave, mute: (v) => audio.mute(v), night: (v) => setNight(v ?? !night), menu() { G.mode = "menu"; audio.pause(false); }, exit: onExit,
   });
   function togglePause() { if (G.mode === "ride") { G.mode = "pause"; audio.pause(true); ui.show("pause"); } else if (G.mode === "pause") { G.mode = "ride"; audio.pause(false); ui.show(null); last = performance.now(); } }
 
@@ -220,16 +261,17 @@ export function mountSurf(host, { onExit } = {}) {
     const v = VIEWS[orbit.view], tall = clamp(1.25 - cam.aspect, 0, 0.7), menu = G.mode === "menu", w = G.w, s = w.s, onWave = s.steep * smooth(-3, 2, w.d) * (1 - smooth(s.W * 1.6, s.W * 3, w.d)); orbit.idle += dt;
     if (orbit.idle > 4 && look.id === null && !menu) { orbit.yaw = damp(orbit.yaw, 0, 0.7, dt); orbit.high = damp(orbit.high, 0, 0.7, dt); }
     // on a wave, look slightly into it so the face and the breaking lip stay in view
-    const into = onWave * 0.30 * (Math.sin(G.yaw) < 0 ? -1 : 1) * (G.tube > 0.3 ? 0.3 : 1);
-    let yaw = G.yaw + into * Math.abs(Math.sin(G.yaw)); if (menu) yaw = G.yaw - 0.75 + 0.25 * Math.sin(G.t * 0.07); camYaw = snap ? yaw : camYaw + wrap(yaw - camYaw) * (1 - Math.exp(-(G.air ? 1.1 : 2.3) * dt));
+    const into = onWave * (night ? 0.14 : 0.30) * (Math.sin(G.yaw) < 0 ? -1 : 1) * (G.tube > 0.3 ? 0.3 : 1);
+    let yaw = G.yaw + into * Math.abs(Math.sin(G.yaw)); if (menu) yaw = night ? G.yaw + 0.42 + 0.16 * Math.sin(G.t * 0.05) : G.yaw - 0.75 + 0.25 * Math.sin(G.t * 0.07); camYaw = snap ? yaw : camYaw + wrap(yaw - camYaw) * (1 - Math.exp(-(G.air ? 1.1 : 2.3) * dt));
     const dist = (v.dist + tall * 4 + (G.air ? 2.4 : 0) + (menu ? 5 : 0)) * orbit.zoom * mix(1, 0.72, G.tube * (orbit.view < 2 ? 1 : 0)), high = clamp(v.high + orbit.high - G.tube * 0.12 - (G.air ? 0.16 : 0) - (menu ? 0.08 : 0), -0.25, 1.35), a = camYaw + orbit.yaw;
     const want = vec(pos.x - Math.cos(a) * Math.cos(high) * dist, pos.y + 1.1 + Math.sin(high) * dist, pos.z - Math.sin(a) * Math.cos(high) * dist);
     const k = snap ? 1 : 1 - Math.exp(-dt * 7), slip = snap ? 1 : 1 - Math.exp(-dt * 9);
     // follow the surfer's own motion exactly, smooth only the offset; this keeps the picture steady at speed
     if (!snap) { eye.x += pos.x - lastPos.x; eye.z += pos.z - lastPos.z; eye.y += (pos.y - lastPos.y) * 0.55; aim.x += pos.x - lastPos.x; aim.z += pos.z - lastPos.z; aim.y += (pos.y - lastPos.y) * 0.7; } lastPos.copy(pos);
-    eye.lerp(want, k); const ahead = orbit.idle < 4 ? 0.8 : 3.2; aim.lerp(vec(pos.x + Math.cos(a) * ahead, pos.y + 1.5 + (G.air ? 0 : onWave * 0.9 * (orbit.view === 1 ? 0.4 : 1)), pos.z + Math.sin(a) * ahead), slip);
-    const cw = at(eye.x, eye.z); if (cw.s.c > 0.5 && cw.d > 0 && cw.d < cw.s.W * 1.15 && eye.y < cw.s.A * 1.1) { const pull = clamp(cw.d, cw.s.W * 0.38, cw.s.W * 0.80) - cw.d; eye.x += pull * (snap ? 1 : 1 - Math.exp(-6 * dt)); eye.y = Math.min(eye.y, Math.max(cw.s.A * 0.72, pos.y + 1)); }
+    eye.lerp(want, k); const ahead = orbit.idle < 4 ? 0.8 : 3.2; aim.lerp(vec(pos.x + Math.cos(a) * ahead, pos.y + 1.5 + (night ? (dist * 0.11 + 0.3) * (1 - G.tube) : 0) + (G.air ? 0 : onWave * 0.9 * (orbit.view === 1 ? 0.4 : 1)), pos.z + Math.sin(a) * ahead), slip);
+    const cw = at(eye.x, eye.z); if (cw.s.c > 0.5 && cw.d > 0 && cw.d < cw.s.W * 1.15 && eye.y < cw.s.A * 1.1) { const pull = clamp(cw.d, cw.s.W * 0.38, cw.s.W * 0.80) - cw.d; eye.x += pull * (snap ? 1 : 1 - Math.exp(-6 * dt)); eye.y = mix(eye.y, Math.min(eye.y, Math.max(cw.s.A * 0.72, pos.y + 1)), snap ? 1 : 1 - Math.exp(-7 * dt)); }
     eye.y = Math.max(eye.y, at(eye.x, eye.z).y + 0.85, land.userData.height(eye.x, eye.z) + 1.6);
+    if (!snap) eye.y = Math.max(eye.y, prevEye.y - 16 * dt); // never drops with a jolt when a crest passes under it
     if (dt > 0 && !snap) camV.lerp(vec().subVectors(eye, prevEye).divideScalar(dt), 0.2); prevEye.copy(eye);
     cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(aim); roll = damp(roll, calmMotion || menu ? 0 : -G.turn * 0.055, 3, dt); cam.rotateZ(roll);
     fov = snap ? 60 : damp(fov, 58 + tall * 14 + clamp((G.v - 12) * 0.9, -2, 11) + G.tube * 12, 2.2, dt); cam.fov = fov; cam.updateProjectionMatrix();
@@ -241,15 +283,15 @@ export function mountSurf(host, { onExit } = {}) {
     const bank = G.air ? G.turn * 0.25 : G.turn * 0.36 * smooth(4, 12, G.v) * G.stand; Y.copy(nrm).applyAxisAngle(fwd, clamp(bank, -0.72, 0.72)); Z.copy(fwd).negate(); X.crossVectors(Y, Z).normalize(); Y.crossVectors(Z, X).normalize(); M4.makeBasis(X, Y, Z); Q.setFromRotationMatrix(M4);
     if (G.air) { Q.multiply(new THREE.Quaternion().setFromAxisAngle(vec(0, 1, 0), -G.air.spin)); Q.multiply(new THREE.Quaternion().setFromAxisAngle(vec(0, 0, 1), 0.35 * Math.sin(clamp(G.air.t * 1.6, 0, 3.14)))); }
     surfer.root.quaternion.slerp(Q, 1 - Math.exp(-(G.air ? 15 : 14) * dt)); surfer.root.position.copy(pos).addScaledVector(nrm, 0.035);
-    const s = G.w.s, line = pos.y + 1 - (s.A - Math.max(G.w.d, 0) * (sun.y / -sun.x)), shaded = G.air ? 1 : mix(1, smooth(-2.5, 1.5, line), s.steep * (G.w.d > 0 ? 1 : 0));
+    const s = G.w.s, line = pos.y + 1 - (s.A - Math.max(G.w.d, 0) * (sun.y / -sun.x)), shaded = G.air || night ? 1 : mix(1, smooth(-2.5, 1.5, line), s.steep * (G.w.d > 0 ? 1 : 0));
     G.warm = damp(G.warm, mix(0.34, 1, shaded), 5, dt); surfer.lit.value = G.warm;
     surfer.pose({ crouch: G.crouch, turn: clamp(G.turn * 0.62, -1, 1), look: clamp(G.turn * 0.7, -1, 1), air: G.air ? smooth(0, 0.35, G.air.t) : 0, grab: G.air ? smooth(0.35, 0.8, G.air.t) * smooth(0, 5, G.air.vy + 7) : 0, tube: G.tube, stand: smooth(0, 1, G.stand), stroke: G.stroke, t: G.t, push: G.push }, dt);
   }
 
   // ------------------------------------------------ drawing
-  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), post = pass(S.postFrag, { uTex: { value: rt.texture }, uRes: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2(0.5, 0.4) }, uSunUv: { value: vec() }, uBlur: { value: 0 }, uWet: { value: 0 }, uT: u.uT, uDim: { value: 0 } });
+  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), post = pass(S.postFrag, { uTex: { value: rt.texture }, uRes: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2(0.5, 0.4) }, uSunUv: { value: vec() }, uBlur: { value: 0 }, uWet: { value: 0 }, uT: u.uT, uDim: { value: 0 }, uNight: { value: 0 } });
   const maxScale = Math.min(devicePixelRatio || 1, 1.5); let scale = maxScale;
-  function resize() { renderer.setPixelRatio(scale); renderer.setSize(Math.max(2, host.clientWidth), Math.max(2, host.clientHeight), false); const b = renderer.getDrawingBufferSize(new THREE.Vector2()); rt.setSize(b.x, b.y); post.uniforms.uRes.value.copy(b); cam.aspect = b.x / b.y; cam.updateProjectionMatrix(); }
+  function resize() { renderer.setPixelRatio(scale); renderer.setSize(Math.max(2, host.clientWidth), Math.max(2, host.clientHeight), false); const b = renderer.getDrawingBufferSize(new THREE.Vector2()); rt.setSize(b.x, b.y); post.uniforms.uRes.value.copy(b); u.uPx.value = Math.min(b.y / 675, b.x / 640); cam.aspect = b.x / b.y; cam.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
   let frames = 0, slow = 0, raf = 0, last = performance.now(), dead = false;
   /**
@@ -258,7 +300,7 @@ export function mountSurf(host, { onExit } = {}) {
    */
   let before = 0, hold = 0;
   function tune(ms) {
-    if (tileN < TILES || ms > 200) return; slow += ms; if (++frames < 45) return; const avg = slow / frames; frames = slow = 0; if (hold-- > 0) return; hold = 0;
+    if (!allPainted() || ms > 200) return; slow += ms; if (++frames < 45) return; const avg = slow / frames; frames = slow = 0; if (hold-- > 0) return; hold = 0;
     if (before && avg > before * 0.93) { scale = lastScale; before = 0; hold = 30; return resize(); }
     before = 0; if (avg > 20 && scale > 0.6) { before = avg; lastScale = scale; scale = Math.max(0.6, scale * 0.75); resize(); } else if (avg < 11 && scale < maxScale) { scale = Math.min(maxScale, scale * 1.07); resize(); }
   }
@@ -276,18 +318,18 @@ export function mountSurf(host, { onExit } = {}) {
     surfer.root.updateMatrixWorld(true); for (const c of shadeScene.children) c.matrix.copy(c.userData.src.matrixWorld); renderer.setRenderTarget(shadeRt); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(shadeScene, shadeCam); renderer.setClearColor(0x0a2a3c, 1);
   }
   function draw(dt) {
-    u.uT.value = G.t; u.uZ.value = cam.position.z; if (tileN >= TILES) u.uFade.value = damp(u.uFade.value, 1, 2.5, dt);
+    u.uT.value = G.t; u.uZ.value = cam.position.z; if (painted("day")) u.uFade.value = damp(u.uFade.value, 1, 2.5, dt); moon(dt); if (!calmMotion) { meteors(dt); u.uSpin.value = (u.uSpin.value + (dt * Math.PI * 2) / TURN) % (Math.PI * 2); } land.userData.detail(cam.position.x, cam.position.z, night);
     for (const r of ripples) { for (const w of r.w) w.v.w = (w.p - w.o * G.t) % 6.2831853; paint(r.mat, r.rt); }
     drawWake(dt); drawShade(); layoutSea(); land.userData.scroll(cam.position.z); rocks.userData.scroll(cam.position.z); rocks.children.forEach((r, i) => u.uRocks.value[i].set(r.position.x, 0, r.position.z, ROCKS[i][2] * 1.05));
     cam.updateMatrixWorld(); const f = pos.clone().add(vec(0, 0.9, 0)).project(cam), o = post.uniforms; o.uFocus.value.set(f.x * 0.5 + 0.5, f.y * 0.5 + 0.5);
     const sv = cam.position.clone().addScaledVector(sun, 1000).project(cam), facing = cam.getWorldDirection(vec()).dot(sun), e = Math.max(Math.abs(sv.x), Math.abs(sv.y)); o.uSunUv.value.set(sv.x * 0.5 + 0.5, sv.y * 0.5 + 0.5, facing > 0 ? 1 - smooth(0.95, 1.3, e) : 0);
-    o.uBlur.value = calmMotion || G.mode !== "ride" ? 0 : clamp(0.004 * (G.v - 10), 0, 0.05) + G.tube * 0.02; o.uWet.value = calmMotion ? 0 : G.wet; o.uDim.value = damp(o.uDim.value, 1, 2.2, dt);
+    o.uBlur.value = calmMotion || G.mode !== "ride" ? 0 : (clamp(0.004 * (G.v - 10), 0, 0.05) + G.tube * 0.02) * (night ? 0.3 : 1); o.uWet.value = calmMotion ? 0 : G.wet; if (!night || skyReady()) o.uDim.value = damp(o.uDim.value, 1, night ? 1.6 : 2.2, dt || 0.016);
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, cam); paint(post, null);
   }
   function advance(dt) { step(dt); placeCam(dt); flushSpray(dt); placeSurfer(dt); }
-  goTo("wave");
+  goTo("wave"); setNight(night);
   function frame(now) {
-    if (dead) return; raf = requestAnimationFrame(frame); const ms = now - last; last = now; const dt = clamp(ms / 1000, 0.001, 0.05); paintClouds();
+    if (dead) return; raf = requestAnimationFrame(frame); const ms = now - last; last = now; const dt = clamp(ms / 1000, 0.001, 0.05); paintSky();
     if (G.mode !== "pause") { tune(ms); advance(dt); } draw(G.mode === "pause" ? 0 : dt);
     ui.tick({ left: G.left, t: G.t, riding: G.mode === "ride" }); audio.update({ speed: G.v, carve: G.carve, tube: G.tube, air: !!G.air, near: Math.max(G.w.s.w, G.w.s.c), t: G.t });
   }
@@ -295,11 +337,11 @@ export function mountSurf(host, { onExit } = {}) {
 
   return {
     /** True once the sky has finished painting (the world then fades in). */
-    ready: () => tileN >= TILES,
-    debug: { scene, renderer, seaNear, seaFar, land, G, orbit, keys, advance, draw, goTo, phi: (v) => (startPhi = v), cam, at, scale: () => scale, ready: () => tileN >= TILES },
+    ready: skyReady,
+    debug: { scene, renderer, seaNear, seaFar, land, G, orbit, keys, advance, draw, goTo, phi: (v) => (startPhi = v), cam, at, scale: () => scale, setNight, spin: (v) => (u.uSpin.value = v), mets, moon: () => ({ az: moonAz, el: moonEl, goal: moonGoal }), night: () => night, ready: skyReady },
     dispose() {
       dead = true; cancelAnimationFrame(raf); ro.disconnect(); audio.dispose(); ui.dispose(); for (const [n, f] of winEv) removeEventListener(n, f); document.removeEventListener("visibilitychange", onVis);
-      for (const sc of [scene, shadeScene]) sc.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); [rt, cloudRt, shadeRt, ...wakes, ...rip, noise, u.uPuff.value, post, cloudMat, wakeMat, ...ripples.map((r) => r.mat)].forEach((o) => o.dispose()); renderer.dispose(); canvas.remove();
+      for (const sc of [scene, shadeScene]) sc.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); [rt, ...[...skies.day, ...skies.night].flatMap((j) => [j.rt, j.mat]), shadeRt, ...wakes, ...rip, noise, u.uPuff.value, post, wakeMat, ...ripples.map((r) => r.mat)].forEach((o) => o.dispose()); renderer.dispose(); canvas.remove();
     },
   };
 }
