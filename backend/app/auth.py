@@ -9,7 +9,7 @@ from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
 from .config import settings
-from .db import get_db
+from .db import SessionLocal, get_db
 from .models import User, now
 
 _hasher = PasswordHash.recommended()
@@ -51,3 +51,11 @@ def current_user(creds: HTTPAuthorizationCredentials | None = Depends(_bearer), 
     if user is None:
         raise _unauthorized("Account not found")
     return user
+
+
+def current_user_short(creds: HTTPAuthorizationCredentials | None = Depends(_bearer)) -> User:
+    """Same check as current_user, but the DB connection is given back at once, before the response is sent.
+    For the PDF route: the viewer sends many range requests together, each streaming for a while on a slow phone,
+    and holding a pooled connection for each emptied the pool (20) on the server, 2026-12-24."""
+    with SessionLocal() as db:
+        return current_user(creds, db)

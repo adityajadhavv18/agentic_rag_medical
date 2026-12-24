@@ -85,6 +85,12 @@ def block(c: dict) -> str:
     return f"{c['stamp']} ({pages(c)})\n{c['text']}"
 
 
+def fix_markers(text: str) -> str:
+    """gpt-oss sometimes cites in its training format 【1】 or 【1†…】 instead of the asked-for [1]
+    (1 of 16 live answers on 2026-12-24; ~30 markers in the TUNE outputs). Rewrite to [1] before reading citations."""
+    return re.sub(r"【(\d{1,3})(?:†[^】]*)?】", r"[\1]", text)
+
+
 def answer_one(cl, model: str, question: str, chunks: list[dict]) -> dict:
     ctx = "\n\n".join(f"[{i}] {block(c)}" for i, c in enumerate(chunks, start=1))
     t = time.perf_counter()
@@ -92,7 +98,7 @@ def answer_one(cl, model: str, question: str, chunks: list[dict]) -> dict:
         model=model, temperature=0, max_tokens=MAX_TOKENS, reasoning_effort="low",
         messages=[{"role": "system", "content": ANSWER_SYSTEM},
                   {"role": "user", "content": f"Passages:\n\n{ctx}\n\nQuestion: {question}"}])
-    text = (r.choices[0].message.content or "").strip()
+    text = fix_markers((r.choices[0].message.content or "").strip())
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(chunks)})
     return {"answer": text, "finish": r.choices[0].finish_reason, "answer_s": round(time.perf_counter() - t, 2),
             "tokens_in": r.usage.prompt_tokens, "tokens_out": r.usage.completion_tokens,
@@ -122,7 +128,7 @@ def answer_one_stream(cl, model: str, question: str, chunks: list[dict], on_text
             parts.append(piece)
             on_text(piece)
         finish = ch.choices[0].finish_reason or finish
-    text = "".join(parts).strip()
+    text = fix_markers("".join(parts).strip())
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(chunks)})
     return {"answer": text, "finish": finish, "answer_s": round(time.perf_counter() - t, 2),
             "tokens_in": usage.prompt_tokens if usage else None, "tokens_out": usage.completion_tokens if usage else None,

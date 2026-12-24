@@ -13,11 +13,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import FileResponse
 
 from .. import agent_runner as AR
-from ..auth import current_user
+from ..auth import current_user_short
 from ..config import REPO
 from ..schemas import Book, BookOut
 
-router = APIRouter(prefix="/books", tags=["books"], dependencies=[Depends(current_user)])
+# current_user_short: the PDF viewer's many parallel range requests must not each hold a DB connection
+router = APIRouter(prefix="/books", tags=["books"], dependencies=[Depends(current_user_short)])
 
 CORPUS = REPO / "corpus"
 
