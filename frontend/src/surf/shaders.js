@@ -101,7 +101,9 @@ void main(){
   float seg=vK.x,q=vK.y; vec2 R0=vR.xy;
   float A=vS.x,c=vS.y,w=vS.z,steep=vS.w;
   bool lipT=seg>.5&&seg<1.5, lipB=seg>1.5&&seg<2.5;
+#ifdef LIP // only the lip has holes: anything that can discard stops the graphics chip from skipping hidden water
   if(lipT||lipB){ float e=lipT?q:1.-q; float t=nz(vec2(R0.y*.071,e*.5-uT*.35)).x*.55+nz(vec2(R0.y*.23,e*1.3-uT*.9)).x*.45; if(e>.60+t*.62) discard; }
+#endif
   vec3 V=cameraPosition-vW; float dist=length(V); V/=dist;
   float hgt=clamp(vW.y/max(A,.5),0.,1.2), face=(seg>1.5&&seg<3.5)?1.:0.;
   float onFace=seg<1.5?0.:(1.-smoothstep(max(A,1.)*.9,max(A,1.)*2.1,vK.z))*steep;
@@ -160,7 +162,7 @@ void main(){
   }
 
   // --- what it mirrors
-  vec3 R=reflect(-V,n); R.y=abs(R.y)+.01; R=normalize(R);
+  vec3 R=reflect(-V,n); R.y=DUSK(abs(R.y)+.01,sqrt(R.y*R.y+.004)); /* rounded, or the fold shows as thin lines */ R=normalize(R);
   float rough=.06+.16*smoothstep(20.,900.,dist);
   // rough water never becomes a full mirror near the horizon, because you mostly see the near sides of ripples
   float nv=max(dot(n,V),0.); nv=mix(nv,max(nv,.20),.55+.45*smoothstep(10.,200.,dist)); float F=.02+.90*pow(1.-nv,5.);
@@ -168,7 +170,7 @@ void main(){
   vec3 refl;
   if(uNight>.5){ // stretch the reflection downwards, the way rippled water draws lights out into long streaks
     F=clamp((.035+.80*pow(1.-nv,3.1))*mix(1.,.55,onFace),0.,.92); refl=vec3(0.); float up=.05+.05*smoothstep(10.,200.,dist);
-    for(int i=0;i<3;i++){ vec3 r=normalize(R+vec3(0.,(float(i)-.9)*up*1.3,0.)); r.y=abs(r.y); refl+=galaxyAt(r,3.4+5.*rough); } refl=(refl*.29+nightBase(R)+nebulaAt(R,3.5+5.*rough))*1.7;
+    for(int i=0;i<3;i++){ vec3 r=normalize(R+vec3(0.,(float(i)-.9)*up*1.3,0.)); r.y=sqrt(r.y*r.y+.004); refl+=galaxyAt(r,3.4+5.*rough); } refl=(refl*.29+nightBase(R)+nebulaAt(R,3.5+5.*rough))*1.7;
   } else { vec4 ck=cloudAt(R,3.5+5.*rough); refl=skyBase(R)*(1.-ck.a*.75)+ck.rgb*.42; }
   float occ=0.;
   if(vK.z>-.5&&seg>1.5){ occ=smoothstep(-.3,.4,(A-vW.y)/max(vK.z,.8)-R.y/max(-R.x,.02))*step(R.x,0.)*smoothstep(.1,.6,steep); refl=mix(refl,DUSK(navy+teal*.16*(1.+c),vec3(.004,.030,.075)*(1.+c)),occ); }
@@ -398,9 +400,17 @@ void main(){ float a; vec3 c;
   gl_FragColor=vec4(c,a*vD.y*vF); }`;
 
 // ---------------------------------------------------------------- final picture
+/** Light bleeding from bright spray, glitter and the moon: a small bright-parts copy, then a soft blur of it. */
+export const brightFrag = /* glsl */ `
+precision highp float; uniform sampler2D uTex; uniform vec2 uPix; varying vec2 vUv;
+void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++) c+=max(min(texture2D(uTex,vUv+uPix*(vec2(float(i-(i/2)*2),float(i/2))*2.-1.)).rgb,vec3(6.))-1.,0.); gl_FragColor=vec4(c*.25,1.); }`;
+export const glowFrag = /* glsl */ `
+precision highp float; uniform sampler2D uTex; uniform vec2 uPix; varying vec2 vUv;
+void main(){ vec3 c=vec3(0.); float s=0.; for(int i=0;i<18;i++){ float a=float(i)*2.39996, r=sqrt(float(i)+.5), w=exp(-r*r*.10); c+=texture2D(uTex,vUv+vec2(cos(a),sin(a))*r*1.7*uPix).rgb*w; s+=w; } gl_FragColor=vec4(c/s,1.); }`;
+
 export const postFrag = /* glsl */ `
 precision highp float;
-uniform sampler2D uTex; uniform vec2 uRes,uFocus; uniform vec3 uSunUv; uniform float uBlur,uWet,uT,uDim,uNight; varying vec2 vUv;
+uniform sampler2D uTex,uGlow; uniform vec2 uRes,uFocus; uniform float uSharp; uniform vec3 uSunUv; uniform float uBlur,uWet,uT,uDim,uNight; varying vec2 vUv;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 vec2 drops(vec2 uv,out float mask){ vec2 off=vec2(0.); mask=0.;
   for(int L=0;L<2;L++){ float sc=L==0?6.:15.; vec2 g=uv*vec2(uRes.x/uRes.y,1.)*sc; g.y+=uT*(L==0?.07:0.); vec2 id=floor(g),f=fract(g)-.5; float h=h1(id+float(L)*17.);
@@ -411,8 +421,10 @@ void main(){
   vec2 uv=vUv; float dm=0.; if(uWet>.01) uv+=drops(vUv,dm);
   vec2 d=uv-uFocus; float r=length(d*vec2(uRes.x/uRes.y,1.)), k=uBlur*smoothstep(.18,1.,r), j=h1(gl_FragCoord.xy+fract(uT))-.5; vec3 c=vec3(0.);
   if(k>.001){ for(int i=0;i<7;i++) c+=min(texture2D(uTex,uv-d*k*((float(i)+j)/7.)).rgb,vec3(8.)); c/=7.; } else c=texture2D(uTex,uv).rgb;
-  // light bleeding from bright spray and glitter
-  vec3 bl=vec3(0.); for(int i=0;i<12;i++){ float a=float(i)*2.4+j, q=sqrt(float(i)+.5)*.0042; bl+=max(min(texture2D(uTex,uv+vec2(cos(a),sin(a)*uRes.x/uRes.y)*q).rgb,vec3(6.))-1.,0.); } c+=bl/12.*.42;
+  if(uSharp>.01){ // crisp edges: push each pixel away from its neighbours, but never past the brightest or darkest of them
+    vec2 e=1./uRes; vec3 n=texture2D(uTex,uv+vec2(0.,e.y)).rgb, t=texture2D(uTex,uv-vec2(0.,e.y)).rgb, r=texture2D(uTex,uv+vec2(e.x,0.)).rgb, l=texture2D(uTex,uv-vec2(e.x,0.)).rgb;
+    c=clamp(c+(c-(n+t+r+l)*.25)*uSharp*smoothstep(.004,.0,k),min(c,min(min(n,t),min(r,l))),max(c,max(max(n,t),max(r,l)))); }
+  c+=texture2D(uGlow,uv).rgb*.42;
   c*=1.-dm*.22;
   if(uSunUv.z>0.){ vec2 s=clamp(uSunUv.xy,.002,.998); float vis=smoothstep(uNight>.5?.5:1.2,uNight>.5?1.4:5.,texture2D(uTex,s).r)*uSunUv.z; vec2 e=(vUv-uSunUv.xy)*vec2(uRes.x/uRes.y,1.); c+=(uNight>.5?vec3(.40,.34,.55):vec3(1.,.8,.55))*vis*(.13*exp(-dot(e,e)*9.)+.05*exp(-dot(e,e)*1.6)); }
   c*=uNight>.5?1.45:1.22; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2));

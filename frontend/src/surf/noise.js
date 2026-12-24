@@ -24,7 +24,7 @@ export function tileNoise(seed) {
 const tex = (d, N, mips = true) => {
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-  t.generateMipmaps = mips; t.anisotropy = 8; t.needsUpdate = true; return t;
+  t.generateMipmaps = mips; t.anisotropy = 2; t.needsUpdate = true; return t;
 };
 const q8 = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
 

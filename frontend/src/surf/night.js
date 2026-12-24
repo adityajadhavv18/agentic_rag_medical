@@ -105,9 +105,10 @@ precision highp float; varying vec2 vUv;
 ${NOISE3}
 void main(){
   float az=(vUv.x-.5)*6.2831853, el=vUv.y*vUv.y*1.5708; vec3 d=vec3(cos(el)*cos(az),sin(el),cos(el)*sin(az));
+  vec3 o=d; d=TW*(TW*d)+vec3(3.37,1.71,2.53); // off the noise grid, which otherwise shows as straight edges
   vec3 w=vec3(fbm(d*2.2,5),fbm(d*2.2+7.,5),fbm(d*2.2+15.,5))-.5;
   float a=fbm(d*2.4+w*1.7,7), b=fbm(d*3.1+w*2.2+21.,7), c=fbm(d*1.8+w*1.4+43.,6), t=ridge(d*4.2+w*2.6,7);
-  float band=exp(-pow((dot(d,normalize(vec3(.42,.52,.74)))+w.x*.35)/.30,2.));
+  d=o; float band=exp(-pow((dot(d,normalize(vec3(.42,.52,.74)))+w.x*.35)/.30,2.));
   vec3 col=vec3(.050,.026,.120)*smoothstep(.44,.74,a)*1.25+vec3(.150,.024,.070)*smoothstep(.54,.80,b)*1.0+vec3(.014,.048,.130)*smoothstep(.46,.76,c);
   col+=band*(vec3(.085,.060,.130)*(.35+1.2*smoothstep(.35,.7,a))+vec3(.12,.05,.05)*smoothstep(.55,.8,b));
   col*=mix(1.,.30,smoothstep(.45,.78,t)*smoothstep(.35,.62,c+band*.3));                                // dark dust threads
