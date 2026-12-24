@@ -92,7 +92,7 @@ services:
     logging: *logging
 
   neo4j:
-    image: neo4j:5                                 # pinned to the Mac's exact 5.x in Phase 2 (dump/load needs it)
+    image: neo4j:5.26.31                           # same version as on the Mac, so its dump loads cleanly
     restart: unless-stopped
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
