@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+# The website: build the React app, then serve the finished files with Caddy (which also does HTTPS and
+# forwards /api to the backend; see Caddyfile).
+
+# Stage 1: build (Node 20, as in CI). Thrown away afterwards: only dist/ is kept.
+FROM node:20-alpine AS build
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+# The API lives on the same address under /api, so the browser needs no CORS and no second certificate.
+ARG VITE_API_URL=/api
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+# Stage 2: Caddy with the built files.
+FROM caddy:2-alpine
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /web/dist /srv

@@ -1,0 +1,46 @@
+# syntax=docker/dockerfile:1
+# Andromeda API (FastAPI + LangGraph agent). Built from the repo root:  docker compose -f deploy/docker-compose.yml build
+#
+# No GPU here: the LLM (gpt-oss on Modal) is called over HTTPS. The embedders (fastembed) run on the CPU and
+# download their models once into the `fastembed` volume.
+FROM python:3.13-slim
+
+COPY --from=ghcr.io/astral-sh/uv:0.11.3 /uv /uvx /bin/
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1 \
+    FASTEMBED_CACHE_PATH=/cache/fastembed
+
+# pyproject.toml points at ../eval_harness (an editable path source). In the image the repo is /app, so that is
+# /eval_harness: fetch the public repo at a fixed commit. Bump the commit when eval-harness changes.
+ADD --keep-git-dir=false https://github.com/adityajadhavv18/eval-harness.git#7f190106b804fec5d9e5ed98ef28a415e2147f72 /eval_harness
+
+WORKDIR /app
+
+# Dependencies first (their own layer): a code-only change does not reinstall them.
+COPY pyproject.toml uv.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-install-project
+
+# Only the code the API imports. Book text (data/, corpus/) and keys (.env) are mounted at run time, never baked in.
+COPY agent ./agent
+COPY answer ./answer
+COPY backend ./backend
+COPY ingest ./ingest
+COPY kg ./kg
+COPY llm ./llm
+COPY retrieval ./retrieval
+
+# Run as a normal user, with the same uid as the server's `deploy` user, so files it writes into the mounted
+# data/ folder (the agent trace log) belong to `deploy` on the server.
+RUN useradd --uid 1001 --create-home app \
+ && mkdir -p /cache/fastembed /app/data /app/corpus \
+ && chown -R app:app /cache /app/data
+USER app
+
+EXPOSE 8000
+# One worker: the agent runner keeps state in this process (threads, warm-up clock).
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

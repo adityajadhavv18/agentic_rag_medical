@@ -33,6 +33,7 @@ data/retrieval/ (questions, seeds, top-20 ids, reranker replies; git-ignored).
 
 import json
 import math
+import os
 import re
 import statistics
 import subprocess
@@ -56,7 +57,9 @@ from neo4j import GraphDatabase  # noqa: E402
 GOLDEN = ROOT / "data" / "golden"
 OUT = ROOT / "data" / "retrieval"
 RESULT = ROOT / "results" / "phase10_retrieval_tune.json"
-URI, AUTH = "bolt://localhost:7687", ("neo4j", "password123")
+# Local defaults (RAGS/KG_basics Neo4j); the server sets these in deploy/.env
+URI = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+AUTH = (os.environ.get("NEO4J_USER", "neo4j"), os.environ.get("NEO4J_PASSWORD", "password123"))
 COLLECTIONS = ["medical_mbbs_v1", "medical_mbbs_notes_v1"]
 DEPTH = 50
 MAX_NGRAM = 6

@@ -17,8 +17,9 @@ dependencies = [
     "pydantic-settings>=2.16.3",
     "pyjwt>=2.15.1",
     "pymupdf>=2.1",
-    "pyobjc-framework-quartz>=13.1",
-    "pyobjc-framework-vision>=13.1",
+    # Mac-only (old OCR script ingest/phase1_local.py): skipped on the Linux server
+    "pyobjc-framework-quartz>=13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-vision>=13.1; sys_platform == 'darwin'",
     "qdrant-client>=1.20.0",
     "ragas==0.3.1",
     "sqlalchemy>=2.1.9",

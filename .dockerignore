@@ -1,0 +1,13 @@
+# What `docker build` may NOT see. Book text and keys must never end up in an image.
+.git
+.venv
+**/__pycache__
+**/.env
+**/.env.local
+corpus
+data
+*.pdf
+results
+frontend/node_modules
+frontend/dist
+.DS_Store

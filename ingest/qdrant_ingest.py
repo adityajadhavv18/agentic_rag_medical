@@ -24,6 +24,7 @@ Chunks without a note (index pages, notes dropped by the number check) keep `emb
 import gc
 import hashlib
 import json
+import os
 import pickle
 import statistics
 import sys
@@ -41,7 +42,7 @@ CHUNKS = ROOT / "data" / "chunks" / "chunks_v1.jsonl"
 OUT = ROOT / "data" / "qdrant"
 CACHE = OUT / "cache"
 
-QDRANT_URL = "http://localhost:6333"
+QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")  # the server sets it in deploy/.env
 COLLECTION = "medical_mbbs_v1"
 COLLECTION_NOTES = "medical_mbbs_notes_v1"
 NOTES = ROOT / "data" / "notes" / "notes_v1.jsonl"

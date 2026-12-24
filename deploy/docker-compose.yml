@@ -1,0 +1,119 @@
+# Andromeda on the server: the whole app in one file.
+#
+#   cd /srv/andromeda/app/deploy
+#   docker compose up -d --build        build + start (or restart what changed)
+#   docker compose ps                   what runs, and is it healthy
+#   docker compose logs -f backend      follow the API's log
+#
+# Secrets come from deploy/.env (copy .env.example, fill in on the server, never commit).
+# The LLM keys are the repo-root .env, mounted read-only for llm/pilot.py.
+#
+# Only Caddy has ports. Postgres, Qdrant and Neo4j sit on the private compose network: the backend reaches them by
+# name (postgres, qdrant, neo4j); nothing outside the server can.
+
+name: andromeda
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }   # keep logs from filling the disk
+
+services:
+  caddy:
+    build: { context: .., dockerfile: deploy/Dockerfile.web }
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - caddy_data:/data          # the HTTPS certificate: kept, so a restart does not ask for a new one
+      - caddy_config:/config
+    depends_on: [backend]
+    logging: *logging
+
+  backend:
+    build: { context: .., dockerfile: deploy/Dockerfile.backend }
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: https://${DOMAIN}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      API_NINJAS_API_KEY: ${API_NINJAS_API_KEY:-}
+      QDRANT_URL: http://qdrant:6333
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+    volumes:
+      - ../.env:/app/.env:ro                       # LLM keys (gpt-oss on Modal)
+      - ${ANDROMEDA_DATA}:/app/data                # chunks + notes (read), agent traces (written)
+      - ${ANDROMEDA_CORPUS}:/app/corpus:ro         # the 4 textbook PDFs for the viewer
+      - fastembed:/cache/fastembed                 # embedding models, downloaded once
+    depends_on:
+      postgres: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
+      qdrant: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    logging: *logging
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data           # users, chats, LangGraph checkpoints
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *logging
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.0                   # same version as on the Mac, so its snapshot restores cleanly
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    logging: *logging
+
+  neo4j:
+    image: neo4j:5                                 # pinned to the Mac's exact 5.x in Phase 2 (dump/load needs it)
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      # Keep it small on an 8 GB server (the graph is a few MB of facts, not a big database)
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 512m
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    logging: *logging
+
+volumes:
+  pgdata:
+  qdrant_storage:
+  neo4j_data:
+  caddy_data:
+  caddy_config:
+  fastembed:

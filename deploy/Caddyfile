@@ -1,0 +1,20 @@
+# Caddy: the only door in. It gets and renews the HTTPS certificate for {$DOMAIN} by itself
+# (that is why ports 80 and 443 are open), and sends each request to the right place.
+{$DOMAIN} {
+	# /api/... -> the backend, with /api cut off (/api/auth/login -> /auth/login).
+	handle_path /api/* {
+		reverse_proxy backend:8000 {
+			# Answers stream word by word (SSE): pass every piece on at once, never collect them.
+			flush_interval -1
+		}
+		# No compression here: it would hold back the stream and break PDF page ranges (206).
+	}
+
+	# Everything else: the React app. Unknown paths (/surf, /c/123) get index.html, React picks the page.
+	handle {
+		root * /srv
+		encode zstd gzip
+		try_files {path} /index.html
+		file_server
+	}
+}
