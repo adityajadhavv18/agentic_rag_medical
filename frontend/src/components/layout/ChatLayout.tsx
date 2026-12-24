@@ -20,11 +20,13 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAuth } from "@/lib/auth";
+import { PdfPanelFallback } from "@/components/pdf/PdfLoader";
 import { PdfPanelProvider, usePdfPanel } from "@/lib/pdf-panel";
 import { useStartup } from "@/lib/startup";
 import { useMediaQuery } from "@/lib/use-media-query";
 
-const PdfPanel = lazy(() => import("@/components/pdf/PdfPanel"));
+const loadPdfPanel = () => import("@/components/pdf/PdfPanel");
+const PdfPanel = lazy(loadPdfPanel);
 
 const SIDEBAR_KEY = "mbbs.sidebar";
 const SIDEBAR_WIDTH = 280; // 8 px gap + the floating panel
@@ -50,6 +52,12 @@ function Frame() {
   const title = currentId ? (chats.data?.find((c) => c.id === currentId)?.title ?? "") : APP_NAME;
 
   useStartup(!!token);
+
+  // Fetch the PDF viewer's code quietly once the chat has settled, so the first citation click doesn't wait for it.
+  useEffect(() => {
+    const t = setTimeout(() => void loadPdfPanel().catch(() => {}), 3000);
+    return () => clearTimeout(t);
+  }, []);
 
   // The PDF belongs to the chat it was opened from: switching chats (or starting a new one) closes it.
   // Books already opened stay loaded in the background, so reopening is instant.
@@ -172,7 +180,7 @@ function Frame() {
       </div>
 
       {pdf.books.length > 0 && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PdfPanelFallback />}>
           <PdfPanel />
         </Suspense>
       )}

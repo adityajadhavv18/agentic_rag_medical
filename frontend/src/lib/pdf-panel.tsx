@@ -20,6 +20,17 @@ interface PdfPanelState {
   close: () => void;
 }
 
+/** Beside the chat only when there's room for sidebar + a readable chat + the panel. */
+export const PDF_SIDE_BY_SIDE = "(min-width: 1200px)";
+export const PDF_WIDTH_KEY = "mbbs.pdfWidth";
+export const PDF_MIN_WIDTH = 380;
+export const PDF_DEFAULT_WIDTH = 560;
+const SIDEBAR_AND_CHAT = 280 + 440;
+export const pdfMaxWidth = () => Math.max(PDF_MIN_WIDTH, window.innerWidth - SIDEBAR_AND_CHAT);
+/** The panel width the student last chose, limited to what fits this window. */
+export const pdfPanelWidth = (saved = Number(localStorage.getItem(PDF_WIDTH_KEY)) || PDF_DEFAULT_WIDTH) =>
+  Math.min(Math.max(saved, PDF_MIN_WIDTH), pdfMaxWidth());
+
 const PdfPanelContext = createContext<PdfPanelState | null>(null);
 
 export function PdfPanelProvider({ children }: { children: ReactNode }) {

@@ -15,7 +15,6 @@ import {
   ChevronLeft,
   ChevronRight,
   FileWarning,
-  Loader2,
   Maximize2,
   RotateCw,
   Undo2,
@@ -24,27 +23,28 @@ import {
   ZoomOut,
 } from "lucide-react";
 import * as api from "@/api";
+import { PdfLoader, citedLabel } from "@/components/pdf/PdfLoader";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { BOOK_STYLES } from "@/lib/books";
-import { usePdfPanel } from "@/lib/pdf-panel";
+import {
+  PDF_DEFAULT_WIDTH as DEFAULT_WIDTH,
+  PDF_MIN_WIDTH as MIN_WIDTH,
+  PDF_SIDE_BY_SIDE as SIDE_BY_SIDE,
+  PDF_WIDTH_KEY as WIDTH_KEY,
+  pdfMaxWidth as maxWidth,
+  usePdfPanel,
+} from "@/lib/pdf-panel";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 import type { Book, Citation } from "@/types";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
-/** Beside the chat only when there's room for sidebar + a readable chat + the panel. */
-const SIDE_BY_SIDE = "(min-width: 1200px)";
-const WIDTH_KEY = "mbbs.pdfWidth";
-const MIN_WIDTH = 380;
-const DEFAULT_WIDTH = 560;
-const SIDEBAR_AND_CHAT = 280 + 440;
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(Math.max(n, lo), hi);
-const maxWidth = () => Math.max(MIN_WIDTH, window.innerWidth - SIDEBAR_AND_CHAT);
 
 export default function PdfPanel() {
   const { target, books, close } = usePdfPanel();
@@ -171,6 +171,7 @@ export default function PdfPanel() {
             book={b}
             hidden={b !== active}
             page={pages[b] ?? 1}
+            cited={cited[b]}
             width={pageWidth}
             onCount={(n) => setCounts((c) => ({ ...c, [b]: n }))}
             onRendered={recenter}
@@ -382,6 +383,7 @@ function BookDocument({
   book,
   hidden,
   page,
+  cited,
   width,
   onCount,
   onRendered,
@@ -389,6 +391,7 @@ function BookDocument({
   book: Book;
   hidden: boolean;
   page: number;
+  cited: Citation | undefined;
   width: number;
   onCount: (n: number) => void;
   /** Called after each page draw (used to re-centre the view after a zoom). */
@@ -400,58 +403,94 @@ function BookDocument({
   const [attempt, setAttempt] = useState(0);
   const title = BOOK_STYLES[book].title;
 
+  // The loader stays up until the page is really drawn (or failed), not just until its data arrived.
+  const [opened, setOpened] = useState(false);
+  const [settledPage, setSettledPage] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (hidden) setSettledPage(null); // a hidden book drops its page and draws it again when shown
+  }, [hidden]);
+  const loading = !hidden && !failed && settledPage !== page;
+
+  function retry() {
+    setFailed(false);
+    setOpened(false);
+    setSettledPage(null);
+    setAttempt((a) => a + 1);
+  }
+
   return (
     // Not a flex-centred box: when zoomed wider than the panel, a centred flex item spills off the LEFT edge
     // where it can't be scrolled to. `mx-auto w-fit` centres when it fits and scrolls both ways when it doesn't.
     <div hidden={hidden} className="min-h-full w-max min-w-full p-4">
-      <Document
-        key={attempt}
-        className="mx-auto w-fit"
-        file={source.file}
-        options={source.options}
-        onLoadSuccess={(pdf) => onCount(pdf.numPages)}
-        loading={<Loading label={`Opening ${title}…`} />}
-        error={
-          <div className="text-muted-foreground flex flex-col items-center gap-3 py-24 text-center text-sm">
-            <FileWarning className="size-6" />
-            <p>Couldn't open {title}.</p>
-            <Button variant="outline" size="sm" onClick={() => setAttempt((a) => a + 1)}>
-              <RotateCw /> Try again
-            </Button>
-          </div>
-        }
-      >
-        {!hidden && (
-          <motion.div
-            key={page}
-            initial={{ opacity: 0.35 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden rounded-[3px] bg-white shadow-[0_4px_24px_-6px_rgb(0_0_0/0.25)] ring-1 ring-black/5"
-          >
-            <Page
-              pageNumber={page}
-              width={width}
-              // Sharp on retina, but capped so a 300% zoom doesn't build a huge canvas.
-              devicePixelRatio={Math.min(2, window.devicePixelRatio || 1)}
-              onRenderSuccess={onRendered}
-              renderTextLayer={false}
-              renderAnnotationLayer={false}
-              loading={<div style={{ width, height: width * 1.35 }} className="animate-pulse bg-white" />}
-              error={<div className="text-muted-foreground p-10 text-sm">Couldn't show this page.</div>}
-            />
-          </motion.div>
-        )}
-      </Document>
-    </div>
-  );
-}
-
-function Loading({ label }: { label: string }) {
-  return (
-    <div className="text-muted-foreground flex flex-col items-center gap-3 py-24 text-sm">
-      <Loader2 className="text-primary size-5 animate-spin" />
-      {label}
+      <div className="relative mx-auto w-fit" style={loading ? { minWidth: width, minHeight: width * 1.35 } : undefined}>
+        <Document
+          key={attempt}
+          // react-pdf 11 suspends by default: that hides this whole panel while loading, ignores `loading`/`error`
+          // below, and a failed load would take the entire app down (no error boundary).
+          suspense={false}
+          file={source.file}
+          options={source.options}
+          onLoadSuccess={(pdf) => {
+            setOpened(true);
+            onCount(pdf.numPages);
+          }}
+          onLoadError={() => setFailed(true)}
+          onSourceError={() => setFailed(true)}
+          loading={null}
+          error={
+            <div className="text-muted-foreground flex flex-col items-center gap-3 py-24 text-center text-sm">
+              <FileWarning className="size-6" />
+              <p>Couldn't open {title}.</p>
+              <Button variant="outline" size="sm" onClick={retry}>
+                <RotateCw /> Try again
+              </Button>
+            </div>
+          }
+        >
+          {!hidden && (
+            <motion.div
+              key={page}
+              initial={{ opacity: 0.35 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.25 }}
+              className="overflow-hidden rounded-[3px] bg-white shadow-[0_4px_24px_-6px_rgb(0_0_0/0.25)] ring-1 ring-black/5"
+            >
+              <Page
+                suspense={false}
+                pageNumber={page}
+                width={width}
+                // Sharp on retina, but capped so a 300% zoom doesn't build a huge canvas.
+                devicePixelRatio={Math.min(2, window.devicePixelRatio || 1)}
+                onRenderSuccess={() => {
+                  setSettledPage(page);
+                  onRendered();
+                }}
+                onLoadError={() => setSettledPage(page)}
+                onRenderError={() => setSettledPage(page)}
+                renderTextLayer={false}
+                renderAnnotationLayer={false}
+                loading={<div style={{ width, height: width * 1.35 }} className="bg-white" />}
+                error={<div className="text-muted-foreground p-10 text-sm">Couldn't show this page.</div>}
+              />
+            </motion.div>
+          )}
+        </Document>
+        <AnimatePresence>
+          {loading && (
+            <motion.div
+              key={attempt}
+              className="absolute inset-0 z-10"
+              // Turning a page is usually quick: wait a moment, so the loader doesn't flash on every turn.
+              initial={{ opacity: opened ? 0 : 1 }}
+              animate={{ opacity: 1, transition: { duration: 0.15, delay: opened ? 0.2 : 0 } }}
+              exit={{ opacity: 0, transition: { duration: 0.25 } }}
+            >
+              <PdfLoader book={book} label={cited?.pdf_page === page ? citedLabel(cited.pages) : `Opening page ${page}`} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
