@@ -8,6 +8,7 @@ Needs Qdrant and Neo4j running (the agent's search) and the repo-root .env (gpt-
 """
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
