@@ -1,12 +1,10 @@
-# CI for the React frontend: on every push or pull request that touches frontend/,
-# GitHub installs the packages, type-checks the code and does a full production build.
+# CI for the React frontend: on every pull request that touches frontend/, and on every
+# push to main (called by deploy.yml), GitHub installs the packages, type-checks the code and does a full production build.
 # A failing step marks the commit with a red cross.
 name: Frontend
 
 on:
-  push:
-    branches: [main]
-    paths: ["frontend/**", ".github/workflows/frontend.yml"]
+  workflow_call:        # deploy.yml runs this on pushes to main
   pull_request:
     paths: ["frontend/**", ".github/workflows/frontend.yml"]
 

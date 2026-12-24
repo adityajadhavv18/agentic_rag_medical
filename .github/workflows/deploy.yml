@@ -1,0 +1,41 @@
+# CD: every push to main runs both checks, and only if BOTH are green, deploys that exact commit to the server.
+# GitHub logs in over SSH with a key that can run only deploy/deploy.sh. Secrets (repo Settings > Secrets > Actions):
+#   SSH_HOST         the server's IP
+#   SSH_KEY          private key made only for this workflow
+#   SSH_KNOWN_HOSTS  the server's own public key, so GitHub cannot be tricked into talking to another machine
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "results/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    uses: ./.github/workflows/backend.yml
+  frontend:
+    uses: ./.github/workflows/frontend.yml
+
+  deploy:
+    needs: [backend, frontend]     # a red or skipped check stops here: the server is never contacted
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy                # one deploy at a time, and never stop one halfway
+      cancel-in-progress: false
+    steps:
+      - name: Run deploy.sh on the server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 -o ServerAliveInterval=30 "deploy@$SSH_HOST" "$GITHUB_SHA"

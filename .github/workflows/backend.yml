@@ -1,12 +1,10 @@
-# CI for the Python code (backend, agent, retrieval, ingest...): on every push or pull request
-# that touches a .py file, GitHub runs ruff with the rules in pyproject.toml ([tool.ruff.lint]).
+# CI for the Python code (backend, agent, retrieval, ingest...): on every pull request that touches a .py
+# file, and on every push to main (called by deploy.yml), GitHub runs ruff with the rules in pyproject.toml ([tool.ruff.lint]).
 # It only reads the code: no packages installed, no databases, GPU or API keys needed.
 name: Backend
 
 on:
-  push:
-    branches: [main]
-    paths: ["**/*.py", "pyproject.toml", ".github/workflows/backend.yml"]
+  workflow_call:        # deploy.yml runs this on pushes to main
   pull_request:
     paths: ["**/*.py", "pyproject.toml", ".github/workflows/backend.yml"]
 
