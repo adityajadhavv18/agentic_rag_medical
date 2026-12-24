@@ -764,7 +764,7 @@ export async function mockFetch(path: string, init: RequestInit = {}): Promise<R
 
   if (method === "GET" && p === "/books") return json(200, MOCK_BOOKS);
 
-  if (method === "POST" && p === "/daily-quote") {
+  if ((method === "POST" || method === "GET") && p === "/daily-quote") {
     const day = Math.floor(Date.now() / 86_400_000);
     return json(200, QUOTES[day % QUOTES.length]);
   }

@@ -3,7 +3,8 @@
  * (200 -> show the quote card, 204 -> nothing new; the backend decides the 12-hour rule).
  *
  * The last quote received is remembered (localStorage), so the 💡 button in the top bar can bring the card
- * back at any time, even after a 204, without asking the server again.
+ * back at any time, even after a 204. A browser with none saved (second device, private window) asks for today's
+ * quote instead: the 💡 appears, the card stays closed.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import * as api from "@/api";
@@ -41,10 +42,12 @@ export function useStartup(enabled: boolean) {
     api.warmup().catch(() => {});
     api
       .getDailyQuote()
-      .then((q) => {
-        if (!q) return; // 204: nothing new; the saved quote stays available behind the 💡 button
+      .then(async (due) => {
+        if (!due && state.quote) return; // 204: nothing new; the saved quote stays available behind the 💡 button
+        const q = due ?? (await api.getTodaysQuote());
+        if (!q) return;
         localStorage.setItem(QUOTE_KEY, JSON.stringify(q));
-        set({ quote: q, visible: true });
+        set({ quote: q, visible: !!due });
       })
       .catch(() => {});
   }, [enabled]);

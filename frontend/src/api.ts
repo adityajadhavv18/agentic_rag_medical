@@ -326,6 +326,11 @@ export async function getDailyQuote(): Promise<Quote | null> {
   return (await request<Quote | undefined>("/daily-quote", { method: "POST" })) ?? null;
 }
 
+/** Today's quote without using up the 12-hour turn: for the 💡 button of a browser with no saved quote. */
+export async function getTodaysQuote(): Promise<Quote | null> {
+  return (await request<Quote | undefined>("/daily-quote")) ?? null;
+}
+
 /** Starts the GPU booting in the background (first answer of a session can take ~2.5 min). */
 export const warmup = () => request<{ status: WarmupStatus }>("/warmup", { method: "POST" });
 

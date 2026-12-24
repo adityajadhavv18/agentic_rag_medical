@@ -3,6 +3,9 @@
     204                     show nothing (shown less than 12 hours ago, or no quote available)
 The 12 hours are counted from when a quote was actually shown, so a quote-service outage does not use up a turn.
 Which quote (quote of the day, or a random one if the student already saw it): quotes.pick.
+
+GET /daily-quote gives today's quote without using up a turn: for a browser that has none saved (second device,
+private window, cleared data), so its 💡 button still has something to show.
 """
 
 from datetime import timedelta
@@ -23,6 +26,13 @@ router = APIRouter(tags=["quote"])
 
 def _no_card() -> Response:
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/daily-quote", response_model=QuoteOut, dependencies=[Depends(current_user)],
+            responses={204: {"description": "No quote available"}})
+def todays_quote():
+    q = quotes.quote_of_the_day.get()
+    return QuoteOut(**q) if q else _no_card()
 
 
 @router.post("/daily-quote", response_model=QuoteOut,
