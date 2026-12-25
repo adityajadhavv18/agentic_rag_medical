@@ -26,6 +26,13 @@ const CSS = `
 .sg.play.quiet .hud{opacity:.0}
 .sg .clock{font-size:24px;font-variant-numeric:tabular-nums;text-shadow:0 1px 12px #04203aa0}
 @media(max-width:620px){.sg .hud{align-items:flex-start}.sg .hud .row{justify-content:flex-end;max-width:250px}}.sg .hud .row{gap:8px}.sg .hud button{min-height:44px;padding:0 16px;font-size:14px}
+/* phones and tablets: only the water while surfing; the buttons wait behind the small ... in the corner */
+.sg .dots{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;min-height:44px;padding:0;letter-spacing:1px;opacity:0;visibility:hidden;transition:opacity .4s}
+.sg.play .dots{opacity:1;visibility:visible;pointer-events:auto}.sg.play.quiet .dots{opacity:.45;background:#ffffff1a}
+.sg.touch .hud{padding:calc(12px + env(safe-area-inset-top)) calc(66px + env(safe-area-inset-right)) 0 16px;align-items:flex-start;transition:opacity .25s,visibility .25s}
+.sg.touch .hud .row{justify-content:flex-end}.sg.touch .clock{line-height:44px}
+.sg.touch.quiet .hud{visibility:hidden}
+.sg.touch.play .hop{opacity:.6}.sg.touch.play .hop:active{opacity:1}
 .sg .toast{position:absolute;top:17%;left:0;right:0;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s;text-shadow:0 2px 22px #04203ab0}
 .sg .toast.on{opacity:1;transform:none}.sg .toast b{display:block;font-size:clamp(30px,4.4vw,48px);line-height:1.1}
 .sg .breath{position:absolute;left:50%;top:44%;width:132px;height:132px;margin:-66px;border-radius:50%;border:2px solid #ffffffb0;display:none;place-items:center;font-size:15px;text-shadow:0 1px 10px #04203a}
@@ -38,14 +45,15 @@ const CSS = `
 
 export function makeUi(host, on) {
   const touch = matchMedia("(pointer: coarse)").matches;
-  const el = document.createElement("div"); el.className = "sg";
+  const el = document.createElement("div"); el.className = touch ? "sg touch quiet" : "sg";
   const keys = touch
-    ? "<span>Left thumb steers</span><span>Right thumb looks around</span>"
+    ? "<span>Left thumb steers</span><span>Right thumb looks around</span><span>Sound, camera and pause are under the dots, top right</span>"
     : "<span><kbd>←</kbd><kbd>→</kbd>steer</span><span><kbd>↑</kbd><kbd>↓</kbd>faster, slower</span><span><kbd>Space</kbd>jump</span><span><kbd>Drag</kbd>look around</span><span><kbd>C</kbd>camera</span><span><kbd>R</kbd>next big wave</span><span><kbd>N</kbd>day or night</span><span><kbd>B</kbd>breathing guide</span><span><kbd>M</kbd>sound</span><span><kbd>P</kbd>pause</span>";
   el.innerHTML = `<style>${CSS}</style>
   <div class="hud"><span class="clock"></span><div class="row"><button data-a="wave">Big wave</button><button data-a="view">Camera</button><button data-a="night" aria-pressed="false">Night</button><button data-a="breath" aria-pressed="false">Breathe</button><button data-a="mute" aria-pressed="false">Mute</button><button data-a="pause">Pause</button></div></div>
   <div class="toast" role="status"><b></b><span></span></div><div class="breath" aria-hidden="true"></div>
   <div class="tip">${touch ? "Drag on the left to steer, on the right to look around." : "Steer with ← and →, drag to look around. Go anywhere: out to sea, or in to the beach."}</div>
+  ${touch ? '<button class="dots" data-a="opts" aria-label="Options" aria-expanded="false">•••</button>' : ""}
   ${touch ? '<button class="hop" data-a="jump">Jump</button>' : ""}
   <section class="panel on" data-p="menu"><h1>Tideline</h1><p>An open ocean, and no way to fall. Choose where to start and how long a break you want.</p>
     <div class="row pick" role="group" aria-label="Time of day"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Night</button></div>
@@ -59,9 +67,10 @@ export function makeUi(host, on) {
   if (on.exit) for (const p of el.querySelectorAll(".panel")) { const r = p.querySelector(".go").parentElement, b = document.createElement("button"); b.textContent = "Back to studying"; b.onclick = on.exit; r.append(b); }
   const show = (p) => { if (p) $(".toast").classList.remove("on");
     el.querySelectorAll(".panel").forEach((n) => n.classList.toggle("on", n.dataset.p === p)); el.classList.toggle("play", !p);
+    if (touch) rest();
     if (p) $(`.panel[data-p=${p}] .go`).focus({ preventScroll: true }); else document.activeElement?.blur?.();
   };
-  const begin = (m) => { show(null); wake(); clearTimeout(oldT); el.classList.remove("old"); oldT = setTimeout(() => el.classList.add("old"), 7000); on.start(m, spot); };
+  const begin = (m) => { show(null); if (!touch) wake(); clearTimeout(oldT); el.classList.remove("old"); oldT = setTimeout(() => el.classList.add("old"), 7000); on.start(m, spot); };
   const toggleMute = () => { muted = !muted; $("[data-a=mute]").setAttribute("aria-pressed", muted); on.mute(muted); };
   const toggleBreath = () => { const v = el.classList.toggle("breathe"); $("[data-a=breath]").setAttribute("aria-pressed", v); };
   el.addEventListener("click", (e) => {
@@ -70,14 +79,21 @@ export function makeUi(host, on) {
     if (b.dataset.s) { spot = b.dataset.s; el.querySelectorAll("[data-s]").forEach((n) => n.setAttribute("aria-pressed", n === b)); return; }
     if (b.dataset.n) { on.night(b.dataset.n === "1"); return; }
     if (b.dataset.go) { on.spot(b.dataset.go); on.resume(); return; }
-    const a = b.dataset.a; if (a === "jump") on.jump(); if (a === "view") on.view(); if (a === "wave") on.wave(); if (a === "night") on.night();
+    const a = b.dataset.a; if (a === "opts") { if (el.classList.contains("quiet")) wake(); else rest(); b.blur(); return; }
+    if (touch && b.closest(".hud")) wake(); // stay open while the student is choosing
+    if (a === "jump") on.jump(); if (a === "view") on.view(); if (a === "wave") on.wave(); if (a === "night") on.night();
     if (a === "start") begin(min); if (a === "more") begin(3); if (a === "resume") on.resume(); if (a === "pause") on.pause();
     if (a === "menu") { show("menu"); on.menu(); } if (a === "mute") toggleMute(); if (a === "breath") toggleBreath();
     if (el.classList.contains("play")) b.blur();
   });
   // buttons fade away while you ride and come back when the mouse moves
-  const wake = () => { el.classList.remove("quiet"); clearTimeout(qt); qt = setTimeout(() => el.classList.add("quiet"), 6000); };
-  host.addEventListener("pointermove", wake); host.addEventListener("pointerdown", wake); host.addEventListener("focusin", wake);
+  // on a touch screen every steer is a pointer event, so there only the ... opens them, and touching the water closes them
+  const opened = (v) => { el.classList.toggle("quiet", !v); $(".dots")?.setAttribute("aria-expanded", v); };
+  const rest = () => { clearTimeout(qt); opened(false); };
+  const wake = () => { opened(true); clearTimeout(qt); qt = setTimeout(rest, 6000); };
+  const water = (e) => { if (!e.target.closest?.(".hud,.dots")) rest(); };
+  const wakers = touch ? [["pointerdown", water]] : [["pointermove", wake], ["pointerdown", wake], ["focusin", wake]];
+  for (const [n, f] of wakers) host.addEventListener(n, f);
   let shown = "";
   return {
     show, toggleMute, toggleBreath,
@@ -92,6 +108,6 @@ export function makeUi(host, on) {
       if (s !== shown) $(".clock").textContent = shown = s;
       if (el.classList.contains("breathe")) { const k = t % 10, i = k < 4, v = i ? k / 4 : 1 - (k - 4) / 6, e = v * v * (3 - 2 * v), b = $(".breath"); b.style.transform = `scale(${0.7 + 0.6 * e})`; const w = i ? "Breathe in" : "Breathe out"; if (b.textContent !== w) b.textContent = w; }
     },
-    dispose() { clearTimeout(tt); clearTimeout(qt); clearTimeout(oldT); host.removeEventListener("pointermove", wake); host.removeEventListener("pointerdown", wake); host.removeEventListener("focusin", wake); el.remove(); },
+    dispose() { clearTimeout(tt); clearTimeout(qt); clearTimeout(oldT); for (const [n, f] of wakers) host.removeEventListener(n, f); el.remove(); },
   };
 }
