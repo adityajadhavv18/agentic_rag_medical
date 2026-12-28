@@ -59,7 +59,7 @@ export function water(x, z, t) {
   if (d < 0) { y = back(-d, s); rest = -wl + (d * (HALF - wl)) / HALF; }
   else if (d < s.W) { let a = 0, b = 1; for (let i = 0; i < 13; i++) { const m = (a + b) / 2; if (face(m, s)[0] < d) a = m; else b = m; } y = face(a, s)[1]; rest = a * s.W; }
   const x0 = f.xc + rest + s.bend * bendFade(d);
-  y += sea(x0, z, t) * mix(1, 0.1, smooth(-300, -30, x1)) * (1 - 0.6 * s.steep);
+  y += sea(x0, z, t) * mix(1, 0.1, smooth(-300, -30, x1)) * (1 - 0.6 * s.steep * bendFade(d)); // the calming fades out before the next swell, or the two would not meet
   return { y, d, x1, x0, f, s };
 }
 

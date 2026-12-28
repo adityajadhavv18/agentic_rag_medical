@@ -61,7 +61,7 @@ varying vec3 vW,vN,vT; varying vec4 vS,vK; varying vec3 vR; varying float vX1;
 vec3 at(float q,float z,St s,out float rest,out float x1){
   vec3 p=profile(grid.x,q,s,z); float b=s.bend*bendFade(p.x);
   rest=aF.x+p.z+b; x1=aF.x+p.x+b;
-  p.y+=sea(rest,z)*mix(1.,.1,smoothstep(-300.,-30.,x1))*(1.-.6*s.steep);
+  p.y+=sea(rest,z)*mix(1.,.1,smoothstep(-300.,-30.,x1))*(1.-.6*s.steep*bendFade(p.x));
   // broken water is lumpy, not smooth
   float lump=s.w*smoothstep(-16.,-1.,p.z)*(1.-smoothstep(s.W*.9,s.W*1.7,p.z));
   if(lump>.01){ float n=textureLod(uNoise,vec2(rest+uT*3.,z)/37.,1.).x+.5*textureLod(uNoise,vec2(rest,z-uT*2.)/13.,1.).x-.5; p.y+=lump*n*(.5+s.A*.42); }
