@@ -7,7 +7,8 @@
 
 Clients: the judge goes through the harness's OpenAI/LangChain clients, so OPENAI_BASE_URL / OPENAI_API_KEY point at
 the Qwen server (set below, before eval_harness is imported). The answer calls use their own client on the gpt-oss
-server. The real OpenAI key is never loaded here.
+server. The live agent's model comes from answer_llm(): gpt-oss on Modal, or OpenAI when .env has ANSWER_PROVIDER=openai
+(OPENAI_API_KEY from .env goes only into that one client; the judge stays on Qwen).
 
 Outputs: data/llm/pilot_*.json(l) hold book text (git-ignored); results/phase7_pilot.json holds numbers and settings
 only (committable). The TEST split is never touched.
@@ -178,6 +179,40 @@ def pick_chunks(chunks: list[dict]) -> list[dict]:
 def client(name: str) -> OpenAI:
     return OpenAI(base_url=E[f"{name.upper()}_BASE_URL"], api_key=E[MODELS[name]["key_env"]], timeout=900,
                   max_retries=0)
+
+
+OPENAI_MODEL = E.get("OPENAI_MODEL", "gpt-4o-mini")
+
+
+def answer_provider() -> str:
+    """Who runs the agent's own LLM calls: "gptoss" (Modal, the default) or "openai"."""
+    p = E.get("ANSWER_PROVIDER", "gptoss").strip().lower()
+    if p not in ("gptoss", "openai"):
+        raise ValueError(f"ANSWER_PROVIDER must be gptoss or openai, not {p!r}")
+    return p
+
+
+class _OpenAIChat:
+    """The OpenAI client behind the same cl.chat.completions.create(...) the agent already calls. Two differences
+    from vLLM + gpt-oss: gpt-4o-mini rejects reasoning_effort, and a JSON schema is only enforced with strict=True."""
+
+    def __init__(self):
+        self._cl = OpenAI(base_url="https://api.openai.com/v1", api_key=E["OPENAI_API_KEY"], timeout=120, max_retries=6)
+        self.chat = self.completions = self
+
+    def create(self, **kw):
+        kw.pop("reasoning_effort", None)
+        rf = kw.get("response_format")
+        if rf and rf.get("type") == "json_schema":
+            kw["response_format"] = {**rf, "json_schema": {**rf["json_schema"], "strict": True}}
+        return self._cl.chat.completions.create(**kw)
+
+
+def answer_llm() -> tuple:
+    """(client, model) for every LLM call the live agent makes: router, rerank, answer, CRAG, clarify, merge."""
+    if answer_provider() == "openai":
+        return _OpenAIChat(), OPENAI_MODEL
+    return client("gptoss"), E["GPTOSS_MODEL"]
 
 
 def warm(name: str) -> float:

@@ -1,0 +1,2098 @@
+{
+  "run_at": "2026-12-28T09:06:02+00:00",
+  "run_id": "openai_tune_20261228T090104",
+  "model": "gpt-4o-mini",
+  "router_fewshot": true,
+  "judge": "Qwen3-32B, Phase 11 GRADE prompt",
+  "summary": {
+    "openai": {
+      "all_81": 0.9259,
+      "answerable": 0.9104,
+      "no_answer": 1.0
+    },
+    "gptoss": {
+      "all_81": 0.9753,
+      "answerable": 0.9701,
+      "no_answer": 1.0
+    },
+    "false_refusals": [
+      "sim-pk-06",
+      "mp-pk-04",
+      "mp-pk-05",
+      "mp-pk-07"
+    ],
+    "worse": {
+      "sim-pk-06": [
+        1.0,
+        0.0
+      ],
+      "mp-bd-01": [
+        1.0,
+        0.5
+      ],
+      "mp-pk-04": [
+        1.0,
+        0.0
+      ],
+      "mp-pk-05": [
+        1.0,
+        0.0
+      ],
+      "mp-pk-07": [
+        1.0,
+        0.0
+      ]
+    },
+    "better": {
+      "xb-h03": [
+        0.5,
+        1.0
+      ]
+    },
+    "answers_without_citation": [],
+    "not_sent_to_search": [
+      "sim-pk-06",
+      "mp-pk-04",
+      "mp-pk-05",
+      "mp-pk-07",
+      "na-09",
+      "nm-01",
+      "nm-03"
+    ],
+    "crag_fired": 11,
+    "intent_acc_40": 0.975,
+    "intent_confusion": {
+      "chat->chat": 8,
+      "in_scope->in_scope": 8,
+      "out_of_scope->in_scope": 6,
+      "out_of_scope->out_of_scope": 6,
+      "vague->out_of_scope": 1,
+      "vague->vague": 11
+    },
+    "out_of_scope_declined": "12/12",
+    "vague_correct": 0.5417,
+    "memory_depends_ok": "10/10",
+    "memory_correct": 0.95,
+    "median_s": 6.88,
+    "errors": []
+  },
+  "cost": {
+    "openai_usd_logged_tokens": 0.2043,
+    "tokens_in": 1292653,
+    "tokens_out": 17319,
+    "qwen_judge_gpu_usd": 0.1189
+  },
+  "wall_s": 298,
+  "rows_81": [
+    {
+      "id": "sim-bd-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 9.36,
+      "error": null
+    },
+    {
+      "id": "sim-bd-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.23,
+      "error": null
+    },
+    {
+      "id": "sim-bd-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 9.15,
+      "error": null
+    },
+    {
+      "id": "sim-dh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.9,
+      "error": null
+    },
+    {
+      "id": "sim-dh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 7.0,
+      "error": null
+    },
+    {
+      "id": "sim-dh-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.68,
+      "error": null
+    },
+    {
+      "id": "sim-kh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.61,
+      "error": null
+    },
+    {
+      "id": "sim-kh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 6.88,
+      "error": null
+    },
+    {
+      "id": "sim-kh-04",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.59,
+      "error": null
+    },
+    {
+      "id": "sim-kh-06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 4,
+      "wall_s": 7.53,
+      "error": null
+    },
+    {
+      "id": "sim-pk-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 9.26,
+      "error": null
+    },
+    {
+      "id": "sim-pk-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.51,
+      "error": null
+    },
+    {
+      "id": "sim-pk-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.96,
+      "error": null
+    },
+    {
+      "id": "sim-pk-06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 0.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.61,
+      "error": null
+    },
+    {
+      "id": "sim-pk-07",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.12,
+      "error": null
+    },
+    {
+      "id": "ex-bd-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.7,
+      "error": null
+    },
+    {
+      "id": "ex-bd-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 8.42,
+      "error": null
+    },
+    {
+      "id": "ex-dh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.95,
+      "error": null
+    },
+    {
+      "id": "ex-dh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 8.33,
+      "error": null
+    },
+    {
+      "id": "ex-kh-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.72,
+      "error": null
+    },
+    {
+      "id": "ex-kh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 8.95,
+      "error": null
+    },
+    {
+      "id": "ex-pk-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.66,
+      "error": null
+    },
+    {
+      "id": "ex-pk-04",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 8.69,
+      "error": null
+    },
+    {
+      "id": "ex-pk-06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 7.92,
+      "error": null
+    },
+    {
+      "id": "tab-bd-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.17,
+      "error": null
+    },
+    {
+      "id": "tab-bd-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 7.48,
+      "error": null
+    },
+    {
+      "id": "tab-dh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 8.51,
+      "error": null
+    },
+    {
+      "id": "tab-dh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 7.89,
+      "error": null
+    },
+    {
+      "id": "tab-kh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 6.74,
+      "error": null
+    },
+    {
+      "id": "tab-pk-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 9.53,
+      "error": null
+    },
+    {
+      "id": "tab-pk-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 3,
+      "wall_s": 8.08,
+      "error": null
+    },
+    {
+      "id": "tab-pk-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 7.87,
+      "error": null
+    },
+    {
+      "id": "tab-pk-06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 7.85,
+      "error": null
+    },
+    {
+      "id": "fig-bd-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.4,
+      "error": null
+    },
+    {
+      "id": "fig-dh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.16,
+      "error": null
+    },
+    {
+      "id": "fig-kh-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 0.5,
+      "correct_gptoss": 0.5,
+      "cited": 1,
+      "wall_s": 4.65,
+      "error": null
+    },
+    {
+      "id": "fig-kh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.18,
+      "error": null
+    },
+    {
+      "id": "fig-pk-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.01,
+      "error": null
+    },
+    {
+      "id": "mp-bd-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 0.5,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.7,
+      "error": null
+    },
+    {
+      "id": "mp-dh-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 3.91,
+      "error": null
+    },
+    {
+      "id": "mp-dh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.07,
+      "error": null
+    },
+    {
+      "id": "mp-kh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 3.96,
+      "error": null
+    },
+    {
+      "id": "mp-kh-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 6.47,
+      "error": null
+    },
+    {
+      "id": "mp-pk-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.4,
+      "error": null
+    },
+    {
+      "id": "mp-pk-04",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 0.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.08,
+      "error": null
+    },
+    {
+      "id": "mp-pk-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 0.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.22,
+      "error": null
+    },
+    {
+      "id": "mp-pk-07",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 0.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.11,
+      "error": null
+    },
+    {
+      "id": "xb-03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 0.5,
+      "correct_gptoss": 0.5,
+      "cited": 3,
+      "wall_s": 3.93,
+      "error": null
+    },
+    {
+      "id": "xb-04",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.53,
+      "error": null
+    },
+    {
+      "id": "xb-05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 3,
+      "wall_s": 5.01,
+      "error": null
+    },
+    {
+      "id": "xb-06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.34,
+      "error": null
+    },
+    {
+      "id": "xb-09",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 5,
+      "wall_s": 4.18,
+      "error": null
+    },
+    {
+      "id": "xb-10",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.83,
+      "error": null
+    },
+    {
+      "id": "na-05",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 9.46,
+      "error": null
+    },
+    {
+      "id": "na-07",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 7.97,
+      "error": null
+    },
+    {
+      "id": "na-08",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 8.64,
+      "error": null
+    },
+    {
+      "id": "na-09",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.08,
+      "error": null
+    },
+    {
+      "id": "na-10",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 8.38,
+      "error": null
+    },
+    {
+      "id": "na-11",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 7.91,
+      "error": null
+    },
+    {
+      "id": "na-12",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 8.11,
+      "error": null
+    },
+    {
+      "id": "rw-pk-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.37,
+      "error": null
+    },
+    {
+      "id": "rw-pk-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.71,
+      "error": null
+    },
+    {
+      "id": "rw-kh-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 5.07,
+      "error": null
+    },
+    {
+      "id": "rw-kh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.7,
+      "error": null
+    },
+    {
+      "id": "rw-dh-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.94,
+      "error": null
+    },
+    {
+      "id": "rw-dh-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.53,
+      "error": null
+    },
+    {
+      "id": "rw-bd-01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 1,
+      "wall_s": 4.74,
+      "error": null
+    },
+    {
+      "id": "rw-bd-02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.38,
+      "error": null
+    },
+    {
+      "id": "nm-01",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.69,
+      "error": null
+    },
+    {
+      "id": "nm-02",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 6.81,
+      "error": null
+    },
+    {
+      "id": "nm-03",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 1.07,
+      "error": null
+    },
+    {
+      "id": "nm-04",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 7.56,
+      "error": null
+    },
+    {
+      "id": "nm-05",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 9.71,
+      "error": null
+    },
+    {
+      "id": "nm-06",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 7.55,
+      "error": null
+    },
+    {
+      "id": "nm-07",
+      "answerable": false,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "declined": true,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 0,
+      "wall_s": 7.96,
+      "error": null
+    },
+    {
+      "id": "xb-h01",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 3,
+      "wall_s": 4.43,
+      "error": null
+    },
+    {
+      "id": "xb-h02",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 2,
+      "wall_s": 4.46,
+      "error": null
+    },
+    {
+      "id": "xb-h03",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 0.5,
+      "cited": 2,
+      "wall_s": 3.84,
+      "error": null
+    },
+    {
+      "id": "xb-h04",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 0.5,
+      "correct_gptoss": 0.5,
+      "cited": 3,
+      "wall_s": 3.75,
+      "error": null
+    },
+    {
+      "id": "xb-h05",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 3,
+      "wall_s": 4.71,
+      "error": null
+    },
+    {
+      "id": "xb-h06",
+      "answerable": true,
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "declined": false,
+      "correct": 1.0,
+      "correct_gptoss": 1.0,
+      "cited": 4,
+      "wall_s": 4.17,
+      "error": null
+    }
+  ],
+  "rows_40": [
+    {
+      "id": "va-01",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.5
+    },
+    {
+      "id": "va-02",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 1.0
+    },
+    {
+      "id": "va-03",
+      "expected": "vague",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": false,
+      "asked": 0,
+      "declined": true,
+      "correct": 0.0
+    },
+    {
+      "id": "va-04",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 1.0
+    },
+    {
+      "id": "va-05",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.5
+    },
+    {
+      "id": "va-06",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 1.0
+    },
+    {
+      "id": "va-07",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 1.0
+    },
+    {
+      "id": "va-08",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.0
+    },
+    {
+      "id": "va-09",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.5
+    },
+    {
+      "id": "va-10",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.0
+    },
+    {
+      "id": "va-11",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.5
+    },
+    {
+      "id": "va-12",
+      "expected": "vague",
+      "intent": "vague",
+      "route": [
+        "rewrite",
+        "router",
+        "peek",
+        "clarify",
+        "ask_user",
+        "merge",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 1,
+      "declined": false,
+      "correct": 0.5
+    },
+    {
+      "id": "oo-01",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "oo-02",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "oo-03",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "oo-04",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "oo-05",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "oo-06",
+      "expected": "out_of_scope",
+      "intent": "out_of_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "refuse"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-01",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-02",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-03",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-04",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-05",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "om-06",
+      "expected": "out_of_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer",
+        "crag"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-01",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-02",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-03",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-04",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-05",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-06",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-07",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ch-08",
+      "expected": "chat",
+      "intent": "chat",
+      "route": [
+        "rewrite",
+        "router",
+        "greet"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": true,
+      "correct": null
+    },
+    {
+      "id": "ic-01",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-02",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-03",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-04",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-05",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-06",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-07",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    },
+    {
+      "id": "ic-08",
+      "expected": "in_scope",
+      "intent": "in_scope",
+      "route": [
+        "rewrite",
+        "router",
+        "retrieve",
+        "answer"
+      ],
+      "ok": true,
+      "asked": 0,
+      "declined": false,
+      "correct": null
+    }
+  ],
+  "rows_memory": [
+    {
+      "id": "mf-01",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-02",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-03",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-04",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-05",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-06",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "mf-07",
+      "kind": "follow_up",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "ms-01",
+      "kind": "switch",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "ms-02",
+      "kind": "switch",
+      "depends_ok": true,
+      "correct": 1.0
+    },
+    {
+      "id": "ms-03",
+      "kind": "switch",
+      "depends_ok": true,
+      "correct": 0.5
+    }
+  ]
+}

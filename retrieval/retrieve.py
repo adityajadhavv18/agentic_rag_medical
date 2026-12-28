@@ -37,7 +37,7 @@ FIELDS = ["chunk_id", "book_id", "type", "stamp", "chapter", "heading_path", "pd
 @cache
 def _llm():
     import pilot as P
-    return P.client("gptoss"), P.E["GPTOSS_MODEL"]
+    return P.answer_llm()
 
 
 def _pool(question: str) -> tuple[list[dict], list[str], float]:
@@ -70,7 +70,8 @@ def retrieve_many(questions: list[str], top_k: int = TOP_K, workers: int = WORKE
 
 if __name__ == "__main__":
     import pilot as P
-    P.warm("gptoss")
+    if P.answer_provider() == "gptoss":
+        P.warm("gptoss")
     out = retrieve(" ".join(sys.argv[1:]))
     print(f"seeds {out['seeds']}  search {out['search_ms']} ms  rerank {out['rerank_s']} s  json_ok {out['rerank_json_ok']}")
     for i, c in enumerate(out["chunks"], start=1):

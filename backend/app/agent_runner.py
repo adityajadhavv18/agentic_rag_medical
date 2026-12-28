@@ -207,7 +207,10 @@ class AgentRunner:
         self._warm_at = time.monotonic()
 
     def warmup(self) -> str:
-        """Wake the gpt-oss server on Modal in the background (a cold start boots a GPU: ~1-2 min, and costs)."""
+        """Wake the gpt-oss server on Modal in the background (a cold start boots a GPU: ~1-2 min, and costs).
+        With ANSWER_PROVIDER=openai there is nothing to wake."""
+        if T.P.answer_provider() == "openai":
+            return "warm"
         with self._lock:
             if self._warming:
                 return "warming"

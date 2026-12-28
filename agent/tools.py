@@ -37,7 +37,7 @@ B.COLLECTION = C.COLLECTION = COLLECTION
 
 @cache
 def llm():
-    return P.client("gptoss"), P.E["GPTOSS_MODEL"]
+    return P.answer_llm()
 
 
 @cache
