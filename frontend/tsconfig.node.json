@@ -15,5 +15,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["vite.config.ts", "mock-pdf-plugin.ts"]
+  "include": ["vite.config.ts", "mock-pdf-plugin.ts", "pdf-assets-plugin.ts"]
 }

@@ -41,6 +41,15 @@ import type { Book, Citation } from "@/types";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
+// Where pdf.js finds its helper files (pdf-assets-plugin.ts). Without wasmUrl, Khurana's JPEG 2000 pages stay blank.
+const PDFJS_FILES = `${window.location.origin}/pdfjs-${pdfjs.version}`;
+const PDFJS_OPTIONS = {
+  wasmUrl: `${PDFJS_FILES}/wasm/`,
+  iccUrl: `${PDFJS_FILES}/iccs/`,
+  cMapUrl: `${PDFJS_FILES}/cmaps/`,
+  standardFontDataUrl: `${PDFJS_FILES}/standard_fonts/`,
+};
+
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -399,7 +408,10 @@ function BookDocument({
 }) {
   const booksInfo = useQuery({ queryKey: ["books"], queryFn: api.listBooks, staleTime: Infinity });
   const url = booksInfo.data?.find((b) => b.book === book)?.pdf_url ?? `/books/${book}/pdf`;
-  const source = useMemo(() => api.pdfSource(url), [url]);
+  const source = useMemo(() => {
+    const { file, options } = api.pdfSource(url);
+    return { file, options: { ...options, ...PDFJS_OPTIONS } };
+  }, [url]);
   const [attempt, setAttempt] = useState(0);
   const title = BOOK_STYLES[book].title;
 

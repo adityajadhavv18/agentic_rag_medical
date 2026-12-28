@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { mockPdfPlugin } from "./mock-pdf-plugin.ts";
+import { pdfAssetsPlugin } from "./pdf-assets-plugin.ts";
 
 // `npm run dev` talks to the real backend (VITE_API_URL).
 // `npm run dev:mock` (mode "mock") fakes the API in the browser and serves the real PDFs from ../corpus.
@@ -10,6 +11,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    pdfAssetsPlugin(),
     ...(mode === "mock" ? [mockPdfPlugin(path.resolve(import.meta.dirname, "../corpus"))] : []),
   ],
   resolve: {
